@@ -1,0 +1,26 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Montréal · Utilisation de Citycare par arrondissement</title>
+<style>:root{--bg:#F5F5F7;--ink:#1C1C1E}@media (prefers-color-scheme:dark){:root{--bg:#121214;--ink:#F2F2F7}}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:700 16px Nunito,system-ui,sans-serif}
+#f{display:block;border:0;width:100%;height:100%}#gate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}</style></head>
+<body><div id="gate">Chargement du rapport… / Loading the report…</div><iframe id="f" title="Montréal, utilisation de Citycare" hidden></iframe>
+<script>
+(function(){ const gate=document.getElementById('gate'), f=document.getElementById('f'), VIEWS=["cover", "94SmigwxkJbBYpyJ6cwS", "EPd2v8KnDY9apAdoil72", "KlqYUoGLcvno8VdNsoHA", "LOpMzNiZ2iPgo6ZyBwBo", "NtuL3eyj3R2IIAAPXaJj", "ORGZLBO6IfMVB1koTOYQ", "OoW2xBDvkWl4eAIrnaIE", "PvRG060USfT23zOEDkUk", "S8Jk2gLY6y3tkwbLr28P", "TK9x3Zcn8b24pcVVuZRP", "VmGWThU3RYr43iSRvcL2", "jF8orDqE8kHnvJHDYfB4", "kUCHLr8JJ9ZE8DZm5c9t", "klFDQJvnyMafF5RsavqY", "lamt8eGuVnQB0aszQTyX", "mZ95xTftMN9qTqJxGFSy", "nfNDuguBTrYmNqmgbgud", "qg193BdrRu7fh325LVIp", "zpt6cDBtyVDe5ACGJYUe"];
+  const m=/(?:^|[#&])k=([A-Za-z0-9_-]{43})(?=&|$)/.exec(location.hash);
+  if(!m){ gate.textContent='Ce rapport demande le lien complet, y compris la partie après #. / This report needs the full link, including the part after #.'; return; }
+  const K=m[1], b64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0));
+  const cache={}; let cur=null;
+  async function page(n){ if(cache[n]) return cache[n];
+    const buf=new Uint8Array(await (await fetch(n+'.bin',{cache:'no-store'})).arrayBuffer());
+    const key=await crypto.subtle.importKey('raw',b64u(K),'AES-GCM',false,['decrypt']);
+    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
+    return cache[n]=await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }
+  async function go(n){ if(VIEWS.indexOf(n)<0) n='cover'; if(n===cur) return; cur=n;
+    if(f.hidden===false){ gate.textContent='Chargement… / Loading…'; }
+    try{ f.srcdoc=await page(n); f.hidden=false; gate.style.display='none'; }catch(e){ gate.style.display='flex'; gate.textContent='Ce lien n\'ouvre pas le rapport. Vérifiez que le lien est complet. / This link could not open the report.'; return; }
+    try{ history.replaceState(null,'','#k='+K+'&d='+n); }catch(e){}
+    try{ parent.postMessage({mtlView:n},'*'); }catch(e){} }
+  addEventListener('message',e=>{ if(e.source===f.contentWindow && e.data && e.data.dash) go(e.data.dash); });
+  const d=/(?:^|[#&])d=([A-Za-z0-9]+)/.exec(location.hash); go(d?d[1]:'cover'); })();
+</script></body></html>
