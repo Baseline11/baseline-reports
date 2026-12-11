@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Easton · Winter route review</title>
+<style>:root{--bg:#F5F5F7;--ink:#1C1C1E}@media (prefers-color-scheme:dark){:root{--bg:#121214;--ink:#F2F2F7}}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:700 16px Nunito,system-ui,sans-serif}
+iframe{display:block;border:0;width:100%;height:100%}#gate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}</style></head>
+<body><div id="gate">Loading the report…</div><iframe id="f" title="Easton winter route review" hidden></iframe>
+<script>
+(function(){ const gate=document.getElementById('gate'), f=document.getElementById('f');
+  const m=/(?:^|[#&])k=([A-Za-z0-9_-]{43})(?=&|$)/.exec(location.hash);
+  if(!m){ gate.textContent='This report needs the full link, including the part after #. Please ask Baseline for the link.'; return; }
+  const K=m[1], b64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0));
+  const cache={}; let cur=null;
+  async function page(n){ if(cache[n]) return cache[n];
+    const buf=new Uint8Array(await (await fetch(n+'.bin',{cache:'no-store'})).arrayBuffer());
+    const key=await crypto.subtle.importKey('raw',b64u(K),'AES-GCM',false,['decrypt']);
+    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
+    const html=await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    return cache[n]=html; }
+  async function go(n){ n='parcours'; if(n===cur) return; cur=n;
+    try{ f.srcdoc=await page(n); f.hidden=false; gate.remove&&gate.remove(); }catch(e){ gate.textContent='This link could not open the report. Please check that the whole link was copied.'; return; }
+    }
+  addEventListener('message',e=>{ if(e.source===f.contentWindow && e.data && e.data.dash) go(e.data.dash); });
+  go('parcours'); })();
+</script></body></html>
