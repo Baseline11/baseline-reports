@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr" data-l="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Citycare phone guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Baseline product page, sibling of /hardware/xcoverpro7: same tokens, Nunito, one blue. Picture: the four phones, product photos. */
+:root{color-scheme:light dark;--accent:#0072E5;--accent-hover:#0064CA;--accent-text:light-dark(#005BB8,#4DA3FF);--tint:light-dark(#E6F0FF,#0E2A4A);--page:light-dark(#F5F5F7,#121214);--surface:light-dark(#FFFFFF,#1C1C1E);--sunken:light-dark(#EEEEF2,#18181B);--line:light-dark(#E3E3E8,#333338);--ink:light-dark(#1C1C1E,#F2F2F7);--muted:light-dark(#5C5C61,#A1A1A8);--yb:light-dark(#FFF6CC,#3D3405);--yt:light-dark(#6B5300,#F2D96B);--gb:light-dark(#E6F4E8,#133A1B);--gt:light-dark(#1E5E22,#7FD98B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 Nunito,"SF Pro Rounded",system-ui,sans-serif;overflow-x:clip}
+html[data-l=en] [lang=fr],html[data-l=fr] [lang=en]{display:none}
+h1,h2,h3{margin:0;font-weight:800;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px)}
+a{color:var(--accent-text)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+.band{padding:72px 0;border-top:1px solid var(--line)}.band.s{background:var(--surface)}
+.lead{font-size:18px;color:var(--muted);max-width:62ch;margin:12px 0 0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:760px){.wrap{padding:0 18px}.band{padding:52px 0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.brand svg{width:28px;height:28px;flex:none}
+.brand small{font-weight:700;color:var(--muted);font-size:13px}
+.lang{margin-left:auto;display:flex;background:var(--sunken);border-radius:999px;padding:3px}
+.lang button{font:800 14px Nunito,sans-serif;border:0;background:none;color:var(--muted);min-height:38px;padding:0 14px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--surface);color:var(--accent-text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+@media(max-width:520px){.brand small{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 37 40"><path fill="#0072E5" fill-rule="evenodd" d="M34.82 8.37 20.68.58a4.6 4.6 0 0 0-4.48 0L2.18 8.48C.8 9.26 0 10.48 0 12.16v15.68c0 1.56.92 2.9 2.18 3.68l14.02 7.9c1.5.77 3.22.77 4.48 0l14.14-8.02c1.49-.77 2.18-2 2.18-3.67V12.05c0-1.56-.69-2.9-2.18-3.68M16.73 32.62c1 .95 2.55.95 3.55.01l.13-.12.08-.08c6.89-6.44 11.4-10.66 11.22-15.92a7.5 7.5 0 0 0-3.09-5.83c-3.49-2.46-7.8-1.3-10.12 1.5-2.33-2.8-6.63-3.95-10.12-1.5a7.5 7.5 0 0 0-3.09 5.83c-.17 5.28 4.36 9.51 11.29 15.97z" clip-rule="evenodd"/></svg><span>Citycare</span><small><span lang="en">by Baseline Telematics</span><span lang="fr">par Baseline Telematics</span></small></div>
+  <div class="lang" role="group" aria-label="Language / Langue">
+    <button type="button" data-set="en" aria-pressed="false">English</button>
+    <button type="button" data-set="fr" aria-pressed="true">Français</button>
+  </div>
+</div></header>
+
+<style>
+.hero{padding:56px 0 64px}
+.hero h1{font-size:clamp(32px,4.6vw,56px);line-height:1.05;max-width:22ch}
+.verdict{margin-top:22px;display:flex;gap:12px;align-items:flex-start;background:var(--tint);border-radius:16px;padding:16px 18px;max-width:880px}
+.verdict b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:15px}
+.verdict p{margin:0;font-size:16px}
+.lineup{margin-top:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:end}
+.ph{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.pic{height:220px;display:flex;align-items:flex-end;justify-content:center;background:#fff;border-radius:16px;width:100%;padding:14px}
+.pic img{max-height:100%;max-width:100%;display:block}
+.pr{display:block;margin-top:4px;font-weight:800;font-size:17px;letter-spacing:2px;color:var(--line)}.pr b{color:var(--ink)}
+.ph .nm{font-weight:800;font-size:17px;line-height:1.2}
+.ph .sz{font-size:13px;color:var(--muted)}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--sunken);color:var(--muted)}
+.tag.g{background:light-dark(#1E8E3E,#2EA84F);color:#fff}
+.tag.y{background:light-dark(#FFE27A,#5C4B06);color:light-dark(#5C4300,#FFE9A3)}
+.tag.o{background:light-dark(#FFC48A,#5E3208);color:light-dark(#7A3A00,#FFD2A8)}
+.tag.r{background:light-dark(#D93025,#E5534B);color:#fff}
+.scale{margin-top:14px;font-size:13px;color:var(--muted)}
+@media(max-width:760px){.lineup{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}}
+</style>
+<section class="hero"><div class="wrap">
+  <h1><span lang="fr">Quel téléphone choisir pour Citycare?</span><span lang="en">Which phone to choose for Citycare?</span></h1>
+  <p class="lead"><span lang="fr">Les quatre appareils de l'entente de la Ville font fonctionner Citycare sans problème. Ce qui les distingue sur le terrain, c'est la résistance au froid et aux chocs, l'utilisation avec des gants, la pile et l'installation dans le véhicule.</span><span lang="en">All four devices in the City's agreement run Citycare well. What sets them apart in the field is how they handle cold and impacts, use with gloves, the battery and how they mount in a vehicle.</span></p>
+  <div class="verdict"><b>✓</b><p><span lang="fr"><strong>Notre recommandation:</strong> le Samsung Galaxy XCover7 Pro 128 Go pour les véhicules et les opérateurs. Si la détection vidéo IA est utilisée de façon intensive, le Galaxy S26 FE 128 Go offre le processeur le plus puissant. Le Galaxy A57 convient au guidage de routes, mais moins à la vidéo IA. Le stockage de 256 Go n'apporte rien à Citycare.</span><span lang="en"><strong>Our recommendation:</strong> the Samsung Galaxy XCover7 Pro 128 GB for vehicles and operators. If camera video AI detection is used heavily, the Galaxy S26 FE 128 GB has the most powerful processor. The Galaxy A57 handles route guidance well but is weaker for video AI. The 256 GB storage adds nothing for Citycare.</span></p></div>
+
+  <div class="lineup" id="lineup"></div>
+  <p class="scale"><span lang="fr">Images: Samsung Canada. Les $ indiquent un ordre de prix approximatif selon les prix publiés en ligne; le prix réel dépend de l'entente de la Ville.</span><span lang="en">Images: Samsung Canada. The $ marks show a rough price level from prices published online; actual price depends on the City's agreement.</span></p>
+</div></section>
+<style>
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
+.pick{background:var(--page);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.pick.rec{border:2px solid light-dark(#1E8E3E,#2EA84F)}
+.pick .tag{align-self:flex-start}
+.pick h3{font-size:24px}
+.pick .role{margin:0;color:var(--muted)}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.kv div{background:var(--surface);padding:9px 12px}
+.kv small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.kv span{font-weight:700;font-size:15px}
+.pick ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.pick li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pick li i{flex:none;font-style:normal;font-weight:800;width:20px;text-align:center}
+.pick li.p i{color:var(--gt)}.pick li.m i{color:var(--yt)}
+@media(max-width:960px){.picks{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.pick{padding:20px}}
+</style>
+<section class="band s" id="picks"><div class="wrap">
+  <h2><span lang="fr">Notre avis sur chaque appareil</span><span lang="en">Our take on each device</span></h2>
+  <p class="lead"><span lang="fr">Il n'est pas nécessaire d'avoir un téléphone par véhicule. Le nombre dépend des véhicules en opération en même temps, et Citycare prend en charge le mode multi-utilisateur pour les appareils partagés.</span><span lang="en">You don't need one phone per vehicle. The count depends on how many vehicles operate at the same time, and Citycare supports multi-user mode for shared devices.</span></p>
+  <div class="picks" id="picksGrid"></div>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;margin-top:32px;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:15px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--sunken);font-weight:800;font-size:15px;line-height:1.25}
+thead th.hl{background:var(--accent);color:#fff}
+tbody th{font-weight:700;color:var(--muted);width:19%}
+td.hl{background:var(--tint)}
+td .y{color:var(--gt);font-weight:800}
+td .n{color:var(--muted)}
+tr:last-child th,tr:last-child td{border-bottom:0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack tbody th{width:auto;padding:4px 12px;color:var(--ink);font-weight:800}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-8.5em;white-space:normal;color:var(--muted);font-weight:700}.stack td.hl{background:none}.stack td:empty{display:none}}
+</style>
+<section class="band" id="compare"><div class="wrap">
+  <h2><span lang="fr">Comparaison détaillée</span><span lang="en">Side by side</span></h2>
+  <p class="lead"><span lang="fr">Les deux versions du Galaxy S26 FE sont identiques, à l'exception du stockage.</span><span lang="en">The two Galaxy S26 FE versions are identical except for storage.</span></p>
+  <table class="stack" id="specs"></table>
+</div></section>
+
+<style>
+.crit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.c{background:var(--page);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.c h3{font-size:18px;letter-spacing:0}
+.c p{margin:0;font-size:15px;color:var(--muted)}
+.c .w{font-size:13px;font-weight:700;color:var(--accent-text)}
+@media(max-width:960px){.crit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.crit{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band s" id="matters"><div class="wrap">
+  <h2><span lang="fr">Ce qui compte pour Citycare</span><span lang="en">What matters for Citycare</span></h2>
+  <p class="lead"><span lang="fr">Citycare guide l'opérateur sur sa route et confirme en temps réel les rues effectuées, sans équipement installé dans le véhicule. Le téléphone est donc l'équipement de bord.</span><span lang="en">Citycare guides the operator along the route and confirms completed streets in real time, with no equipment installed in the vehicle. The phone is the onboard equipment.</span></p>
+  <div class="crit" id="crit"></div>
+</div></section>
+
+<style>
+.data{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;margin-top:32px;align-items:start}
+.big{background:var(--accent);color:#fff;border-radius:22px;padding:30px}
+.big .v{font-size:clamp(44px,6vw,64px);font-weight:800;line-height:1}
+.big p{margin:10px 0 0;font-size:16px;opacity:.92}
+.dl{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.dl li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.dl li b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--tint);color:var(--accent-text);display:grid;place-items:center;font-size:13px}
+.dl li span{font-size:15px}
+.dl strong{display:block;font-size:16px}
+@media(max-width:960px){.data{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="data"><div class="wrap">
+  <h2><span lang="fr">Forfait de données</span><span lang="en">Data plan</span></h2>
+  <p class="lead"><span lang="fr">Citycare envoie des positions GPS et des mises à jour de statut, de petits volumes de données. Les photos de la détection par caméra et le chargement des cartes représentent l'essentiel de la consommation.</span><span lang="en">Citycare sends GPS positions and status updates, which are small amounts of data. Photos from camera detection and map loading make up most of the usage.</span></p>
+  <div class="data">
+    <div class="big">
+      <div class="v"><span lang="fr">5 Go</span><span lang="en">5 GB</span></div>
+      <p><span lang="fr">par appareil par mois, idéalement dans un forfait partagé pour l'arrondissement. Un forfait illimité n'est pas nécessaire.</span><span lang="en">per device per month, ideally in a plan pooled across the borough. An unlimited plan is not needed.</span></p>
+    </div>
+    <ul class="dl">
+      <li><b>1</b><span><strong><span lang="fr">Évitez les forfaits qui coupent les données au dépassement</span><span lang="en">Avoid plans that cut data when the cap is reached</span></strong><span lang="fr">Un appareil sans données cesse de transmettre sa progression. Préférez un forfait partagé ou une réduction de vitesse.</span><span lang="en">A device without data stops reporting progress. Prefer a pooled plan or one that slows down instead.</span></span></li>
+      <li><b>2</b><span><strong><span lang="fr">Réseau 4G LTE ou 5G</span><span lang="en">4G LTE or 5G network</span></strong><span lang="fr">Les quatre appareils sont compatibles 5G. La couverture LTE suffit pour Citycare.</span><span lang="en">All four devices support 5G. LTE coverage is enough for Citycare.</span></span></li>
+      <li><b>3</b><span><strong><span lang="fr">Désactivez l'optimisation de la pile pour Citycare</span><span lang="en">Turn off battery optimization for Citycare</span></strong><span lang="fr">Sur les appareils Samsung, retirez Citycare des applications en veille et autorisez la localisation « Toujours ». Sinon, Android peut suspendre le suivi en arrière-plan.</span><span lang="en">On Samsung devices, remove Citycare from sleeping apps and allow location "All the time". Otherwise Android may pause background tracking.</span></span></li>
+      <li><b>4</b><span><strong><span lang="fr">Gestion des appareils</span><span lang="en">Device management</span></strong><span lang="fr">Les quatre modèles prennent en charge Samsung Knox. Si la Ville utilise une solution de gestion des appareils, ajoutez Citycare aux applications autorisées avec ses permissions de localisation.</span><span lang="en">All four models support Samsung Knox. If the City uses a device management tool, add Citycare to the approved apps with its location permissions.</span></span></li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.mount{display:flex;gap:28px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;margin-top:32px}
+.mount div{flex:1 1 380px}
+.mount h3{font-size:22px}
+.mount p{margin:8px 0 0;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap;flex:none}
+.btn:hover{background:var(--accent-hover)}
+</style>
+<section class="band s" id="mount"><div class="wrap">
+  <h2><span lang="fr">Fixation et recharge dans le véhicule</span><span lang="en">Mounting and charging in the vehicle</span></h2>
+  <div class="mount">
+    <div>
+      <h3><span lang="fr">Le XCover7 Pro a son ensemble de fixation prêt à commander</span><span lang="en">The XCover7 Pro has a ready-to-order mount kit</span></h3>
+      <p><span lang="fr">Support de recharge RAM conçu pour ce modèle, base à rotule, bras et ventouse ou base permanente, branchés en permanence au 12 V. Pour le Galaxy A57 ou le S26 FE, il faut plutôt un support universel à pinces et un câble USB-C, ce qui est moins robuste dans un véhicule qui vibre.</span><span lang="en">A RAM charging dock made for this model, ball base, arm and suction cup or permanent base, hardwired to 12 V. For the Galaxy A57 or S26 FE you need a universal clamp holder and a USB-C cable instead, which holds up less well in a vibrating vehicle.</span></p>
+    </div>
+    <a class="btn" href="https://baseline.io/hardware/xcoverpro7" target="_top"><span lang="fr">Voir l'ensemble de fixation</span><span lang="en">See the mount kit</span></a>
+  </div>
+</div></section>
+
+<style>
+.cta{background:var(--accent);color:#fff;padding:64px 0}
+.cta h2{max-width:24ch}
+.cta p{margin:12px 0 22px;max-width:60ch;font-size:17px;opacity:.92}
+.cta .btn{background:#fff;color:#005BB8}
+.cta .btn:hover{background:#E6F0FF}
+.cta small{display:block;margin-top:12px;font-size:14px;opacity:.85}
+footer{padding:28px 0 40px;font-size:13px;color:var(--muted)}
+footer p{margin:6px 0;max-width:90ch}
+</style>
+<section class="cta"><div class="wrap">
+  <h2><span lang="fr">Une question sur le choix des appareils?</span><span lang="en">Questions about choosing devices?</span></h2>
+  <p><span lang="fr">Nous pouvons valider le nombre d'appareils selon vos routes et vos quarts, et préparer la configuration avant la livraison.</span><span lang="en">We can confirm how many devices you need for your routes and shifts, and prepare the setup before delivery.</span></p>
+  <a class="btn" href="mailto:pasavoie@baseline.io" target="_top"><span lang="fr">Écrire à Baseline</span><span lang="en">Email Baseline</span></a>
+  <small>pasavoie@baseline.io</small>
+</div></section>
+<footer><div class="wrap">
+  <p><strong>Baseline Telematics</strong>, Laval, Québec</p>
+  <p><span lang="fr">Caractéristiques tirées des fiches de Samsung et de tests publiés, en date de décembre 2026. Elles peuvent varier selon le marché et la version. Samsung, Galaxy et XCover sont des marques de Samsung Electronics Co., Ltd. Baseline n'est pas affiliée à Samsung.</span><span lang="en">Specifications from Samsung's spec sheets and published tests, as of December 2026. They may vary by market and version. Samsung, Galaxy and XCover are trademarks of Samsung Electronics Co., Ltd. Baseline is not affiliated with Samsung.</span></p>
+</div></footer>
+<script>
+{
+const IM={xc:"data:image/webp;base64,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",a57:"data:image/webp;base64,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",fe:"data:image/webp;base64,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"};
+const P=[
+ {name:'Galaxy XCover7 Pro',st:{fr:'128 Go',en:'128 GB'},img:'xc',pr:3,tag:'g',t:{fr:'Premier choix',en:'Top recommendation'}},
+ {name:'Galaxy S26 FE',st:{fr:'128 Go',en:'128 GB'},img:'fe',pr:3,tag:'y',t:{fr:'Option 2',en:'Option 2'}},
+ {name:'Galaxy A57',st:{fr:'128 Go',en:'128 GB'},img:'a57',pr:2,tag:'o',t:{fr:'Option 3',en:'Option 3'}},
+ {name:'Galaxy S26 FE',st:{fr:'256 Go',en:'256 GB'},img:'fe',pr:4,tag:'r',t:{fr:'Surdimensionné',en:'Overkill'}}
+];
+const L=(o)=>'<span lang="fr">'+o.fr+'</span><span lang="en">'+o.en+'</span>';
+const $$=n=>'<span class="pr" aria-label="'+n+' / 4"><b>'+'$'.repeat(n)+'</b>'+'$'.repeat(4-n)+'</span>';
+document.getElementById('lineup').innerHTML=P.map(p=>'<div class="ph"><div class="pic"><img src="'+IM[p.img]+'" alt="'+p.name+'"></div><span class="tag '+p.tag+'">'+L(p.t)+'</span><div><div class="nm">'+p.name+'</div><div class="sz">'+L(p.st)+'</div>'+$$(p.pr)+'</div></div>').join('');
+
+const SP=(fr,en)=>({fr:fr,en:en||fr});
+const KV=[[{fr:'Écran',en:'Screen'}],[{fr:'Type d\'écran',en:'Screen type'}],[{fr:'Processeur',en:'Processor'}],[{fr:'Recharge',en:'Charging'}],[{fr:'Pile',en:'Battery'}],[{fr:'Poids',en:'Weight'}],[{fr:'Robustesse',en:'Rugged rating'}],[{fr:'Prix approx.',en:'Rough price'}]];
+const K=[
+ {cls:'rec',tag:'g',t:{fr:'Premier choix',en:'Top recommendation'},name:'Galaxy XCover7 Pro 128 Go',nameEn:'Galaxy XCover7 Pro 128 GB',pr:3,
+  kv:[SP('6,6 po','6.6 in'),SP('LCD, 120 Hz'),SP('Snapdragon 7s Gen 3'),SP('15 W + POGO'),SP('4 350 mAh, remplaçable','4,350 mAh, replaceable'),SP('240 g'),SP('IP68, MIL-STD-810H')],
+  role:{fr:'Pour les opérateurs de déneigement, d\'épandage, de balais et de collecte, et les appareils partagés entre équipes.',en:'For snow clearing, spreading, sweeping and collection operators, and devices shared between crews.'},
+  pts:[
+   ['p',{fr:'Robuste: IP68, MIL-STD-810H, testé de -20 °C à 71 °C et pour des chutes de 1,5 m.',en:'Rugged: IP68, MIL-STD-810H, tested from -20 °C to 71 °C and for 1.5 m drops.'}],
+   ['p',{fr:'Écran utilisable avec des gants et les mains mouillées.',en:'Screen works with gloves and wet hands.'}],
+   ['p',{fr:'Pile remplaçable et recharge par contacts POGO.',en:'Replaceable battery and POGO pin charging.'}],
+   ['p',{fr:'Deux boutons programmables et 7 ans de mises à jour.',en:'Two programmable keys and 7 years of updates.'}],
+   ['p',{fr:'Support de recharge RAM dédié: <a href="https://baseline.io/hardware/xcoverpro7" target="_top">voir l\'ensemble de fixation</a>.',en:'Dedicated RAM charging dock: <a href="https://baseline.io/hardware/xcoverpro7" target="_top">see the mount kit</a>.'}],
+   ['m',{fr:'Processeur de milieu de gamme: suffisant pour les routes, à valider pour une détection vidéo IA intensive.',en:'Mid-range processor: fine for routes, to be confirmed for heavy video AI detection.'}],
+   ['m',{fr:'Écran LCD moins lumineux en plein soleil que les modèles AMOLED, et plus lourd.',en:'LCD screen is less bright in direct sun than the AMOLED models, and heavier.'}]
+  ]},
+ {cls:'',tag:'y',t:{fr:'Option 2',en:'Option 2'},name:'Galaxy S26 FE 128 Go',nameEn:'Galaxy S26 FE 128 GB',pr:3,
+  kv:[SP('6,7 po','6.7 in'),SP('Dynamic AMOLED 2X, 120 Hz'),SP('Exynos 2500'),SP('45 W + 15 W sans fil','45 W + 15 W wireless'),SP('4 900 mAh'),SP('193 g'),SP('IP68')],
+  role:{fr:'Pour les équipes qui utilisent la détection par caméra (graffitis, déchets, nids-de-poule) et pour les gestionnaires.',en:'For crews using camera detection (graffiti, litter, potholes) and for managers.'},
+  pts:[
+   ['p',{fr:'Le processeur le plus puissant du groupe, conçu pour l\'IA sur l\'appareil: la meilleure option pour la vidéo IA.',en:'The most powerful processor of the group, built for on-device AI: the best option for video AI.'}],
+   ['p',{fr:'Écran AMOLED très lumineux (jusqu\'à 1 900 nits), lisible en plein soleil.',en:'Very bright AMOLED screen (up to 1,900 nits), readable in direct sun.'}],
+   ['p',{fr:'Recharge sans fil 15 W et 7 ans de mises à jour.',en:'15 W wireless charging and 7 years of updates.'}],
+   ['m',{fr:'Pas de certification militaire ni de mode gants: prévoir un étui robuste.',en:'No military certification or glove mode: plan for a rugged case.'}],
+   ['m',{fr:'Pile non remplaçable, pas de carte microSD, support universel requis.',en:'Non-replaceable battery, no microSD card, universal holder required.'}]
+  ]},
+ {cls:'',tag:'o',t:{fr:'Option 3',en:'Option 3'},name:'Galaxy A57 128 Go',nameEn:'Galaxy A57 128 GB',pr:2,
+  kv:[SP('6,7 po','6.7 in'),SP('Super AMOLED+, 120 Hz'),SP('Exynos 1680'),SP('45 W'),SP('5 000 mAh'),SP('179 g'),SP('IP68')],
+  role:{fr:'Pour les superviseurs et contremaîtres qui utilisent Citycare pour le guidage et le suivi des routes, sans vidéo IA.',en:'For supervisors and foremen who use Citycare for route guidance and tracking, without video AI.'},
+  pts:[
+   ['p',{fr:'Le moins cher, la plus grosse pile (5 000 mAh) et le plus léger.',en:'The least expensive, the largest battery (5,000 mAh) and the lightest.'}],
+   ['p',{fr:'Écran AMOLED très lumineux, lisible en plein soleil.',en:'Very bright AMOLED screen, readable in direct sun.'}],
+   ['m',{fr:'Processeur de milieu de gamme: correct pour les routes, mais nos essais sur un Galaxy de la série A ont donné de mauvais résultats en vidéo IA.',en:'Mid-range processor: fine for routes, but our tests on a Galaxy A-series phone gave poor results with video AI.'}],
+   ['m',{fr:'Pas de certification militaire ni de mode gants, pile non remplaçable, support universel requis.',en:'No military certification or glove mode, non-replaceable battery, universal holder required.'}]
+  ]},
+ {cls:'',tag:'r',t:{fr:'Surdimensionné',en:'Overkill'},name:'Galaxy S26 FE 256 Go',nameEn:'Galaxy S26 FE 256 GB',pr:4,
+  kv:[SP('6,7 po','6.7 in'),SP('Dynamic AMOLED 2X, 120 Hz'),SP('Exynos 2500'),SP('45 W + 15 W sans fil','45 W + 15 W wireless'),SP('4 900 mAh'),SP('193 g'),SP('IP68')],
+  role:{fr:'Identique au modèle 128 Go, avec le double de stockage.',en:'Identical to the 128 GB model, with twice the storage.'},
+  pts:[
+   ['m',{fr:'Les routes, actifs et photos de Citycare sont conservés dans le nuage: 128 Go suffisent largement.',en:'Citycare routes, assets and photos are stored in the cloud: 128 GB is plenty.'}],
+   ['p',{fr:'La différence de prix couvre une bonne partie d\'un ensemble de fixation.',en:'The price difference covers much of a mount kit.'}]
+  ]}
+];
+document.getElementById('picksGrid').innerHTML=K.map(k=>'<article class="pick '+k.cls+'"><span class="tag '+k.tag+'">'+L(k.t)+'</span><h3>'+L({fr:k.name,en:k.nameEn})+'</h3><p class="role">'+L(k.role)+'</p><div class="kv">'+KV.map((h,i)=>'<div><small>'+L(h[0])+'</small><span>'+(i<7?L(k.kv[i]):$$(k.pr))+'</span></div>').join('')+'</div><ul>'+k.pts.map(p=>'<li class="'+p[0]+'"><i>'+(p[0]==='p'?'+':'−')+'</i><span>'+L(p[1])+'</span></li>').join('')+'</ul></article>').join('');
+
+const Y=o=>'<span class="y">'+(o?L(o):L({fr:'Oui',en:'Yes'}))+'</span>';
+const N=o=>'<span class="n">'+(o?L(o):L({fr:'Non',en:'No'}))+'</span>';
+const S=(fr,en)=>L({fr:fr,en:en||fr});
+const R=[
+ [S('Écran','Screen'),S('6,6 po LCD, 120 Hz','6.6 in LCD, 120 Hz'),S('6,7 po Super AMOLED+, 120 Hz','6.7 in Super AMOLED+, 120 Hz'),S('6,7 po Dynamic AMOLED 2X, 120 Hz','6.7 in Dynamic AMOLED 2X, 120 Hz')],
+ [S('Luminosité','Brightness'),S('Environ 600 nits, Vision Booster','About 600 nits, Vision Booster'),S('Jusqu\'à 1 900 nits','Up to 1,900 nits'),S('Jusqu\'à 1 900 nits','Up to 1,900 nits')],
+ [S('Processeur','Processor'),'Snapdragon 7s Gen 3','Exynos 1680','Exynos 2500'],
+ [S('Mémoire vive','RAM'),S('6 Go','6 GB'),S('8 Go','8 GB'),S('8 Go','8 GB')],
+ [S('Stockage','Storage'),S('128 Go','128 GB'),S('128 Go','128 GB'),S('128 Go ou 256 Go','128 GB or 256 GB')],
+ [S('Carte microSD','microSD card'),Y({fr:'Oui, jusqu\'à 2 To',en:'Yes, up to 2 TB'}),N(),N()],
+ [S('Pile','Battery'),'<span class="num">4 350 mAh</span>','<span class="num">5 000 mAh</span>','<span class="num">4 900 mAh</span>'],
+ [S('Pile remplaçable','Replaceable battery'),Y(),N(),N()],
+ [S('Recharge','Charging'),S('15 W par câble, contacts POGO','15 W wired, POGO pins'),S('45 W par câble','45 W wired'),S('45 W par câble, 15 W sans fil','45 W wired, 15 W wireless')],
+ [S('Étanchéité','Water and dust'),'IP68','IP68','IP68'],
+ [S('Robustesse militaire','Military rating'),Y({fr:'MIL-STD-810H',en:'MIL-STD-810H'}),N(),N()],
+ [S('Températures testées','Tested temperatures'),Y({fr:'-20 °C à 71 °C',en:'-20 °C to 71 °C'}),N({fr:'Non certifié',en:'Not certified'}),N({fr:'Non certifié',en:'Not certified'})],
+ [S('Gants et écran mouillé','Gloves and wet screen'),Y({fr:'Oui, mode dédié',en:'Yes, dedicated mode'}),N({fr:'Réglage de sensibilité seulement',en:'Sensitivity setting only'}),N({fr:'Réglage de sensibilité seulement',en:'Sensitivity setting only'})],
+ [S('Boutons programmables','Programmable keys'),Y({fr:'Oui, 2',en:'Yes, 2'}),N(),N()],
+ [S('Poids et épaisseur','Weight and thickness'),'<span class="num">240 g · 10,2 mm</span>','<span class="num">179 g · 6,9 mm</span>','<span class="num">193 g · 7,4 mm</span>'],
+ [S('Mises à jour','Updates'),S('7 ans','7 years'),S('6 ans','6 years'),S('7 ans','7 years')],
+ [S('Ensemble de fixation Citycare','Citycare mount kit'),Y({fr:'Support RAM dédié',en:'Dedicated RAM dock'}),N({fr:'Support universel',en:'Universal holder'}),N({fr:'Support universel',en:'Universal holder'})]
+];
+const head='<thead><tr><th></th><th class="hl">Galaxy XCover7 Pro</th><th>Galaxy A57</th><th>Galaxy S26 FE</th></tr></thead>';
+document.getElementById('specs').innerHTML=head+'<tbody>'+R.map(r=>'<tr><th scope="row">'+r[0]+'</th><td class="hl" data-l="XCover7 Pro">'+r[1]+'</td><td data-l="A57">'+r[2]+'</td><td data-l="S26 FE">'+r[3]+'</td></tr>').join('')+'</tbody>';
+
+const C=[
+ [{fr:'Toujours fixé, toujours en recharge',en:'Always mounted, always charging'},{fr:'Le téléphone suit la route pendant tout le quart. Un support solide et une alimentation 12 V permanente comptent plus que la taille de la pile.',en:'The phone follows the route for the whole shift. A solid mount and constant 12 V power matter more than battery size.'},{fr:'Avantage: XCover7 Pro',en:'Edge: XCover7 Pro'}],
+ [{fr:'Pile pour un quart complet',en:'Battery for a full shift'},{fr:'À Ville-Marie, un iPhone 7 a consommé environ 15 % de pile sur un quart de huit heures d\'arrosage. Les quatre appareils ont de la marge.',en:'In Ville-Marie, an iPhone 7 used about 15% of its battery over an eight-hour watering shift. All four devices have room to spare.'},{fr:'Les quatre conviennent',en:'All four qualify'}],
+ [{fr:'Froid, chocs et vibrations',en:'Cold, impacts and vibration'},{fr:'En déneigement, l\'appareil subit le froid, la condensation et les vibrations de la cabine. Seul le XCover7 Pro est testé pour ces conditions.',en:'In snow clearing, the device faces cold, condensation and cab vibration. Only the XCover7 Pro is tested for these conditions.'},{fr:'Avantage: XCover7 Pro',en:'Edge: XCover7 Pro'}],
+ [{fr:'Utilisation avec des gants',en:'Use with gloves'},{fr:'Changer de route ou confirmer une tâche doit se faire sans retirer ses gants. Les boutons programmables peuvent lancer Citycare d\'une touche.',en:'Switching routes or confirming a task should not require removing gloves. Programmable keys can open Citycare with one press.'},{fr:'Avantage: XCover7 Pro',en:'Edge: XCover7 Pro'}],
+ [{fr:'Vidéo IA et détection',en:'Video AI and detection'},{fr:'La caméra repère graffitis, déchets, nids-de-poule et trottoirs dangereux en analysant la vidéo sur l\'appareil. C\'est le processeur qui fait la différence, pas la caméra.',en:'The camera spots graffiti, litter, potholes and unsafe sidewalks by analyzing video on the device. The processor makes the difference, not the camera.'},{fr:'Avantage: Galaxy S26 FE',en:'Edge: Galaxy S26 FE'}],
+ [{fr:'Durée de vie',en:'Service life'},{fr:'Six à sept ans de mises à jour de sécurité sur tous les modèles. La pile remplaçable du XCover7 Pro prolonge sa vie utile sans changer d\'appareil.',en:'Six to seven years of security updates on all models. The XCover7 Pro\'s replaceable battery extends its life without replacing the device.'},{fr:'Avantage: XCover7 Pro',en:'Edge: XCover7 Pro'}]
+];
+document.getElementById('crit').innerHTML=C.map(c=>'<div class="c"><h3>'+L(c[0])+'</h3><p>'+L(c[1])+'</p><span class="w">'+L(c[2])+'</span></div>').join('');
+
+const root=document.documentElement,btns=document.querySelectorAll('.lang button');
+const set=l=>{root.dataset.l=l;root.lang=l;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));};
+btns.forEach(b=>b.addEventListener('click',()=>{set(b.dataset.set);try{history.replaceState(null,'','#'+b.dataset.set)}catch(e){location.hash=b.dataset.set}}));
+const fromHash=()=>{const h=location.hash.slice(1);if(h==='en'||h==='fr')set(h);};
+fromHash();window.addEventListener('hashchange',fromHash);
+}
+</script>
+</body>
+</html>
