@@ -1,0 +1,353 @@
+{
+ "type": "FeatureCollection",
+ "name": "Plow Route 01 segments",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "sequence": 1,
+    "street": "Chemin de la Fourche",
+    "from": "Route start",
+    "to": "Chemin du Bois",
+    "travel_direction_fr": "N",
+    "travel_direction_en": "North",
+    "length_m": 176,
+    "priority": "high",
+    "tags": [
+     "Snow route"
+    ],
+    "driver_comment": "Start of route. Drop the blade here and plow full width.",
+    "restriction_from": "07h00",
+    "restriction_to": "08h00"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -73.856148,
+      45.51851
+     ],
+     [
+      -73.856074,
+      45.518863
+     ],
+     [
+      -73.855711,
+      45.519651
+     ],
+     [
+      -73.85568,
+      45.519755
+     ],
+     [
+      -73.855691,
+      45.51985
+     ],
+     [
+      -73.855786,
+      45.52003
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "sequence": 2,
+    "street": "Chemin du Bois",
+    "from": "Chemin de la Fourche",
+    "to": "Chemin des Rocailles",
+    "travel_direction_fr": "E",
+    "travel_direction_en": "East",
+    "length_m": 130,
+    "priority": "medium",
+    "tags": [],
+    "driver_comment": "Narrow street. Watch for parked cars on the north side.",
+    "restriction_from": "",
+    "restriction_to": ""
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -73.855786,
+      45.52003
+     ],
+     [
+      -73.854353,
+      45.520627
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "sequence": 3,
+    "street": "Chemin des Rocailles",
+    "from": "Chemin du Bois",
+    "to": "Chemin du Bois",
+    "travel_direction_fr": "S",
+    "travel_direction_en": "South",
+    "length_m": 78,
+    "priority": "medium",
+    "tags": [
+     "Narrow street"
+    ],
+    "driver_comment": "Short connector. Push snow to the bank, not onto driveways.",
+    "restriction_from": "",
+    "restriction_to": ""
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -73.854353,
+      45.520627
+     ],
+     [
+      -73.853653,
+      45.520126
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "sequence": 4,
+    "street": "Chemin du Bois",
+    "from": "Chemin des Rocailles",
+    "to": "Chemin du Tour",
+    "travel_direction_fr": "E",
+    "travel_direction_en": "East",
+    "length_m": 57,
+    "priority": "medium",
+    "tags": [],
+    "driver_comment": "Slow down before the chemin du Tour intersection.",
+    "restriction_from": "",
+    "restriction_to": ""
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -73.853653,
+      45.520126
+     ],
+     [
+      -73.852996,
+      45.520344
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "sequence": 5,
+    "street": "Chemin du Tour",
+    "from": "Chemin du Bois",
+    "to": "Chemin du Mistral",
+    "travel_direction_fr": "E",
+    "travel_direction_en": "East",
+    "length_m": 95,
+    "priority": "high",
+    "tags": [
+     "Priority street",
+     "Baseline office"
+    ],
+    "driver_comment": "Passes the Baseline office at 324 chemin du Tour. Keep the entrance clear.",
+    "restriction_from": "07h00",
+    "restriction_to": "08h00"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -73.852996,
+      45.520344
+     ],
+     [
+      -73.852129,
+      45.519741
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "sequence": 6,
+    "street": "Chemin du Mistral",
+    "from": "Chemin du Tour",
+    "to": "Croissant London",
+    "travel_direction_fr": "S",
+    "travel_direction_en": "South",
+    "length_m": 159,
+    "priority": "low",
+    "tags": [],
+    "driver_comment": "Wide street. One pass each way.",
+    "restriction_from": "",
+    "restriction_to": ""
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -73.852129,
+      45.519741
+     ],
+     [
+      -73.851043,
+      45.51898
+     ],
+     [
+      -73.850949,
+      45.518945
+     ],
+     [
+      -73.85084,
+      45.518932
+     ],
+     [
+      -73.850556,
+      45.518932
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "sequence": 7,
+    "street": "Croissant London",
+    "from": "Chemin du Mistral",
+    "to": "Rue Pariseau",
+    "travel_direction_fr": "N",
+    "travel_direction_en": "North",
+    "length_m": 170,
+    "priority": "medium",
+    "tags": [
+     "Salt first"
+    ],
+    "driver_comment": "When icy, salt before plowing.",
+    "restriction_from": "",
+    "restriction_to": ""
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -73.850556,
+      45.518932
+     ],
+     [
+      -73.850458,
+      45.519025
+     ],
+     [
+      -73.84959,
+      45.519658
+     ],
+     [
+      -73.84945,
+      45.519739
+     ],
+     [
+      -73.849349,
+      45.519772
+     ],
+     [
+      -73.849233,
+      45.519774
+     ],
+     [
+      -73.84889,
+      45.51974
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "sequence": 8,
+    "street": "Rue Pariseau",
+    "from": "Croissant London",
+    "to": "End of route",
+    "travel_direction_fr": "N",
+    "travel_direction_en": "North",
+    "length_m": 181,
+    "priority": "low",
+    "tags": [
+     "Residential"
+    ],
+    "driver_comment": "End of route. Return to the depot.",
+    "restriction_from": "",
+    "restriction_to": ""
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -73.84889,
+      45.51974
+     ],
+     [
+      -73.848851,
+      45.519946
+     ],
+     [
+      -73.848868,
+      45.520013
+     ],
+     [
+      -73.848923,
+      45.520083
+     ],
+     [
+      -73.849241,
+      45.520273
+     ],
+     [
+      -73.849314,
+      45.52036
+     ],
+     [
+      -73.849352,
+      45.520452
+     ],
+     [
+      -73.849348,
+      45.520566
+     ],
+     [
+      -73.849301,
+      45.520664
+     ],
+     [
+      -73.849184,
+      45.520763
+     ],
+     [
+      -73.849064,
+      45.520812
+     ],
+     [
+      -73.848955,
+      45.520833
+     ],
+     [
+      -73.848842,
+      45.520829
+     ],
+     [
+      -73.848598,
+      45.520776
+     ]
+    ]
+   }
+  }
+ ]
+}

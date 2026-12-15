@@ -1,0 +1,2 @@
+Record ID,Status,Name,Description,Assigned To,Co Workers,Workspace,Priority,Task Status,Start On,End On,Location,Address,Type,Tags,Relates To,Refusal Reason
+,Active,Hydrant inspection,Annual inspection of hydrant 0001,jane.doe@example.com,,PWX,medium,assigned,2027-01-12 08:00:00,2027-01-12 10:00:00,"-73.8518,45.5201","324 chemin du Tour, Laval, QC",Inspection,Outdoor,,

@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en" data-l="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Import, export and API gateway</title>
+<meta name="claude:search" content="Bilingual (English and French) client reference for importing and exporting data in Citycare, Baseline Telematics' municipal operations platform, laid out like the Baseline web portal, for all Baseline products, with a link to the API gateway documentation: top bar, collapsible left menu with an icon and format chip per object, and Import and Export tabs. Covers workspaces, invitations, colleagues, types, tags, refusal reasons, locations, assets, vehicles, devices, tasks and routes, with exact CSV columns, accepted values, templates and a detailed GeoJSON route specification.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Baseline Design System tokens (project/tokens.json) */
+:root{color-scheme:light dark;--accent:#0072E5;--accent-hover:#0064CA;--accent-text:light-dark(#005BB8,#4DA3FF);--accent-tint:light-dark(#E6F0FF,#0E2A4A);--mark:#0072E5;--page:light-dark(#F5F5F7,#121214);--surface:light-dark(#FFFFFF,#1C1C1E);--sunken:light-dark(#EEEEF2,#18181B);--line:light-dark(#E3E3E8,#333338);--ink:light-dark(#1C1C1E,#F2F2F7);--muted:light-dark(#5C5C61,#A1A1A8);--icon-ui:light-dark(#808080,#8E8E93);--scrim:light-dark(rgba(0,0,0,.35),rgba(0,0,0,.55));
+--chip-blue-bg:light-dark(#E3EEFF,#10294D);--chip-blue-text:light-dark(#1A5FB4,#7FB2FF);--chip-green-bg:light-dark(#E6F4E8,#133A1B);--chip-green-text:light-dark(#1E5E22,#7FD98B);--chip-yellow-bg:light-dark(#FFF6CC,#3D3405);--chip-yellow-text:light-dark(#6B5300,#F2D96B);--chip-red-text:light-dark(#A32020,#FF8A80);--chip-grey-bg:light-dark(#EDEDF0,#2C2C30);--chip-grey-text:light-dark(#4A4A50,#C4C4CA);
+--radius-sm:8px;--radius-md:10px;--radius-lg:12px;--radius-pill:999px;--topbar:58px;--side:228px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.55 Nunito,"SF Pro Rounded",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html[data-l=en] [lang=fr],html[data-l=fr] [lang=en]{display:none}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+a{color:var(--accent-text)}
+code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;overflow-wrap:anywhere}
+:not(pre)>code{background:var(--sunken);padding:1px 6px;border-radius:6px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bl-i{display:inline-flex;flex:none;color:var(--icon-ui)}.bl-i svg{width:100%;height:100%}
+.bl-chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:var(--radius-pill);white-space:nowrap;line-height:1.5}
+.chip-blue{background:var(--chip-blue-bg);color:var(--chip-blue-text)}.chip-green{background:var(--chip-green-bg);color:var(--chip-green-text)}.chip-yellow{background:var(--chip-yellow-bg);color:var(--chip-yellow-text)}
+.bl-btn{display:inline-flex;align-items:center;gap:8px;font:700 14px/1.2 Nunito,sans-serif;padding:11px 16px;border-radius:var(--radius-sm);border:1px solid transparent;cursor:pointer;white-space:nowrap;text-decoration:none}
+.bl-btn.sm{padding:7px 12px;font-size:13px}
+.bl-btn.primary{background:var(--accent);color:#fff}.bl-btn.primary:hover{background:var(--accent-hover)}.bl-btn.primary .bl-i{color:#fff}
+.bl-btn.secondary{background:transparent;color:var(--accent-text);border-color:var(--line)}.bl-btn.secondary:hover{border-color:var(--accent)}.bl-btn.secondary .bl-i{color:var(--accent-text)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bl-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;height:var(--topbar);padding:0 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.bl-logo{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:var(--ink);text-decoration:none}
+.bl-logo .m{display:inline-flex;height:26px;color:var(--mark)}.bl-logo .m svg{height:100%;width:auto}
+.ttl{font-weight:700;color:var(--muted);font-size:15px;padding-left:12px;border-left:1px solid var(--line);white-space:nowrap}
+.bl-search{display:flex;align-items:center;gap:8px;height:40px;border:1px solid var(--line);border-radius:var(--radius-pill);padding:0 14px;background:var(--page);width:320px;margin-left:auto}
+.bl-search:focus-within{border-color:var(--accent);background:var(--surface)}
+.bl-search input{flex:1;border:0;background:none;outline:none;font:inherit;font-size:16px;color:var(--ink)}
+.lang{display:flex;background:var(--sunken);border-radius:var(--radius-pill);padding:3px}
+.lang button{font:700 13px Nunito,sans-serif;border:0;background:none;color:var(--muted);min-height:34px;padding:0 12px;border-radius:var(--radius-pill);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--surface);color:var(--accent-text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#menuBtn{display:none;border:0;background:none;width:44px;height:44px;margin-left:-8px;cursor:pointer;color:var(--icon-ui)}
+#menuBtn svg{width:22px;height:22px}
+@media(max-width:960px){.ttl{display:none}.bl-search{width:220px}}
+.thm{display:flex;background:var(--sunken);border-radius:var(--radius-pill);padding:3px}.thm button{display:grid;place-items:center;border:0;background:none;color:var(--muted);min-height:34px;min-width:36px;padding:0 9px;border-radius:var(--radius-pill);cursor:pointer;font:700 12px Nunito,sans-serif}.thm button svg{width:17px;height:17px}.thm button[aria-pressed=true]{background:var(--surface);color:var(--accent-text);box-shadow:0 1px 3px rgba(0,0,0,.12)}@media(max-width:760px){#menuBtn{display:grid;place-items:center}.bl-search{display:none}.lang{margin-left:auto}.lang button{padding:0 9px}.thm button{min-width:32px;padding:0 6px}.thm .ta{display:none}}
+</style>
+<header class="bl-top">
+  <button id="menuBtn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5h18V8H3zm0 5.25h18v2.5H3zM3 16h18v2.5H3z"/></svg></button>
+  <a class="bl-logo" href="#overview"><span class="m" id="brandMark"></span>Baseline</a>
+  <span class="ttl"><span lang="en">Import, export &amp; API gateway</span><span lang="fr">Importation, exportation et passerelle API</span></span>
+  <label class="bl-search"><span id="srchIc" style="display:inline-flex"></span><input id="q" type="search" placeholder="Search objects" aria-label="Search objects"></label>
+  <div class="lang" role="group" aria-label="Language / Langue"><button type="button" data-set="en" aria-pressed="true">EN</button><button type="button" data-set="fr" aria-pressed="false">FR</button></div>
+  <div class="thm" role="group" aria-label="Theme / Thème"><button type="button" data-theme-set="auto" aria-pressed="true" data-t-en="Automatic, follows your device" data-t-fr="Automatique, selon votre appareil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg></button><button type="button" data-theme-set="light" aria-pressed="false" data-t-en="Light" data-t-fr="Clair"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button><button type="button" data-theme-set="dark" aria-pressed="false" data-t-en="Dark" data-t-fr="Sombre"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg></button></div>
+</header>
+
+<style>
+#shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:calc(100vh - var(--topbar))}
+#shell.rail{--side:64px}
+aside.side{position:sticky;top:var(--topbar);height:calc(100vh - var(--topbar));background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column}
+#nav{flex:1;overflow:auto;padding:6px 0}
+.gh{display:flex;align-items:center;width:100%;border:0;background:none;font:700 12px Nunito,sans-serif;color:var(--muted);padding:12px 14px 4px;cursor:pointer;text-align:left}
+.gh .chev{margin-left:auto;display:inline-flex;width:7px;height:11px;color:var(--icon-ui);transform:rotate(90deg);transition:transform .15s}
+.gh .chev svg{width:100%;height:100%}
+.grp.shut .chev{transform:none}.grp.shut .gi{display:none}
+.gi a{display:flex;align-items:center;gap:10px;padding:8px 14px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;min-height:38px}
+.gi a:hover{background:var(--sunken);color:var(--ink)}
+.gi a[aria-current=page]{color:var(--accent-text);font-weight:700;background:var(--accent-tint);box-shadow:inset 3px 0 0 var(--accent)}
+.gi a[aria-current=page] .bl-i{color:var(--accent-text)}
+.gi a .lb{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gi a .bl-chip{font-size:11px;padding:1px 7px}
+.empty{color:var(--muted);padding:14px;margin:0;font-size:14px}
+#colBtn{display:flex;align-items:center;gap:10px;border:0;border-top:1px solid var(--line);background:var(--surface);padding:12px 14px;font:700 13px Nunito,sans-serif;color:var(--muted);cursor:pointer;min-height:46px}
+#colBtn:hover{color:var(--ink)}
+#colIc{display:inline-flex;transition:transform .15s}
+.rail .gh span,.rail .gi .lb,.rail .gi .bl-chip,.rail #colBtn .cl{display:none}
+.rail .gh{display:none}.rail .grp.shut .gi{display:block}.rail .grp+.grp{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+.rail .gi a{justify-content:center;padding:10px 0}
+.rail #colBtn{justify-content:center}.rail #colIc{transform:rotate(180deg)}
+#scrim{display:none}
+@media(max-width:760px){
+ #shell,#shell.rail{--side:0px;grid-template-columns:minmax(0,1fr)}
+ aside.side{position:fixed;left:0;top:var(--topbar);z-index:25;width:280px;transform:translateX(-100%);transition:transform .2s}
+ .drawer aside.side{transform:none}
+ .drawer #scrim{display:block;position:fixed;inset:var(--topbar) 0 0 0;background:var(--scrim);z-index:20}
+ #colBtn{display:none}
+ .rail .gh span,.rail .gi .lb,.rail .gi .bl-chip{display:revert}.rail .gi a{justify-content:flex-start;padding:8px 14px}.rail .gh{display:flex}.rail .grp.shut .gi{display:none}.rail .grp+.grp{border-top:0;margin-top:0;padding-top:0}
+}
+</style>
+<div id="shell">
+<aside class="side" aria-label="Objects">
+  <nav id="nav"></nav>
+  <button id="colBtn" type="button" aria-expanded="true"><span id="colIc"></span><span class="cl"><span lang="en">Collapse menu</span><span lang="fr">Réduire le menu</span></span></button>
+</aside>
+<div id="scrim"></div>
+
+<style>
+main{padding:22px 32px 48px}
+.wrapc{max-width:1180px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:10px}
+.crumb a{color:var(--muted);text-decoration:none}.crumb a:hover{color:var(--accent-text)}
+.crumb i{display:inline-flex;width:6px;height:10px;color:var(--icon-ui)}.crumb i svg{width:100%;height:100%}
+.ph{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ph>.bl-i{color:var(--accent)}
+.ph h1{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.lead{color:var(--muted);font-size:15px;max-width:78ch;margin:8px 0 0}
+.bl-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:18px}
+.bl-tab{font:700 14px Nunito,sans-serif;background:none;border:0;color:var(--muted);padding:10px 12px;border-bottom:2px solid transparent;cursor:pointer;margin-bottom:-1px;min-height:44px}
+.bl-tab.on{color:var(--accent-text);border-color:var(--accent)}
+.sec{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px 22px}
+.sec h3{font-size:17px;font-weight:800;margin-bottom:8px}
+.sec>p{margin:6px 0;max-width:80ch}
+.muted{color:var(--muted)}
+@media(max-width:760px){main{padding:16px 14px 40px}.sec{padding:16px}}
+table{width:100%;border-collapse:collapse;font-size:14px;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;margin-top:6px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--sunken);font-weight:700;font-size:13px;color:var(--muted)}
+tbody th{font-weight:700;white-space:nowrap}
+tr:last-child th,tr:last-child td{border-bottom:0}
+.req{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:var(--radius-pill);white-space:nowrap}
+.req.y{background:var(--chip-blue-bg);color:var(--chip-blue-text)}.req.c{background:var(--chip-yellow-bg);color:var(--chip-yellow-text)}.req.n{background:var(--chip-grey-bg);color:var(--chip-grey-text)}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack tbody th,.stack td{border:0;padding:3px 12px;white-space:normal}.stack td.ex:empty{display:none}}
+.code{margin-top:10px;background:var(--sunken);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden}
+.code pre{margin:0;padding:14px 16px;overflow:auto;font:12.5px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre}
+.code .acts{display:flex;gap:8px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);align-items:center;background:var(--surface);flex-wrap:wrap}
+.code .acts>span{font-size:13px;font-weight:700;color:var(--muted);margin-right:auto}
+.note{display:flex;gap:10px;align-items:flex-start;border-radius:var(--radius-lg);padding:12px 14px;margin-top:12px;background:var(--accent-tint)}
+.note>.bl-i{color:var(--accent-text);margin-top:1px}
+.note.w{background:var(--chip-yellow-bg)}.note.w>.bl-i{color:var(--chip-yellow-text)}
+.note p{margin:0;font-size:14px}
+ul.chk{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+ul.chk li{display:flex;gap:10px;font-size:14px;max-width:84ch}
+ul.chk li>.bl-i{margin-top:2px;color:var(--chip-green-text)}
+ul.chk li.x>.bl-i{color:var(--chip-red-text)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font:700 12px ui-monospace,Menlo,monospace;background:var(--sunken);border:1px solid var(--line);border-radius:6px;padding:3px 7px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.card{border:1px solid var(--line);border-radius:var(--radius-lg);padding:14px 16px;background:var(--surface)}
+.sec .card{background:var(--page)}
+.card h4{font-size:15px;font-weight:800;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card h4 .bl-i{color:var(--accent)}
+.card p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.card ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.card li{font-size:14px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--page);border:1px solid var(--line);border-radius:var(--radius-lg);padding:12px;font-size:14px;color:var(--muted)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:12px;margin-bottom:8px}
+.steps li strong{display:block;font-size:14px;color:var(--ink)}
+.steps li a{font-weight:700}
+@media(max-width:1100px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.loop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.loop>span{background:var(--accent-tint);color:var(--accent-text);border-radius:var(--radius-pill);padding:6px 14px;font-weight:700;font-size:14px}
+.loop i{font-style:normal;color:var(--icon-ui);font-weight:800}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
+.sw div{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:var(--radius-sm);padding:6px 8px;font:700 13px ui-monospace,Menlo,monospace}
+.sw b{flex:none;width:18px;height:18px;border-radius:5px;border:1px solid rgba(0,0,0,.15)}
+dl.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:10px 0 0;font-size:14px}
+dl.kv dt{font-weight:700}dl.kv dd{margin:0;color:var(--muted)}
+.help{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px 20px}
+.help div{flex:1 1 360px}.help h4{font-size:15px;font-weight:800}.help p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.dlall{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}.dlall>div{flex:1 1 360px}
+.foot{margin-top:18px;font-size:13px;color:var(--muted)}
+</style>
+<main><div class="wrapc">
+  <div id="panel" aria-live="polite"></div>
+  <div class="help"><div><h4><span lang="en">Your data isn’t in this format yet?</span><span lang="fr">Vos données ne sont pas encore dans ce format?</span></h4><p><span lang="en">Send us a spreadsheet, a PDF list, a GIS shapefile, an intersection list or a map. Our team converts it into import-ready files and validates them before they touch your account. Write to pasavoie@baseline.io.</span><span lang="fr">Envoyez-nous un chiffrier, une liste en PDF, un fichier de forme SIG, une liste d’intersections ou une carte. Notre équipe le convertit en fichiers prêts à importer et les valide avant qu’ils touchent votre compte. Écrivez à pasavoie@baseline.io.</span></p></div><a class="bl-btn primary" href="mailto:pasavoie@baseline.io?subject=Citycare%20import"><span lang="en">Email Baseline</span><span lang="fr">Écrire à Baseline</span></a></div>
+  <p class="foot"><strong>Baseline Telematics</strong>, Laval, Québec · <span lang="en">Reference for the Citycare import and export tools, as of December 2026.</span><span lang="fr">Référence des outils d’importation et d’exportation Citycare, en date de décembre 2026.</span></p>
+</div></main>
+</div>
+
+<script>
+{
+
+const root=document.documentElement;
+const L=a=>'<span lang="en">'+a[0]+'</span><span lang="fr">'+a[1]+'</span>';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const C=s=>'<code>'+esc(s)+'</code>';
+const REQ={y:['Required','Obligatoire'],c:['Conditional','Conditionnel'],n:['Optional','Facultatif']};
+
+/* shared column texts */
+const T={
+ rid:(p)=>['Leave empty to create a new record. Fill it with the existing ID'+(p?' (for example '+C(p)+')':'')+' to update that record.','Laissez vide pour créer un nouvel enregistrement. Inscrivez l’ID existant'+(p?' (par exemple '+C(p)+')':'')+' pour mettre cet enregistrement à jour.'],
+ status:[C('Active')+' (default) or '+C('Archived')+'.',C('Active')+' (par défaut) ou '+C('Archived')+'.'],
+ name:['3 to 30 characters.','3 à 30 caractères.'],
+ desc:(n)=>['Up to '+n+' characters.','Jusqu’à '+n.replace(',',' ')+' caractères.'],
+ type:['One type name. A new name creates the type automatically. Must match the English name exactly, including capitals.','Un nom de type. Un nouveau nom crée le type automatiquement. Doit correspondre exactement au nom anglais, majuscules comprises.'],
+ tags:['Several tags separated by commas, in one cell between quotes. New tags are created automatically.','Plusieurs étiquettes séparées par des virgules, dans une seule cellule entre guillemets. Les nouvelles étiquettes sont créées automatiquement.'],
+ wsMulti:['One or more workspace prefixes, separated by commas. The workspaces must already exist.','Un ou plusieurs préfixes d’espace de travail, séparés par des virgules. Les espaces doivent déjà exister.'],
+ wsOne:['One workspace prefix only. It must already exist.','Un seul préfixe d’espace de travail. Il doit déjà exister.'],
+ point:['A point written '+C('longitude,latitude')+' (longitude first), in one cell between quotes.','Un point écrit '+C('longitude,latitude')+' (longitude en premier), dans une seule cellule entre guillemets.'],
+ routes:['Route IDs, separated by commas. The routes must already exist.','ID de routes, séparés par des virgules. Les routes doivent déjà exister.'],
+ relEnt:['The object this applies to: '+C('Asset')+', '+C('Location')+', '+C('Task')+', '+C('Vehicle')+', '+C('Route')+', '+C('Colleague')+' or '+C('Device')+'.','L’objet visé: '+C('Asset')+', '+C('Location')+', '+C('Task')+', '+C('Vehicle')+', '+C('Route')+', '+C('Colleague')+' ou '+C('Device')+'.'],
+ wsScope:['One workspace prefix to limit it to that workspace. Empty means the whole account.','Un préfixe pour le limiter à cet espace de travail. Vide signifie tout le compte.'],
+ color:['A Citycare color name (see the color list in Start here). Empty means gray. Despite the column name, not a hex code.','Un nom de couleur Citycare (voir la liste dans Pour commencer). Vide signifie gris. Malgré le nom de la colonne, pas un code hexadécimal.'],
+ nm:(lng,lngFr)=>['Name in '+lng+', up to 100 characters.','Nom en '+lngFr+', jusqu’à 100 caractères.'],
+ bool:['true or false.','true ou false.'],
+ role:['One column per workspace, named '+C('Workspace_')+' plus the prefix. Value: '+C('Owner')+', '+C('Contributor')+', '+C('Reviewer')+', '+C('Viewer')+' or '+C('None')+'. Empty means no access.','Une colonne par espace de travail, nommée '+C('Workspace_')+' suivi du préfixe. Valeur: '+C('Owner')+', '+C('Contributor')+', '+C('Reviewer')+', '+C('Viewer')+' ou '+C('None')+'. Vide signifie aucun accès.']
+};
+const NAMES4=[['Name En','c',['English name, up to 100 characters. At least one name is required.','Nom anglais, jusqu’à 100 caractères. Au moins un nom est obligatoire.']],['Name Fr','c',T.nm('French','français')],['Name Sp','c',T.nm('Spanish','espagnol')],['Name Pt','c',T.nm('Portuguese','portugais')]];
+const FILL4=['Fill all four names. A blank name falls back to English, so French, Spanish and Portuguese users would see English labels.','Remplissez les quatre noms. Un nom vide revient à l’anglais: les utilisateurs francophones, hispanophones et lusophones verraient des libellés en anglais.'];
+const ROLES='<div class="cards"><div class="card"><h4>'+C('Owner')+'</h4><p>'+L(['Managers and directors who run the workspace.','Gestionnaires et directeurs qui gèrent l’espace.'])+'</p></div><div class="card"><h4>'+C('Contributor')+'</h4><p>'+L(['Field employees and operators who do the work.','Employés et opérateurs sur le terrain qui font le travail.'])+'</p></div><div class="card"><h4>'+C('Reviewer')+'</h4><p>'+L(['Supervisors and foremen who follow and review the work.','Superviseurs et contremaîtres qui suivent et révisent le travail.'])+'</p></div><div class="card"><h4>'+C('Viewer')+' · '+C('None')+'</h4><p>'+L(['Viewer is read-only. None removes access to that workspace.','Viewer est en lecture seule. None retire l’accès à cet espace.'])+'</p></div></div>';
+const EXP_POINTS=['Points are exported as latitude,longitude, but the import expects longitude,latitude. Swap the two numbers before re-importing, otherwise every point moves to the wrong place.','Les points sont exportés en latitude,longitude, mais l’importation attend longitude,latitude. Inversez les deux nombres avant de réimporter, sinon chaque point se retrouve au mauvais endroit.'];
+const EXP_EXTRA=['Columns that exist only in the export are for information. Delete them before re-importing.','Les colonnes qui n’existent que dans l’exportation sont informatives. Supprimez-les avant de réimporter.'];
+
+/* objects */
+const E={
+ workspaces:{g:'acct',f:'CSV',n:['Workspaces','Espaces de travail'],
+  s:['Workspaces split your account into departments or teams, such as Public Works, Parks or Water. Every object belongs to at least one workspace, so create them first.','Les espaces de travail divisent votre compte en services ou en équipes, comme Travaux publics, Parcs ou Eau. Chaque objet appartient à au moins un espace: créez-les en premier.'],
+  h:['Record ID','Name En','Name Fr','Parent Workspace'],
+  c:[['Record ID','y',['The workspace prefix: exactly 3 uppercase letters, A to Z, no digits, unique in your account. It is the workspace’s permanent ID and cannot be renamed later.','Le préfixe de l’espace: exactement 3 lettres majuscules, A à Z, sans chiffres, unique dans votre compte. C’est l’ID permanent de l’espace; il ne peut pas être renommé.']],
+     ['Name En','c',['English name, up to 100 characters. At least one name is required.','Nom anglais, jusqu’à 100 caractères. Au moins un nom est obligatoire.']],
+     ['Name Fr','c',['French name, up to 100 characters. If empty, French users see the English name.','Nom français, jusqu’à 100 caractères. S’il est vide, les utilisateurs francophones voient le nom anglais.']],
+     ['Parent Workspace','n',['Prefix of the parent workspace, to nest one workspace under another. The parent must already exist or appear on an earlier row.','Préfixe de l’espace parent, pour imbriquer un espace dans un autre. Le parent doit déjà exister ou figurer sur une ligne précédente.']]],
+  r:[['PWX','Public Works','Travaux publics',''],['PRK','Parks','Parcs','PWX'],['RDS','Roads','Voirie','PWX']],
+  t:[['Choose prefixes carefully. They are permanent and appear throughout Citycare, in IDs and imports.','Choisissez les préfixes avec soin. Ils sont permanents et apparaissent partout dans Citycare, dans les ID et les importations.'],['List parent workspaces before their children.','Inscrivez les espaces parents avant leurs enfants.'],['Fill both names so French and English users each see their own language.','Remplissez les deux noms pour que chacun voie sa langue.']],
+  x:{s:['The workspaces export lists every workspace with its prefix and names. Use it to rename workspaces: names can change, prefixes cannot.','L’exportation des espaces liste chaque espace avec son préfixe et ses noms. Utilisez-la pour renommer des espaces: les noms peuvent changer, pas les préfixes.'],
+   only:['Prefix'],d:[['The export names the columns '+C('English Name')+' and '+C('French Name')+'. Rename them '+C('Name En')+' and '+C('Name Fr')+' before re-importing.','L’exportation nomme les colonnes '+C('English Name')+' et '+C('French Name')+'. Renommez-les '+C('Name En')+' et '+C('Name Fr')+' avant de réimporter.']]}},
+
+ invitations:{g:'acct',f:'CSV',n:['Invitations','Invitations'],
+  s:['Invitations are how new people join your account. Each person gets an email, accepts it and becomes a colleague. Use this import to invite a whole team at once, with their roles already set.','Les invitations permettent aux nouvelles personnes de joindre votre compte. Chaque personne reçoit un courriel, l’accepte et devient un collègue. Utilisez cette importation pour inviter toute une équipe d’un coup, avec ses rôles déjà définis.'],
+  h:['Record ID','Status','First Name','Last Name','Email','Mobile Phone','PIN','Account Admin','Account Billing','Account Configurator','Workspace_PWX','Workspace_PRK','Send Email','Invite Message'],
+  c:[['Record ID','n',['Leave empty for new invitations.','Laissez vide pour les nouvelles invitations.']],
+     ['Status','n',['Leave empty. Citycare sets it (pending, approved, expired).','Laissez vide. Citycare le définit (pending, approved, expired).']],
+     ['First Name','y',['Up to 250 characters.','Jusqu’à 250 caractères.']],
+     ['Last Name','y',['Up to 250 characters.','Jusqu’à 250 caractères.']],
+     ['Email','y',['The address the invitation is sent to. Each email only once per file.','L’adresse où l’invitation est envoyée. Chaque courriel une seule fois par fichier.']],
+     ['Mobile Phone','n',['International format, for example '+C('+15145550123')+'.','Format international, par exemple '+C('+15145550123')+'.']],
+     ['PIN','n',['Exactly 6 digits, unique across the account. Used to sign in on shared devices. Format the column as text so leading zeros are kept.','Exactement 6 chiffres, unique dans le compte. Sert à se connecter sur les appareils partagés. Formatez la colonne en texte pour garder les zéros au début.']],
+     ['Account Admin','n',[C('true')+' gives the account Admin role.',C('true')+' donne le rôle Admin du compte.']],
+     ['Account Billing','n',[C('true')+' gives access to billing.',C('true')+' donne accès à la facturation.']],
+     ['Account Configurator','n',[C('true')+' gives the Configurator role, for account settings.',C('true')+' donne le rôle Configurateur, pour les paramètres du compte.']],
+     ['Workspace_PWX','n',T.role],
+     ['Workspace_PRK','n',['Same as above, one column for each workspace in your account.','Comme ci-dessus, une colonne par espace de travail de votre compte.']],
+     ['Send Email','n',[C('true')+' (default) sends the invitation email right away.',C('true')+' (par défaut) envoie le courriel d’invitation immédiatement.']],
+     ['Invite Message','n',['A personal message added to the email, up to 2,000 characters.','Un message personnel ajouté au courriel, jusqu’à 2 000 caractères.']]],
+  r:[['','','Jane','Doe','jane.doe@city.ca','+15145550123','042817','false','false','false','Owner','Viewer','true','Welcome to Citycare!'],['','','Marc','Tremblay','marc.tremblay@city.ca','','538201','false','false','false','Contributor','','true','']],
+  t:[['Replace '+C('Workspace_PWX')+' and '+C('Workspace_PRK')+' with your own prefixes, one column per workspace.','Remplacez '+C('Workspace_PWX')+' et '+C('Workspace_PRK')+' par vos propres préfixes, une colonne par espace.'],['A row without an email cannot become an invitation.','Une ligne sans courriel ne peut pas devenir une invitation.'],['Each PIN must be unique across the whole account, including people already in it.','Chaque NIP doit être unique dans tout le compte, y compris pour les personnes déjà inscrites.']],
+  more:()=>'<div class="sec"><h3>'+L(['Which workspace role?','Quel rôle d’espace?'])+'</h3>'+ROLES+'</div>',
+  x:{s:['The invitations export shows every invitation and its status, so you can see who has not joined yet.','L’exportation des invitations montre chaque invitation et son statut, pour voir qui n’a pas encore joint le compte.'],
+   only:['Email Invite Sent On'],d:[['Status shows '+C('pending')+', '+C('approved')+' or '+C('expired')+'. To revoke pending invitations in bulk, set Status to '+C('revoked')+' and re-import with the Record ID.','Le statut affiche '+C('pending')+', '+C('approved')+' ou '+C('expired')+'. Pour révoquer des invitations en attente en lot, mettez le statut à '+C('revoked')+' et réimportez avec le Record ID.']]}},
+
+ colleagues:{g:'acct',f:'CSV',u:['Update only','Mise à jour seulement'],n:['Colleagues','Collègues'],
+  s:['Colleagues are the people who have joined your account. This import only updates existing colleagues: names, PIN, account roles and workspace access. To add people, use Invitations.','Les collègues sont les personnes qui ont joint votre compte. Cette importation met seulement à jour les collègues existants: noms, NIP, rôles du compte et accès aux espaces. Pour ajouter des personnes, utilisez les invitations.'],
+  h:['Record ID','Email','First Name','Last Name','PIN','Account Admin','Account Billing','Account Configurator','Workspace_PWX','Workspace_PRK'],
+  c:[['Record ID','c',['The colleague’s ID, from the export. Required if Email is empty.','L’ID du collègue, tiré de l’exportation. Obligatoire si le courriel est vide.']],
+     ['Email','c',['Used to find the colleague. Required if Record ID is empty. An email cannot be changed by import.','Sert à trouver le collègue. Obligatoire si le Record ID est vide. Un courriel ne peut pas être modifié par importation.']],
+     ['First Name','n',['Updates the first name.','Met à jour le prénom.']],['Last Name','n',['Updates the last name.','Met à jour le nom.']],
+     ['PIN','n',['Exactly 6 digits. Replaces the current PIN.','Exactement 6 chiffres. Remplace le NIP actuel.']],
+     ['Account Admin','n',T.bool],['Account Billing','n',T.bool],['Account Configurator','n',T.bool],
+     ['Workspace_PWX','n',['Owner, Contributor, Reviewer, Viewer, or None to remove access.','Owner, Contributor, Reviewer, Viewer, ou None pour retirer l’accès.']],
+     ['Workspace_PRK','n',['One column for each workspace in your account.','Une colonne par espace de travail de votre compte.']]],
+  r:[['','jane.doe@city.ca','Jane','Doe','042817','true','false','false','Owner','Reviewer']],
+  t:[['Always start from a fresh colleagues export, change only what you need and keep every other value in the file.','Partez toujours d’une exportation récente des collègues, changez seulement ce qui doit l’être et gardez toutes les autres valeurs dans le fichier.'],['Use '+C('None')+' to remove someone’s access to a workspace.','Utilisez '+C('None')+' pour retirer l’accès d’une personne à un espace.']],
+  w:['People cannot be created with this import. New people go through Invitations.','Cette importation ne crée pas de personnes. Les nouvelles personnes passent par les invitations.'],
+  more:()=>'<div class="sec"><h3>'+L(['Workspace roles','Rôles d’espace'])+'</h3>'+ROLES+'</div>',
+  x:{s:['The colleagues export is the starting point for every colleague update.','L’exportation des collègues est le point de départ de toute mise à jour des collègues.'],
+   only:['User Name','Last Login On','User Created On','Status','Mobile Phone'],d:[]}},
+
+ types:{g:'lists',f:'CSV',n:['Types','Types'],
+  s:['A type is the main category of an object: Hydrant, Generator, Pothole, Plow truck. Each type belongs to one kind of object and has a color and a name in four languages.','Un type est la catégorie principale d’un objet: borne-fontaine, génératrice, nid-de-poule, camion de déneigement. Chaque type appartient à une sorte d’objet et a une couleur et un nom en quatre langues.'],
+  h:['Record ID','Related Entity','Workspaces','Color Hex','Name En','Name Fr','Name Sp','Name Pt'],
+  c:[['Record ID','n',T.rid()],['Related Entity','y',T.relEnt],['Workspaces','n',T.wsScope],['Color Hex','n',T.color]].concat(NAMES4),
+  r:[['','Asset','','red','Hydrant','Borne-fontaine','Hidrante','Hidrante'],['','Task','PWX','orange','Pothole','Nid-de-poule','Bache','Buraco'],['','Vehicle','','yellow','Plow truck','Camion de déneigement','Camión quitanieves','Caminhão limpa-neve']],
+  t:[FILL4,['Types are created automatically when another import uses a new name, but they start gray and in English only. Import them first to get colors and translations from day one.','Les types sont créés automatiquement quand une autre importation utilise un nouveau nom, mais ils sont alors gris et en anglais seulement. Importez-les en premier pour avoir couleurs et traductions dès le départ.'],['The same name can exist for two objects: Inspection for tasks and Inspection for assets are two rows.','Le même nom peut exister pour deux objets: Inspection pour les tâches et Inspection pour les actifs font deux lignes.'],['Other imports refer to a type by its English name, exactly. “Hydrant”, “hydrant” and “Fire Hydrant” would be three different types.','Les autres importations désignent un type par son nom anglais, exactement. « Hydrant », « hydrant » et « Fire Hydrant » seraient trois types différents.']],
+  x:{s:['The types export lists every type with its object, color and names.','L’exportation des types liste chaque type avec son objet, sa couleur et ses noms.'],
+   only:['Status'],d:[['The export names the columns '+C('English Name')+', '+C('French Name')+', '+C('Spanish Name')+', '+C('Portugese Name')+'. Rename them '+C('Name En')+', '+C('Name Fr')+', '+C('Name Sp')+', '+C('Name Pt')+'.','L’exportation nomme les colonnes '+C('English Name')+', '+C('French Name')+', '+C('Spanish Name')+', '+C('Portugese Name')+'. Renommez-les '+C('Name En')+', '+C('Name Fr')+', '+C('Name Sp')+', '+C('Name Pt')+'.'],['System types have readable IDs such as '+C('roadPothole')+'; types you created have long IDs. Keep them as they are.','Les types du système ont des ID lisibles comme '+C('roadPothole')+'; ceux que vous avez créés ont de longs ID. Gardez-les tels quels.']]}},
+
+ tags:{g:'lists',f:'CSV',n:['Tags','Étiquettes'],
+  s:['Tags are descriptors added on top of the type, such as Outdoor, Heavy equipment or School zone. An object has one type and can have many tags.','Les étiquettes sont des descripteurs ajoutés au type, comme Extérieur, Équipement lourd ou Zone scolaire. Un objet a un type et peut avoir plusieurs étiquettes.'],
+  h:['Record ID','Related Entity','Workspaces','Color Hex','Name En','Name Fr','Name Sp','Name Pt'],
+  c:[['Record ID','n',T.rid()],['Related Entity','y',T.relEnt],['Workspaces','n',T.wsScope],['Color Hex','n',T.color]].concat(NAMES4),
+  r:[['','Asset','','blue','Outdoor','Extérieur','Exterior','Externo'],['','Task','','red','School zone','Zone scolaire','Zona escolar','Zona escolar']],
+  t:[FILL4,['No commas in tag names: other imports separate tags with commas. Write “Pumps & Valves”, not “Pumps, Valves”.','Pas de virgule dans les noms d’étiquettes: les autres importations séparent les étiquettes par des virgules. Écrivez « Pompes et vannes », pas « Pompes, vannes ».'],['Other imports refer to a tag by its English name, exactly.','Les autres importations désignent une étiquette par son nom anglais, exactement.']],
+  x:{s:['The tags export lists every tag with its object, color and names.','L’exportation des étiquettes liste chaque étiquette avec son objet, sa couleur et ses noms.'],
+   only:['Status'],d:[['Colors may export as a code such as '+C('ffff0000')+'. Replace it with the color name ('+C('red')+') before re-importing.','Les couleurs peuvent être exportées sous forme de code comme '+C('ffff0000')+'. Remplacez-le par le nom de la couleur ('+C('red')+') avant de réimporter.'],['Rename '+C('English Name')+' … '+C('Portugese Name')+' to '+C('Name En')+' … '+C('Name Pt')+'.','Renommez '+C('English Name')+' … '+C('Portugese Name')+' en '+C('Name En')+' … '+C('Name Pt')+'.']]}},
+
+ refusal:{g:'lists',f:'CSV',n:['Refusal reasons','Motifs de refus'],
+  s:['Refusal reasons are what a crew picks when a task is marked “will not do”. A short, shared list keeps reports clean.','Les motifs de refus sont ce qu’une équipe choisit quand une tâche est marquée « ne sera pas faite ». Une liste courte et commune garde les rapports clairs.'],
+  h:['Record ID','Name En','Name Fr','Name Sp','Name Pt','Workspaces'],
+  c:[['Record ID','n',T.rid()]].concat(NAMES4,[['Workspaces','n',T.wsScope]]),
+  r:[['','Weather conditions','Conditions météo','Condiciones climáticas','Condições climáticas',''],['','Access blocked','Accès bloqué','Acceso bloqueado','Acesso bloqueado',''],['','Equipment unavailable','Équipement non disponible','Equipo no disponible','Equipamento indisponível','PWX']],
+  t:[FILL4,['Merge near-duplicates (“Rain”, “Snow”, “Bad weather”) into one reason such as Weather conditions.','Regroupez les quasi-doublons (« Pluie », « Neige », « Mauvais temps ») en un seul motif comme Conditions météo.']],
+  more:()=>'<div class="sec"><h3>'+L(['A good starting list','Une bonne liste de départ'])+'</h3><div class="chips">'+[['Weather conditions','Conditions météo'],['Equipment unavailable','Équipement non disponible'],['Safety concern','Enjeu de sécurité'],['Access blocked','Accès bloqué'],['Duplicate request','Demande en double'],['Outside municipal jurisdiction','Hors juridiction municipale'],['Resident not present','Résident absent'],['Private property','Propriété privée']].map(a=>'<span class="chip" style="font-family:Nunito,sans-serif;font-size:13px">'+L(a)+'</span>').join('')+'</div></div>',
+  x:{s:['The refusal reasons export lists every reason with its names.','L’exportation des motifs de refus liste chaque motif avec ses noms.'],
+   only:['Status','Color Hex'],d:[['Rename '+C('English Name')+' … '+C('Portugese Name')+' to '+C('Name En')+' … '+C('Name Pt')+'.','Renommez '+C('English Name')+' … '+C('Portugese Name')+' en '+C('Name En')+' … '+C('Name Pt')+'.']]}},
+
+ locations:{g:'obj',f:'CSV',id:'LC-0001',n:['Locations','Lieux'],
+  s:['Locations are areas: parks, parcels, depot yards, sectors. Draw each one as a polygon, or give a center point and a radius.','Les lieux sont des zones: parcs, terrains, cours de garage, secteurs. Tracez chacun en polygone, ou donnez un point central et un rayon.'],
+  h:['Record ID','Status','Name','Description','Type','Tags','Workspace','Centroid','Zone Meters','Coordinates','Related Routes'],
+  c:[['Record ID','n',T.rid('LC-0001')],['Status','n',T.status],['Name','y',T.name],['Description','n',T.desc('200')],['Type','n',T.type],['Tags','n',T.tags],['Workspace','y',T.wsMulti],
+     ['Centroid','c',['The center point, '+C('longitude,latitude')+'. Required when Coordinates is empty.','Le point central, '+C('longitude,latitude')+'. Obligatoire si Coordinates est vide.']],
+     ['Zone Meters','c',['Radius around the centroid, in <strong>kilometres</strong> despite the name, up to 10. '+C('0.5')+' means 500 m. Required with a centroid.','Rayon autour du centre, en <strong>kilomètres</strong> malgré le nom, jusqu’à 10. '+C('0.5')+' signifie 500 m. Obligatoire avec un centre.']],
+     ['Coordinates','c',['The outline as a GeoJSON polygon, longitude first, first point repeated as the last point. Required when Centroid is empty.','Le contour en polygone GeoJSON, longitude en premier, premier point répété comme dernier point. Obligatoire si Centroid est vide.']],
+     ['Related Routes','n',T.routes]],
+  r:[['','Active','Parc Jarry','Main park','Park','','PRK','','','{"type":"Polygon","coordinates":[[[-73.6301,45.5341],[-73.6262,45.5318],[-73.6231,45.5345],[-73.6270,45.5369],[-73.6301,45.5341]]]}',''],['','Active','Garage municipal','Public works depot yard','Depot','','PWX','-73.7120,45.5610','0.2','','']],
+  t:[['Use a polygon whenever you have the outline. Citycare calculates the center for you, so leave Centroid and Zone Meters empty.','Utilisez un polygone dès que vous avez le contour. Citycare calcule le centre: laissez Centroid et Zone Meters vides.'],['Zone Meters is in kilometres. Writing 50 for 50 metres means 50 km and the row is rejected.','Zone Meters est en kilomètres. Écrire 50 pour 50 mètres signifie 50 km et la ligne est rejetée.'],['A location made of several separate pieces (MultiPolygon) must be split into one location per piece.','Un lieu fait de plusieurs morceaux séparés (MultiPolygon) doit être divisé en un lieu par morceau.'],['Very detailed outlines with thousands of points can be simplified without changing the shape.','Les contours très détaillés de milliers de points peuvent être simplifiés sans changer la forme.']],
+  x:{s:['The locations export lists every location with its outline, its center and its ID ('+C('LC-0001')+').','L’exportation des lieux liste chaque lieu avec son contour, son centre et son ID ('+C('LC-0001')+').'],
+   only:['Created On','Created By','System ID'],d:[EXP_POINTS,['Polygons already export longitude first and can be re-imported as they are.','Les polygones sont déjà exportés longitude en premier et peuvent être réimportés tels quels.'],['The export fills both the centroid and the polygon. When a polygon is present, empty Centroid and Zone Meters before re-importing.','L’exportation remplit le centre et le polygone. Si un polygone est présent, videz Centroid et Zone Meters avant de réimporter.']]}},
+
+ assets:{g:'obj',f:'CSV',id:'AT-0001',n:['Assets','Actifs'],
+  s:['Assets are the points you look after in the field: hydrants, catch basins, benches, signs, generators.','Les actifs sont les points que vous entretenez sur le terrain: bornes-fontaines, puisards, bancs, panneaux, génératrices.'],
+  h:['Record ID','Status','Name','Description','Type','Tags','Workspace','Location','Action Radius','Related Routes'],
+  c:[['Record ID','n',T.rid('AT-0001')],['Status','n',T.status],['Name','y',T.name],['Description','n',T.desc('200')],['Type','n',T.type],['Tags','n',T.tags],['Workspace','y',T.wsMulti],['Location','y',T.point],
+     ['Action Radius','n',['Radius around the asset, in metres. A positive number.','Rayon autour de l’actif, en mètres. Un nombre positif.']],['Related Routes','n',T.routes]],
+  r:[['','Active','Generator A','Main backup generator','Generator','Heavy Equipment, Outdoor','PWX','-73.5674,45.5019','50',''],['','Active','Hydrant 0412','','Hydrant','','PWX','-73.7105,45.5598','','']],
+  t:[['Longitude comes first. In Québec, longitude is around -73 and latitude around 45.','La longitude vient en premier. Au Québec, la longitude est autour de -73 et la latitude autour de 45.'],['Names are limited to 30 characters. Shorten long names and keep the full text in Description.','Les noms sont limités à 30 caractères. Raccourcissez les noms longs et gardez le texte complet dans la description.'],['Only have addresses? Send them to us and we convert them to coordinates.','Vous n’avez que des adresses? Envoyez-les-nous, nous les convertissons en coordonnées.']],
+  x:{s:['The assets export lists every asset with its ID ('+C('AT-0001')+'), position, type and tags.','L’exportation des actifs liste chaque actif avec son ID ('+C('AT-0001')+'), sa position, son type et ses étiquettes.'],
+   only:['Created On','Created By','System ID','Pictures'],d:[EXP_POINTS,['An Action Radius of '+C('0')+' must be emptied or set to a positive number.','Un Action Radius de '+C('0')+' doit être vidé ou remplacé par un nombre positif.'],['Assets created by hand may have names under 3 characters. Lengthen them (for example '+C('RC')+' to '+C('RC-01')+') or the row is rejected.','Les actifs créés à la main peuvent avoir des noms de moins de 3 caractères. Allongez-les (par exemple '+C('RC')+' en '+C('RC-01')+'), sinon la ligne est rejetée.']]}},
+
+ vehicles:{g:'obj',f:'CSV',n:['Vehicles','Véhicules'],
+  s:['Your fleet: plows, sweepers, trucks, pickups. Vehicles are linked to the devices that travel in them.','Votre flotte: chasse-neige, balais, camions, camionnettes. Les véhicules sont liés aux appareils qui y voyagent.'],
+  h:['Record ID','Status','Name','Description','Type','Tags','Workspace','VIN','Make','Model','Year','Color','Licence Plate','Odometer','Cradle ID'],
+  c:[['Record ID','n',T.rid()],['Status','n',T.status],['Name','y',['3 to 30 characters. The unit number plus a short label works well: '+C('Truck 01')+'. Pad short numbers: '+C('053')+', not '+C('53')+'.','3 à 30 caractères. Le numéro d’unité suivi d’un court libellé fonctionne bien: '+C('Truck 01')+'. Complétez les numéros courts: '+C('053')+', pas '+C('53')+'.']],['Description','n',T.desc('200')],['Type','n',T.type],['Tags','n',T.tags],
+     ['Workspace','y',T.wsOne],
+     ['VIN','n',['Exactly 17 characters, uppercase, no I, O or Q.','Exactement 17 caractères, en majuscules, sans I, O ni Q.']],
+     ['Make','n',['Free text.','Texte libre.']],['Model','n',['Free text.','Texte libre.']],['Year','n',['4 digits.','4 chiffres.']],
+     ['Color','n',['A Citycare color name (see Start here). Empty means gray.','Un nom de couleur Citycare (voir Pour commencer). Vide signifie gris.']],
+     ['Licence Plate','n',['Up to 10 characters.','Jusqu’à 10 caractères.']],
+     ['Odometer','n',['Whole number, up to 7 digits, in <strong>kilometres</strong>.','Nombre entier, jusqu’à 7 chiffres, en <strong>kilomètres</strong>.']],
+     ['Cradle ID','n',['Link of an in-vehicle phone cradle. Leave empty unless Baseline gave you one.','Lien d’un support de téléphone dans le véhicule. Laissez vide sauf si Baseline vous en a fourni un.']]],
+  r:[['','Active','Truck 01','10-wheel plow truck','Plow truck','Winter','PWX','1FVHG3DV5GHHA1234','Freightliner','M2 106','2022','orange','FHJ1234','48210',''],['','Active','Pickup 053','Supervisor pickup','Pickup','','RDS','','Ford','F-150','2024','white','','12500','']],
+  t:[['A vehicle belongs to one workspace only. If it serves two departments, pick the main one.','Un véhicule appartient à un seul espace. S’il sert deux services, choisissez le principal.'],['U.S. accounts: Citycare stores odometers in kilometres and shows miles on screen. Multiply miles by 1.609344 before importing.','Comptes américains: Citycare enregistre l’odomètre en kilomètres et affiche des milles à l’écran. Multipliez les milles par 1,609344 avant d’importer.'],['Check VINs for 0 vs O and 1 vs I: the letters I, O and Q never appear in a VIN.','Vérifiez les NIV pour 0 et O, 1 et I: les lettres I, O et Q n’apparaissent jamais dans un NIV.']],
+  x:{s:['The vehicles export lists every vehicle with its details and ID.','L’exportation des véhicules liste chaque véhicule avec ses détails et son ID.'],
+   only:['Created On','Created By','Trips'],d:[['The export names the column '+C('Workspaces')+'. Rename it '+C('Workspace')+' and keep a single prefix.','L’exportation nomme la colonne '+C('Workspaces')+'. Renommez-la '+C('Workspace')+' et gardez un seul préfixe.'],['Colors may export with a capital ('+C('Yellow')+'). Write them in lowercase ('+C('yellow')+').','Les couleurs peuvent être exportées avec une majuscule ('+C('Yellow')+'). Écrivez-les en minuscules ('+C('yellow')+').']]}},
+
+ devices:{g:'obj',f:'CSV',n:['Devices','Appareils'],
+  s:['The phones and tablets that run Citycare in your vehicles. A device is identified by its phone number.','Les téléphones et tablettes qui font fonctionner Citycare dans vos véhicules. Un appareil est identifié par son numéro de téléphone.'],
+  h:['Record ID','Status','Name','Description','Phone Number','Related Vehicle','Type','Tags','Workspace'],
+  c:[['Record ID','n',['For devices, the ID is the phone number. Leave empty to create.','Pour les appareils, l’ID est le numéro de téléphone. Laissez vide pour créer.']],['Status','n',T.status],
+     ['Name','n',['Up to 30 characters.','Jusqu’à 30 caractères.']],['Description','n',T.desc('200')],
+     ['Phone Number','y',['International format with no spaces: '+C('+15145550123')+'. Each number once.','Format international sans espaces: '+C('+15145550123')+'. Chaque numéro une seule fois.']],
+     ['Related Vehicle','n',['The vehicle’s Record ID (best) or its exact name. The vehicle must already exist.','Le Record ID du véhicule (idéal) ou son nom exact. Le véhicule doit déjà exister.']],
+     ['Type','n',T.type],['Tags','n',T.tags],['Workspace','n',['One workspace prefix. It must already exist.','Un préfixe d’espace. Il doit déjà exister.']]],
+  r:[['','Active','Truck 01 phone','XCover7 Pro','+15145550123','Truck 01','Phone','','PWX'],['','Active','Pickup 053 phone','','+15145550188','Pickup 053','Phone','','RDS']],
+  t:[['Import vehicles before devices, so each device can be linked to its vehicle.','Importez les véhicules avant les appareils, pour lier chaque appareil à son véhicule.'],['Wi-Fi tablets without a phone number cannot be imported.','Les tablettes Wi-Fi sans numéro de téléphone ne peuvent pas être importées.'],['From a carrier or device management export: the line number goes in Phone Number and the model in Type.','À partir d’une exportation de votre fournisseur ou de votre outil de gestion: le numéro de ligne va dans Phone Number et le modèle dans Type.']],
+  x:{s:['The devices export lists every phone number and the vehicle it is linked to.','L’exportation des appareils liste chaque numéro et le véhicule auquel il est lié.'],
+   only:[],d:[['Related Vehicle shows the vehicle’s Record ID, which you can re-import as is.','Related Vehicle affiche le Record ID du véhicule, que vous pouvez réimporter tel quel.'],['The export has no Type, Tags or Workspace columns. Add them back if you want to set them.','L’exportation n’a pas de colonnes Type, Tags ni Workspace. Ajoutez-les si vous voulez les définir.']]}},
+
+ tasks:{g:'obj',f:'CSV',id:'TK-0001',n:['Tasks','Tâches'],
+  s:['Work orders and service requests: a pothole to fill, a sign to replace, an inspection to do. Tasks can be assigned, scheduled and linked to an asset, a location or a route.','Bons de travail et requêtes: un nid-de-poule à boucher, un panneau à remplacer, une inspection à faire. Les tâches peuvent être assignées, planifiées et liées à un actif, un lieu ou une route.'],
+  h:['Record ID','Status','Name','Description','Assigned To','Co Workers','Workspace','Priority','Task Status','Start On','End On','Location','Address','Type','Tags','Relates To','Refusal Reason'],
+  c:[['Record ID','n',T.rid('TK-0001')],['Status','n',['Record status: '+C('Active')+' or '+C('Archived')+'. Not the progress of the work, see Task Status.','Statut de l’enregistrement: '+C('Active')+' ou '+C('Archived')+'. Pas l’avancement du travail, voir Task Status.']],['Name','y',T.name],['Description','n',T.desc('2,000')],
+     ['Assigned To','n',['One colleague, by email or user ID. They must already be in the account.','Un collègue, par courriel ou ID d’utilisateur. Il doit déjà être dans le compte.']],
+     ['Co Workers','n',['Other colleagues, emails separated by commas, in one cell between quotes.','Autres collègues, courriels séparés par des virgules, dans une cellule entre guillemets.']],
+     ['Workspace','y',T.wsOne],
+     ['Priority','n',[C('high')+', '+C('medium')+' or '+C('low')+'.',C('high')+', '+C('medium')+' ou '+C('low')+'.']],
+     ['Task Status','n',['Where the work stands. See the status list below.','L’avancement du travail. Voir la liste des statuts ci-dessous.']],
+     ['Start On','n',[C('YYYY-MM-DD HH:mm:ss')+', in your account’s local time.',C('YYYY-MM-DD HH:mm:ss')+', à l’heure locale de votre compte.']],
+     ['End On','n',['Same format. Must be after Start On.','Même format. Doit suivre Start On.']],
+     ['Location','n',T.point],['Address','n',['Civic address, free text.','Adresse civique, texte libre.']],['Type','n',T.type],['Tags','n',T.tags],
+     ['Relates To','n',['The Record ID of the asset, location or route this task is about, for example '+C('AT-0012')+' or '+C('LC-0003')+'.','Le Record ID de l’actif, du lieu ou de la route visé, par exemple '+C('AT-0012')+' ou '+C('LC-0003')+'.']],
+     ['Refusal Reason','n',['Only with Task Status '+C('will_not_do')+'. A refusal reason name; new names are created automatically.','Seulement avec le statut '+C('will_not_do')+'. Un nom de motif de refus; les nouveaux noms sont créés automatiquement.']]],
+  r:[['','Active','Pothole 123 Main','Deep pothole near the curb','jane.doe@city.ca','','PWX','high','assigned','2027-01-12 08:00:00','2027-01-12 16:00:00','-73.7114,45.5602','123 Main St, Laval','Pothole','School zone','',''],['','Active','Replace stop sign','','','','RDS','medium','open','','','-73.7090,45.5585','','Sign repair','','AT-0012','']],
+  t:[['Fill both Address and Location when you can: the task then appears on the map as soon as it is imported.','Remplissez Address et Location quand c’est possible: la tâche apparaît alors sur la carte dès l’importation.'],['Enter dates in your account’s local time. Citycare handles time zones.','Inscrivez les dates à l’heure locale de votre compte. Citycare gère les fuseaux horaires.'],['Write dates year first. 03/04/2027 can mean March 4 or April 3; 2027-04-03 cannot.','Écrivez les dates en commençant par l’année. 03/04/2027 peut vouloir dire le 4 mars ou le 3 avril; 2027-04-03, non.'],['Assignees and related objects that don’t exist yet can be left empty and added later with an update import.','Les assignés et objets liés qui n’existent pas encore peuvent rester vides et être ajoutés plus tard par une importation de mise à jour.']],
+  more:()=>'<div class="sec"><h3>'+L(['Task Status values','Valeurs de Task Status'])+'</h3><table class="stack"><thead><tr><th>'+L(['Value','Valeur'])+'</th><th>'+L(['Meaning','Signification'])+'</th><th>'+L(['Needs Assigned To','Exige Assigned To'])+'</th></tr></thead><tbody>'+[
+   ['open',['New, not assigned yet','Nouvelle, pas encore assignée'],0],['assigned',['Assigned to a colleague','Assignée à un collègue'],1],['accepted',['Accepted by the colleague','Acceptée par le collègue'],1],['on_route',['On the way to the site','En route vers le site'],1],['in_progress',['Work under way','Travail en cours'],1],['completed',['Done','Terminée'],0],['will_not_do',['Will not be done; add a Refusal Reason','Ne sera pas faite; ajoutez un motif de refus'],0]
+   ].map(s=>'<tr><th>'+C(s[0])+'</th><td>'+L(s[1])+'</td><td>'+(s[2]?L(['Yes','Oui']):'')+'</td></tr>').join('')+'</tbody></table></div>',
+  x:{s:['The tasks export gives every task with its ID ('+C('TK-0001')+') and its full history.','L’exportation des tâches donne chaque tâche avec son ID ('+C('TK-0001')+') et tout son historique.'],
+   only:['Created On','Created By','System ID','Pictures','…'],d:[EXP_POINTS,['The export adds about 70 history and alert columns (when the task was assigned, started, completed, and so on). They are for reporting; delete them before re-importing.','L’exportation ajoute environ 70 colonnes d’historique et d’alertes (quand la tâche a été assignée, commencée, terminée, etc.). Elles servent aux rapports; supprimez-les avant de réimporter.'],['The export has two Address columns: the task’s address, then the contact’s. Keep the first one.','L’exportation a deux colonnes Address: l’adresse de la tâche, puis celle du contact. Gardez la première.']]}},
+
+ routes:{g:'geo',f:'GeoJSON',n:['Routes','Routes'],
+  s:['Routes are the lines your crews follow: plowing, salting, sweeping, watering, collection, patrols. Each route is one GeoJSON file that carries both the lines and Citycare’s routing settings, so it imports in one step.','Les routes sont les lignes que suivent vos équipes: déneigement, épandage, balayage, arrosage, collecte, patrouilles. Chaque route est un fichier GeoJSON qui contient les lignes et les paramètres de routage Citycare: elle s’importe en une étape.']}
+};
+const GROUPS=[['start',['Start here','Pour commencer']],['acct',['Account setup','Configuration du compte']],['lists',['Lists','Listes']],['obj',['Objects','Objets']],['geo',['Geospatial','Géospatial']],['api',['API gateway','Passerelle API']]];
+const ORDER=['overview','workspaces','invitations','colleagues','types','tags','refusal','locations','assets','vehicles','devices','tasks','routes','api'];
+E.overview={g:'start',f:'',n:['Overview and rules','Aperçu et règles']};
+const API_URL='https://resident-production.uc.r.appspot.com/docs/api-gateway/';
+E.api={g:'api',f:'',url:API_URL,n:['API v1.1','API v1.1']};
+const DLMAP={};
+const dlUrl=n=>DLMAP[n]||'downloads/'+n;
+const FILES={workspaces:'workspaces',invitations:'invitations',colleagues:'colleagues',types:'types',tags:'tags',refusal:'refusal_reasons',locations:'locations',assets:'assets',vehicles:'vehicles',devices:'devices',tasks:'tasks'};
+
+/* csv helpers */
+const cell=v=>/[",\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':v;
+const csv=e=>[e.h.map(cell).join(',')].concat(e.r.map(r=>r.map(cell).join(','))).join('\n');
+const dl=(name,text,type)=>{const b=new Blob([text],{type:type||'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+const codeBox=(label,text,dlName,id)=>'<div class="code"><div class="acts"><span>'+label+'</span><button class="bl-btn secondary sm" data-copy="'+id+'">'+I('action-copy',14)+L(['Copy','Copier'])+'</button>'+(dlName?'<a class="bl-btn primary sm" href="'+dlUrl(dlName)+'" data-file="'+dlName+'" download>'+I('action-download',14)+L(['Download template','Télécharger le gabarit'])+'</a>':'')+'</div><pre id="'+id+'">'+esc(text)+'</pre></div>';
+const note=(a,k,i)=>'<div class="note '+(k||'')+'">'+I(k==='w'?'action-alert-circle':'support-info',18)+'<p>'+L(a)+'</p></div>';
+const list=(arr,x)=>'<ul class="chk">'+arr.map(a=>'<li class="'+(x||'')+'">'+I(x?'action-alert-circle':'action-check-circle',16)+'<span>'+L(a)+'</span></li>').join('')+'</ul>';
+
+/* renderers */
+function colTable(e){
+  return '<table class="stack"><thead><tr><th>'+L(['Column','Colonne'])+'</th><th>'+L(['Required','Requis'])+'</th><th>'+L(['What to enter','Quoi inscrire'])+'</th><th>'+L(['Example','Exemple'])+'</th></tr></thead><tbody>'+
+   e.c.map(c=>{const i=e.h.indexOf(c[0]);let ex='';for(const r of e.r){if(r[i]){ex=r[i];break}}if(ex.length>46)ex=ex.slice(0,44)+'…';
+    return '<tr><th scope="row"><code>'+esc(c[0])+'</code></th><td><span class="req '+c[1]+'">'+L(REQ[c[1]])+'</span></td><td>'+L(c[2])+'</td><td class="ex">'+(ex?C(ex):'')+'</td></tr>'}).join('')+'</tbody></table>';
+}
+function csvImport(k,e){
+  return (e.w?note(e.w,'w','!'):'')+
+  '<div class="sec"><h3>'+L(['File at a glance','Le fichier en bref'])+'</h3><p class="muted">'+L(['Columns in this exact order. The template file has the same columns with one demo row to replace with your data.','Colonnes dans cet ordre exact. Le fichier gabarit a les mêmes colonnes avec une ligne de démonstration à remplacer par vos données.'])+'</p>'+codeBox(L(['Example','Exemple'])+' · citycare_'+FILES[k]+'_template.csv',csv(e),'citycare_'+FILES[k]+'_template.csv','c_'+k)+'</div>'+
+  '<div class="sec"><h3>'+L(['Columns','Colonnes'])+'</h3>'+colTable(e)+'</div>'+
+  (e.more?e.more():'')+
+  '<div class="sec"><h3>'+L(['Tips and common mistakes','Conseils et erreurs fréquentes'])+'</h3>'+list(e.t)+'</div>';
+}
+function csvExport(k,e){
+  const x=e.x;
+  return '<div class="sec"><h3>'+L(['What you get','Ce que vous obtenez'])+'</h3><p>'+L(x.s)+'</p><p class="muted">'+L(['Exports are CSV files in the same family as the import, so they open in Excel or Google Sheets.','Les exportations sont des fichiers CSV de la même famille que l’importation: elles s’ouvrent dans Excel ou Google Sheets.'])+'</p></div>'+
+  '<div class="sec"><h3>'+L(['Edit in bulk: export, change, re-import','Modifier en lot: exporter, changer, réimporter'])+'</h3><div class="loop"><span>'+L(['1. Export','1. Exporter'])+'</span><i>→</i><span>'+L(['2. Edit in Excel or Sheets','2. Modifier dans Excel ou Sheets'])+'</span><i>→</i><span>'+L(['3. Keep the Record ID','3. Garder le Record ID'])+'</span><i>→</i><span>'+L(['4. Re-import','4. Réimporter'])+'</span></div>'+
+  note(['Rows with a Record ID update the existing record. Rows without one create new records, so never clear the Record ID column when editing.','Les lignes avec un Record ID mettent à jour l’enregistrement existant. Les lignes sans ID créent de nouveaux enregistrements: ne videz jamais la colonne Record ID en modifiant.'])+'</div>'+
+  ((x.d&&x.d.length)||x.only.length?'<div class="sec"><h3>'+L(['Before you re-import','Avant de réimporter'])+'</h3>'+(x.d.length?list(x.d,'x'):'')+
+   (x.only.length?'<p style="margin-top:14px">'+L(EXP_EXTRA)+'</p><div class="chips">'+x.only.map(o=>'<span class="chip">'+esc(o)+'</span>').join('')+'</div>':'')+'</div>':'')+
+  '<div class="sec"><h3>'+L(['Import columns, for reference','Colonnes d’importation, pour référence'])+'</h3><div class="chips">'+e.h.map(o=>'<span class="chip">'+esc(o)+'</span>').join('')+'</div></div>';
+}
+
+const COLORS=[['aqua','00FFFF'],['black','000000'],['blue','0000FF'],['fushia','FF00FF'],['gray','808080'],['green','009900'],['lime','00FF00'],['maroon','660099'],['navy','000080'],['olive','808000'],['orange','FFA629'],['purple','6600FF'],['red','FF0000'],['residentBlue','0A84FF'],['silver','C0C0C0'],['teal','006666'],['white','FFFFFF'],['yellow','E4D00A']];
+function overview(){
+  const fm='<div class="cards" style="margin-top:18px"><div class="card"><h4>'+I('entity-task',18)+L(['CSV for objects and lists','CSV pour les objets et les listes'])+' <span class="bl-chip chip-blue">CSV</span></h4><p>'+L(['Workspaces, people, types, tags, locations, assets, vehicles, devices and tasks. One row per record, one file per object.','Espaces de travail, personnes, types, étiquettes, lieux, actifs, véhicules, appareils et tâches. Une ligne par enregistrement, un fichier par objet.'])+'</p></div><div class="card"><h4>'+I('entity-route',18)+L(['GeoJSON for routes','GeoJSON pour les routes'])+' <span class="bl-chip chip-green">GeoJSON</span></h4><p>'+L(['Plow, salt, sweeping, collection and patrol routes. One route per file, lines plus Citycare’s routing settings.','Routes de déneigement, d’épandage, de balayage, de collecte et de patrouille. Une route par fichier, lignes et paramètres de routage Citycare.'])+'</p></div></div>';
+  const step=(k,txt)=>'<li><strong><a href="#'+k+'">'+L(E[k].n)+'</a></strong>'+L(txt)+'</li>';
+  return fm+'<div class="sec"><h3>'+L(['Rules for every CSV file','Règles pour tous les fichiers CSV'])+'</h3>'+list([
+   ['A '+C('.csv')+' file, comma-separated, saved in UTF-8 so accents survive. In Excel: Save As, “CSV UTF-8”.','Un fichier '+C('.csv')+', séparé par des virgules, enregistré en UTF-8 pour garder les accents. Dans Excel: Enregistrer sous, « CSV UTF-8 ».'],
+   ['First row is the column names. Use the names on this page; capitals, spaces and underscores are forgiven.','La première ligne contient les noms de colonnes. Utilisez les noms de cette page; majuscules, espaces et traits de soulignement sont tolérés.'],
+   ['One object per file, up to 50,000 rows. Split bigger files.','Un objet par fichier, jusqu’à 50 000 lignes. Divisez les fichiers plus gros.'],
+   ['Wait for an import to finish before starting another of the same object.','Attendez la fin d’une importation avant d’en lancer une autre du même objet.'],
+   ['A cell that contains commas (coordinates, tag lists, several workspaces) goes between double quotes: '+C('"-73.5674,45.5019"')+'.','Une cellule qui contient des virgules (coordonnées, listes d’étiquettes, plusieurs espaces) va entre guillemets: '+C('"-73.5674,45.5019"')+'.'],
+   ['Coordinates are '+C('longitude,latitude')+', longitude first, in decimal degrees.','Les coordonnées sont '+C('longitude,latitude')+', longitude en premier, en degrés décimaux.'],
+   ['Dates are '+C('YYYY-MM-DD HH:mm:ss')+' in your account’s local time.','Les dates sont '+C('YYYY-MM-DD HH:mm:ss')+' à l’heure locale de votre compte.'],
+   ['Yes/no columns take '+C('true')+' or '+C('false')+'.','Les colonnes oui/non prennent '+C('true')+' ou '+C('false')+'.']
+  ])+'</div>'+
+  '<div class="sec"><h3>'+L(['Create or update','Créer ou mettre à jour'])+'</h3><p>'+L(['Every file has a '+C('Record ID')+' column. Empty creates a new record; filled updates the record with that ID. To get the IDs, export first.','Chaque fichier a une colonne '+C('Record ID')+'. Vide, elle crée un nouvel enregistrement; remplie, elle met à jour l’enregistrement qui porte cet ID. Pour obtenir les ID, exportez d’abord.'])+'</p>'+
+   '<dl class="kv"><dt>'+L(E.assets.n)+'</dt><dd>'+C('AT-0001')+'</dd><dt>'+L(E.locations.n)+'</dt><dd>'+C('LC-0001')+'</dd><dt>'+L(E.tasks.n)+'</dt><dd>'+C('TK-0001')+'</dd><dt>'+L(E.workspaces.n)+'</dt><dd>'+L(['The prefix, such as '+C('PWX'),'Le préfixe, comme '+C('PWX')])+'</dd><dt>'+L(E.devices.n)+'</dt><dd>'+L(['The phone number','Le numéro de téléphone'])+'</dd><dt>'+L(['Others','Autres'])+'</dt><dd>'+L(['A generated ID, shown in the export','Un ID généré, visible dans l’exportation'])+'</dd></dl></div>'+
+  '<div class="sec"><h3>'+L(['Import order for a new account','Ordre d’importation pour un nouveau compte'])+'</h3><p class="muted">'+L(['Objects that others refer to come first. Workspaces, people and vehicles must exist before they are used; types, tags and refusal reasons are created on the fly, but importing them first gives you colors and translations.','Les objets auxquels les autres font référence passent en premier. Espaces, personnes et véhicules doivent exister avant d’être utilisés; types, étiquettes et motifs de refus se créent au besoin, mais les importer d’abord donne couleurs et traductions.'])+'</p><ol class="steps">'+
+   step('workspaces',['The structure everything else refers to.','La structure à laquelle tout fait référence.'])+
+   '<li><strong><a href="#types">'+L(E.types.n)+'</a>, <a href="#tags">'+L(E.tags.n)+'</a>, <a href="#refusal">'+L(E.refusal.n)+'</a></strong>'+L(['Your vocabulary, in four languages.','Votre vocabulaire, en quatre langues.'])+'</li>'+
+   step('invitations',['Your team, with roles.','Votre équipe, avec ses rôles.'])+
+   '<li><strong><a href="#locations">'+L(E.locations.n)+'</a>, <a href="#assets">'+L(E.assets.n)+'</a></strong>'+L(['What you look after.','Ce que vous entretenez.'])+'</li>'+
+   '<li><strong><a href="#vehicles">'+L(E.vehicles.n)+'</a>, <a href="#devices">'+L(E.devices.n)+'</a></strong>'+L(['Vehicles first, then the phones in them.','Les véhicules d’abord, puis leurs téléphones.'])+'</li>'+
+   step('routes',['The lines your crews follow.','Les lignes que suivent vos équipes.'])+
+   step('tasks',['The work, linked to all of the above.','Le travail, lié à tout ce qui précède.'])+
+   '<li><strong>'+L(['Follow-up updates','Mises à jour de suivi'])+'</strong>'+L(['Fill links that didn’t exist yet: assignees, related objects.','Remplissez les liens qui n’existaient pas encore: assignés, objets liés.'])+'</li></ol></div>'+
+  '<div class="sec"><h3>'+L(['Citycare color names','Noms de couleurs Citycare'])+'</h3><p class="muted">'+L(['Every color column (vehicles, types, tags) takes one of these names, written exactly as shown. Anything else shows as gray.','Chaque colonne de couleur (véhicules, types, étiquettes) prend un de ces noms, écrit exactement comme ci-dessous. Toute autre valeur s’affiche en gris.'])+'</p><div class="sw">'+COLORS.map(c=>'<div><b style="background:#'+c[1]+'"></b>'+c[0]+'</div>').join('')+'</div></div>'+
+  '<div class="sec"><h3>'+L(['API gateway','Passerelle API'])+'</h3><p>'+L(['For live connections, such as a CRM, a 311 system or Power BI, use the API gateway instead of files. Version 1.1 is the current version.','Pour les connexions en direct, comme un CRM, un système 311 ou Power BI, utilisez la passerelle API plutôt que des fichiers. La version 1.1 est la version actuelle.'])+'</p><p style="margin-top:10px"><a class="bl-btn secondary sm" href="'+API_URL+'" target="_blank" rel="noopener">'+I('settings-api',14)+L(['Open the API v1.1 documentation','Ouvrir la documentation API v1.1'])+'</a></p></div>'+
+  '<div class="sec"><h3>'+L(['Translated names','Noms traduits'])+'</h3><p>'+L(['Citycare runs in English, French, Spanish and Portuguese. Types, tags and refusal reasons have a name in each language, and workspaces in English and French. Fill them all: a blank name falls back to English.','Citycare fonctionne en anglais, en français, en espagnol et en portugais. Types, étiquettes et motifs de refus ont un nom dans chaque langue, et les espaces de travail en anglais et en français. Remplissez-les tous: un nom vide revient à l’anglais.'])+'</p></div>'+
+  '<div class="sec dlall"><div><h3>'+L(['Download all templates','Télécharger tous les gabarits'])+'</h3><p class="muted">'+L(['The 11 CSV templates and the 2 GeoJSON route files in one zip, each with a demo row to replace with your data.','Les 11 gabarits CSV et les 2 fichiers de route GeoJSON dans un seul zip, chacun avec une ligne de démonstration à remplacer par vos données.'])+'</p></div><a class="bl-btn primary" href="'+dlUrl('citycare_import_templates.zip')+'" data-file="citycare_import_templates.zip" download>'+I('action-download',18)+L(['Download all','Tout télécharger'])+'</a></div>';
+}
+
+/* routes */
+const CATS=[
+ ['safetyPatrol',['Safety patrol','Patrouille de sécurité'],[['roads',['Roads','Chaussées']],['sidewalks',['Sidewalks','Trottoirs']]]],
+ ['winterEnvironment',['Winter operations','Opérations hivernales'],[['snowIceControl',['Plowing and ice control','Déneigement et déglaçage']],['iceControl',['Salting, sanding, brine','Épandage de sel, d’abrasif, de saumure']],['sidewalks',['Sidewalk clearing','Déneigement des trottoirs']],['bicyclePath',['Bike paths','Pistes cyclables']],['snowBlowing',['Snow blowing','Soufflage de la neige']],['roadCleaning',['Winter street cleaning','Nettoyage des rues en hiver']]]],
+ ['environment',['Environment','Environnement'],[['roadCleaning',['Street sweeping','Balayage des rues']],['dustAbatement',['Dust control','Abat-poussière']],['watering',['Watering','Arrosage']]]],
+ ['sanitation',['Sanitation','Collectes'],[['waste',['Garbage','Ordures']],['recycling',['Recycling','Recyclage']],['composting',['Organics','Matières organiques']]]]
+];
+const WAYS=['bridleway','cycleway','motorway','motorway_link','primary','primary_link','residential','secondary','secondary_link','service','tertiary','tertiary_link','track','trunk','trunk_link','unclassified'];
+const ROUTE_EX={type:'FeatureCollection',loadParameters:{workspaceId:'PWX',routeCategory:'winterEnvironment',routeType:'snowIceControl',routeName:'Plow Route 01',routeDescription:'',excludedWayTypes:[]},features:[{type:'Feature',properties:{route:'1'},geometry:{type:'MultiLineString',coordinates:[[[-73.71204,45.56102],[-73.70981,45.56215],[-73.70755,45.56331]],[[-73.70755,45.56331],[-73.70602,45.56188],[-73.70447,45.56042]]]}}]};
+function prettyRoute(){
+  const s=JSON.stringify(ROUTE_EX,null,2);
+  return s.replace(/\[\n\s+(-?\d+\.\d+),\n\s+(-?\d+\.\d+)\n\s+\]/g,'[$1, $2]').replace(/\[\n(\s+)\[(-?\d)/g,'[\n$1[$2');
+}
+function routesImport(){
+  const lp=[
+   ['workspaceId','y',['Prefix of the workspace that will own the route.','Préfixe de l’espace de travail propriétaire de la route.'],'"PWX"'],
+   ['routeCategory','y',['The route family. See the table below.','La famille de route. Voir le tableau ci-dessous.'],'"winterEnvironment"'],
+   ['routeType','y',['The service, from the chosen category only.','Le service, choisi dans la catégorie seulement.'],'"snowIceControl"'],
+   ['routeName','y',['Name shown in Citycare. Pad numbers with a zero so routes sort in order: Plow Route 01 … Plow Route 10.','Nom affiché dans Citycare. Ajoutez un zéro aux numéros pour que les routes se classent dans l’ordre: Plow Route 01 … Plow Route 10.'],'"Plow Route 01"'],
+   ['routeDescription','n',['Free text. Use an empty string when you have none.','Texte libre. Laissez une chaîne vide si vous n’en avez pas.'],'""'],
+   ['excludedWayTypes','n',['Road types to leave out when Citycare builds the route from the street network (Area import). Empty list keeps everything.','Types de voies à exclure quand Citycare construit la route à partir du réseau routier (importation Zone). Une liste vide garde tout.'],'["service","track"]'],
+   ['sanitationType','c',['Sanitation routes only: '+C('residential')+' or '+C('commercial')+'. Leave the field out for every other category.','Collectes seulement: '+C('residential')+' ou '+C('commercial')+'. Omettez le champ pour toute autre catégorie.'],'"residential"']
+  ];
+  return '<div class="sec"><h3>'+L(['One route, one file','Une route, un fichier'])+'</h3><p>'+L(['A route file is a standard GeoJSON '+C('FeatureCollection')+' with one extra block, '+C('loadParameters')+', that tells Citycare which workspace, category, type and name to give the route. Nobody has to pick them by hand at import time.','Un fichier de route est un '+C('FeatureCollection')+' GeoJSON standard avec un bloc de plus, '+C('loadParameters')+', qui indique à Citycare l’espace de travail, la catégorie, le type et le nom de la route. Personne n’a à les choisir à la main à l’importation.'])+'</p>'+
+  codeBox(L(['Example','Exemple'])+' · citycare_route_template.geojson',prettyRoute(),'citycare_route_template.geojson','c_route')+
+  '<div class="cards" style="margin-top:14px"><div class="card"><h4><span class="badge">1</span> '+C('loadParameters')+'</h4><p>'+L(['Citycare’s settings for the route: where it goes and what it is.','Les paramètres Citycare de la route: où elle va et ce qu’elle est.'])+'</p></div><div class="card"><h4><span class="badge">2</span> '+C('features')+'</h4><p>'+L(['Exactly one Feature: the route itself.','Exactement un Feature: la route elle-même.'])+'</p></div><div class="card"><h4><span class="badge">3</span> '+C('MultiLineString')+'</h4><p>'+L(['The geometry. Each inner list is one continuous stretch of line.','La géométrie. Chaque liste intérieure est un tronçon de ligne continu.'])+'</p></div><div class="card"><h4><span class="badge">4</span> '+C('[longitude, latitude]')+'</h4><p>'+L(['Every point, longitude first, in WGS84 decimal degrees.','Chaque point, longitude en premier, en degrés décimaux WGS84.'])+'</p></div></div></div>'+
+
+  '<div class="sec"><h3>'+C('loadParameters')+'</h3><table class="stack"><thead><tr><th>'+L(['Field','Champ'])+'</th><th>'+L(['Required','Requis'])+'</th><th>'+L(['What to enter','Quoi inscrire'])+'</th><th>'+L(['Example','Exemple'])+'</th></tr></thead><tbody>'+
+   lp.map(p=>'<tr><th scope="row"><code>'+p[0]+'</code></th><td><span class="req '+p[1]+'">'+L(REQ[p[1]])+'</span></td><td>'+L(p[2])+'</td><td class="ex">'+C(p[3])+'</td></tr>').join('')+'</tbody></table>'+
+   '<p style="margin-top:14px">'+L(['Accepted '+C('excludedWayTypes')+' values (OpenStreetMap road types):','Valeurs acceptées pour '+C('excludedWayTypes')+' (types de voies OpenStreetMap):'])+'</p><div class="chips">'+WAYS.map(w=>'<span class="chip">'+w+'</span>').join('')+'</div>'+
+   note(['For vehicle routes, '+C('["service","track","bridleway","cycleway"]')+' keeps driveways, lanes and trails out. Sidewalk and bike path routes usually need no exclusions.','Pour les routes de véhicules, '+C('["service","track","bridleway","cycleway"]')+' exclut entrées, ruelles et sentiers. Les routes de trottoirs et de pistes cyclables n’ont généralement besoin d’aucune exclusion.'])+'</div>'+
+
+  '<div class="sec"><h3>'+L(['Route categories and types','Catégories et types de routes'])+'</h3><p class="muted">'+L(['Use the exact values in code. The type must belong to its category: '+C('watering')+' only exists under '+C('environment')+'.','Utilisez les valeurs exactes en code. Le type doit appartenir à sa catégorie: '+C('watering')+' n’existe que sous '+C('environment')+'.'])+'</p><div class="cards">'+
+   CATS.map(c=>'<div class="card"><h4>'+L(c[1])+' <code>'+c[0]+'</code></h4><ul>'+c[2].map(t=>'<li><code>'+t[0]+'</code><span class="muted">'+L(t[1])+'</span></li>').join('')+'</ul>'+(c[0]==='sanitation'?'<p>'+L(['Also set '+C('sanitationType')+': '+C('residential')+' or '+C('commercial')+'.','Indiquez aussi '+C('sanitationType')+': '+C('residential')+' ou '+C('commercial')+'.'])+'</p>':'')+'</div>').join('')+'</div>'+
+   note([C('roadCleaning')+' exists twice. Summer and spring sweeping is '+C('environment')+'; cleaning during the winter season is '+C('winterEnvironment')+'.',C('roadCleaning')+' existe deux fois. Le balayage d’été et de printemps est '+C('environment')+'; le nettoyage en saison hivernale est '+C('winterEnvironment')+'.'],'w','!')+'</div>'+
+
+  '<div class="sec"><h3>'+L(['Geometry rules','Règles de géométrie'])+'</h3>'+list([
+   ['Geometry type is '+C('MultiLineString')+', even for a route that is a single line.','Le type de géométrie est '+C('MultiLineString')+', même pour une route d’une seule ligne.'],
+   ['Coordinates are WGS84 (EPSG:4326), longitude first. Files from a GIS in a projected system (MTM, UTM, State Plane) must be reprojected first: projected values look like 300000, 5040000.','Les coordonnées sont en WGS84 (EPSG:4326), longitude en premier. Les fichiers d’un SIG en système projeté (MTM, UTM, State Plane) doivent d’abord être reprojetés: les valeurs projetées ressemblent à 300000, 5040000.'],
+   ['Merge the hundreds of small block-by-block segments of a GIS layer into one route, not one file per segment.','Regroupez les centaines de petits segments par tronçon d’une couche SIG en une seule route, pas un fichier par segment.'],
+   ['Keep the point count reasonable. Simplify lines with a 1 m tolerance while keeping each segment’s first and last point: the shape doesn’t change and the file imports reliably.','Gardez un nombre de points raisonnable. Simplifiez les lignes avec une tolérance de 1 m en gardant le premier et le dernier point de chaque segment: la forme ne change pas et le fichier s’importe de façon fiable.'],
+   ['List segments in the order they are serviced. The order of the inner lines is the order of the route.','Inscrivez les segments dans l’ordre où ils sont desservis. L’ordre des lignes intérieures est l’ordre de la route.']
+  ])+
+   note(['Real case: a 16 km plow route with 829 points failed to import. Simplified to 299 points, with less than 1 m of difference, it imported on the first try.','Cas réel: une route de déneigement de 16 km avec 829 points ne s’importait pas. Simplifiée à 299 points, avec moins de 1 m d’écart, elle s’est importée du premier coup.'])+'</div>'+
+
+  '<div class="sec"><h3>'+L(['Two ways to import: Area or Path','Deux façons d’importer: Zone ou Tracé'])+'</h3><div class="cards"><div class="card"><h4>'+L(['Area','Zone'])+'</h4><p>'+L(['Citycare draws a zone around your line and pulls the matching streets and lanes from the map. Best for street centerlines from a GIS. '+C('excludedWayTypes')+' applies here.','Citycare trace une zone autour de votre ligne et récupère les rues et les voies correspondantes de la carte. Idéal pour les lignes centrales de rues d’un SIG. '+C('excludedWayTypes')+' s’applique ici.'])+'</p></div><div class="card"><h4>'+L(['Path','Tracé'])+'</h4><p>'+L(['Your line is the route, exactly as drawn. Best for sidewalks, bike paths and curb-side routes, where the side of the street matters.','Votre ligne est la route, exactement comme tracée. Idéal pour les trottoirs, les pistes cyclables et les routes en bordure, où le côté de la rue compte.'])+'</p></div></div></div>'+
+
+  '<div class="sec"><h3>'+L(['Centerline or curb side','Ligne centrale ou bordure'])+'</h3><p>'+L(['A centerline route follows the middle of each street. A curb-side route is drawn a few metres to one side, which tells crews which curb to service and in what order. That is what sweeping, salting and snow removal on two-way streets usually need.','Une route en ligne centrale suit le milieu de chaque rue. Une route en bordure est tracée à quelques mètres d’un côté, ce qui indique aux équipes quelle bordure desservir et dans quel ordre. C’est généralement ce qu’exigent le balayage, l’épandage et le déneigement des rues à double sens.'])+'</p>'+
+   note(['Coming soon: a sequence number on each segment of a route. Until then, the order of the lines in the file is the service order.','Bientôt: un numéro de séquence pour chaque segment d’une route. D’ici là, l’ordre des lignes dans le fichier est l’ordre de service.'])+'</div>'+
+
+  '<div class="sec"><h3>'+L(['No GeoJSON? Send us what you have','Pas de GeoJSON? Envoyez-nous ce que vous avez'])+'</h3><div class="cards"><div class="card"><h4>'+L(['GIS shapefile','Fichier de forme SIG'])+' <span class="chip">.shp · .zip</span></h4><p>'+L(['Your street layer with a route column (plow, salt, sidewalk, collection). We split it into one file per route, for every route column it contains.','Votre couche de rues avec une colonne de route (déneigement, épandage, trottoirs, collecte). Nous la divisons en un fichier par route, pour chaque colonne de route qu’elle contient.'])+'</p></div><div class="card"><h4>'+L(['Intersection list','Liste d’intersections'])+' <span class="chip">.csv · .xlsx</span></h4><p>'+L(['No map needed: one row per street segment, in service order. We trace it on the street network, as centerline or curb side.','Aucune carte requise: une ligne par segment de rue, dans l’ordre de service. Nous la traçons sur le réseau routier, en ligne centrale ou en bordure.'])+'</p></div></div>'+
+   '<table class="stack" style="margin-top:14px"><thead><tr><th>'+L(['Column','Colonne'])+'</th><th>'+L(['Meaning','Signification'])+'</th><th>'+L(['Example','Exemple'])+'</th></tr></thead><tbody>'+
+   [['Sequence',['Service order, 1 to N','Ordre de service, 1 à N'],'1'],['Street',['Street serviced on this segment','Rue desservie sur ce segment'],'Rue Jarry'],['From',['Cross street where it starts, or LIMITE for the city limit','Rue transversale au départ, ou LIMITE pour la limite de la ville'],'Boul. Lacordaire'],['To',['Cross street where it ends','Rue transversale à la fin'],'Rue Viau'],['Direction',['Direction of travel: N, S, E, O (west)','Sens de circulation: N, S, E, O'],'O'],['Restriction From / To',['No-parking window, the ideal service time','Plage d’interdiction de stationner, le moment idéal de service'],'07h30 · 08h30']].map(r=>'<tr><th scope="row"><code>'+r[0]+'</code></th><td>'+L(r[1])+'</td><td class="ex">'+C(r[2])+'</td></tr>').join('')+'</tbody></table>'+
+   note(['For curb-side routes, every segment needs a Direction, because the side serviced depends on the direction of travel.','Pour les routes en bordure, chaque segment a besoin d’une direction, car le côté desservi dépend du sens de circulation.'])+'</div>'+
+
+  '<div class="sec"><h3>'+L(['Sample files','Fichiers d’exemple'])+'</h3><p>'+L(['A real demo route, 8 segments over about 1 km on Île Bigras in Laval, past the Baseline office at 324 chemin du Tour.','Une vraie route de démonstration, 8 segments sur environ 1 km à l’île Bigras à Laval, devant le bureau de Baseline au 324, chemin du Tour.'])+'</p><div class="cards"><div class="card"><h4>'+I('entity-route',18)+L(['Route file','Fichier de route'])+'</h4><p>'+L(['Ready to import: '+C('loadParameters')+' and one '+C('MultiLineString')+' with the 8 segments in service order.','Prêt à importer: '+C('loadParameters')+' et un '+C('MultiLineString')+' avec les 8 segments dans l’ordre de service.'])+'</p><p><a class="bl-btn primary sm" href="'+dlUrl('citycare_route_template.geojson')+'" data-file="citycare_route_template.geojson" download>'+I('action-download',14)+'citycare_route_template.geojson</a></p></div><div class="card"><h4>'+I('workspace-tag',18)+L(['Segment details','Détails des segments'])+'</h4><p>'+L(['One line per segment with its sequence, street, from and to, direction of travel, priority, tags, driver comment and no-parking window.','Une ligne par segment avec sa séquence, sa rue, de et à, son sens de circulation, sa priorité, ses étiquettes, le commentaire au chauffeur et la plage d’interdiction de stationner.'])+'</p><p><a class="bl-btn secondary sm" href="'+dlUrl('citycare_route_segments_template.geojson')+'" data-file="citycare_route_segments_template.geojson" download>'+I('action-download',14)+'citycare_route_segments_template.geojson</a></p></div></div></div>'+
+  '<div class="sec"><h3>'+L(['Checklist before you import','Liste de vérification avant d’importer'])+'</h3>'+list([
+   ['One route per file, one Feature per file.','Une route par fichier, un Feature par fichier.'],
+   [C('routeCategory')+' and '+C('routeType')+' come from the table above and match each other.',C('routeCategory')+' et '+C('routeType')+' viennent du tableau ci-dessus et vont ensemble.'],
+   [C('sanitationType')+' is present for sanitation routes only.',C('sanitationType')+' est présent pour les collectes seulement.'],
+   ['The first point reads around -73, 45 in Québec (longitude, latitude), not 45, -73 or 300000, 5040000.','Le premier point se lit autour de -73, 45 au Québec (longitude, latitude), pas 45, -73 ni 300000, 5040000.'],
+   ['Lines are simplified and the route is not split into hundreds of files.','Les lignes sont simplifiées et la route n’est pas divisée en centaines de fichiers.'],
+   ['Import one file first and check it on the map before importing the rest.','Importez un fichier d’abord et vérifiez-le sur la carte avant d’importer le reste.']
+  ])+'</div>';
+}
+function routesExport(){
+  return '<div class="sec"><h3>'+L(['What you get','Ce que vous obtenez'])+'</h3><p>'+L(['Routes export as GeoJSON, in the same structure as the import: one route per file, with its lines and its '+C('loadParameters')+'.','Les routes s’exportent en GeoJSON, dans la même structure que l’importation: une route par fichier, avec ses lignes et ses '+C('loadParameters')+'.'])+'</p></div>'+
+  '<div class="sec"><h3>'+L(['What you can do with it','Ce que vous pouvez en faire'])+'</h3><div class="cards"><div class="card"><h4>'+L(['Open it in your GIS','L’ouvrir dans votre SIG'])+'</h4><p>'+L(['Drag the file into QGIS or ArcGIS. It lands on the map with no setup, since GeoJSON is always WGS84.','Glissez le fichier dans QGIS ou ArcGIS. Il s’affiche sur la carte sans configuration, car le GeoJSON est toujours en WGS84.'])+'</p></div><div class="card"><h4>'+L(['Copy a route','Copier une route'])+'</h4><p>'+L(['Change '+C('workspaceId')+' or '+C('routeName')+' and import it again, for example to reuse a plow route for salting.','Changez '+C('workspaceId')+' ou '+C('routeName')+' et réimportez-la, par exemple pour réutiliser une route de déneigement pour l’épandage.'])+'</p></div><div class="card"><h4>'+L(['Edit the lines','Modifier les lignes'])+'</h4><p>'+L(['Adjust the geometry in your GIS, keep the '+C('loadParameters')+' block as is, and import the file as a new version of the route.','Ajustez la géométrie dans votre SIG, gardez le bloc '+C('loadParameters')+' tel quel et importez le fichier comme nouvelle version de la route.'])+'</p></div><div class="card"><h4>'+L(['Keep a backup','Garder une copie'])+'</h4><p>'+L(['Archive your route network at the end of each season.','Archivez votre réseau de routes à la fin de chaque saison.'])+'</p></div></div>'+
+  note(['Many GIS tools drop extra blocks when they save. After editing, check that '+C('loadParameters')+' is still at the top of the file before importing.','Plusieurs outils SIG retirent les blocs supplémentaires à l’enregistrement. Après modification, vérifiez que '+C('loadParameters')+' est toujours en haut du fichier avant d’importer.'],'w','!')+'</div>';
+}
+
+
+const IC_={"support-documentation": "<svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 40 40\"><g fill=\"currentColor\"><path d=\"M16.86 17.25h13.81a.94.94 0 1 0 0-1.87H16.86a.94.94 0 1 0 0 1.87m-3.45 14.69a.94.94 0 0 1-1.88 0V26.3a.94.94 0 0 1 1.88 0zm-.94-7.81a.94.94 0 1 1 0-1.88.94.94 0 0 1 0 1.88\"/><path fill-rule=\"evenodd\" d=\"M5 0a5 5 0 0 0-5 5v30a5 5 0 0 0 5 5h30a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5zm22.84 11.19c0 .52.42.94.94.94H36v21.06A2.8 2.8 0 0 1 33.18 36H18.42a10.3 10.3 0 0 0 4.36-7.5h7.89a.94.94 0 1 0 0-1.87h-7.89q-.2-2.02-1.09-3.75h8.98a.94.94 0 1 0 0-1.88H20.45a10.4 10.4 0 0 0-8.92-3.7V6.8A2.8 2.8 0 0 1 14.35 4h13.49zm1.89-6.64v5.7h5.72zM12.47 19.13A8.46 8.46 0 0 0 4 27.56a8.46 8.46 0 0 0 16.94 0c0-4.65-3.8-8.43-8.47-8.43\" clip-rule=\"evenodd\"/></g></svg>", "entity-workspace": "<svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 40 40\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M5 0a5 5 0 0 0-5 5v30a5 5 0 0 0 5 5h30a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5zm.6 24.88h4.8c.88 0 1.6.72 1.6 1.62v4.88c0 .89-.72 1.62-1.6 1.62H5.6c-.88 0-1.6-.73-1.6-1.62V26.5c0-.9.72-1.62 1.6-1.62m13.2-4.07H9.2v2.44H6.8v-2.92c0-1.08.86-1.95 1.92-1.95H18.8v-3.26h-2a1.6 1.6 0 0 1-1.6-1.62V8.62c0-.89.72-1.62 1.6-1.62h6.4c.88 0 1.6.73 1.6 1.62v4.88c0 .9-.72 1.62-1.6 1.62h-2v3.26h10.08c1.06 0 1.92.87 1.92 1.95v2.92h-2.4v-2.44h-9.6v2.44h-2.4zm-1.2 4.07h4.8c.88 0 1.6.72 1.6 1.62v4.88c0 .89-.72 1.62-1.6 1.62h-4.8c-.88 0-1.6-.73-1.6-1.62V26.5c0-.9.72-1.62 1.6-1.62m12 0h4.8c.88 0 1.6.72 1.6 1.62v4.88c0 .89-.72 1.62-1.6 1.62h-4.8c-.88 0-1.6-.73-1.6-1.62V26.5c0-.9.72-1.62 1.6-1.62\" clip-rule=\"evenodd\"/></svg>", "settings-add-user": "<svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 40 40\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M0 5a5 5 0 0 1 5-5h30a5 5 0 0 1 5 5v30a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5zm20.01 14.55c-3.58 0-6.66-3.24-6.66-7.41 0-4.13 3.1-7.27 6.66-7.27s6.65 3.08 6.65 7.23c0 4.21-3.09 7.45-6.65 7.45M8.84 35.13C7.06 35.13 6 34.3 6 32.9c0-4.35 5.37-10.34 13.99-10.34 8.64 0 14.01 6 14.01 10.34 0 1.4-1.06 2.23-2.84 2.23zM37.61 6.05q-.38-.38-.96-.4h-2.3v-2.3a1.35 1.35 0 0 0-2.7 0v2.3h-2.3a1.35 1.35 0 1 0 0 2.7h2.3v2.3a1.35 1.35 0 0 0 2.7 0v-2.3h2.3a1.34 1.34 0 0 0 .96-2.3\" clip-rule=\"evenodd\"/></svg>", "entity-colleague": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"40\" height=\"40\" fill=\"none\" viewBox=\"0 0 40 40\"><g fill=\"currentColor\"><path d=\"M26.8 17.58a6.8 6.8 0 1 1-13.6-.02 6.8 6.8 0 1 1 13.6.02M20 26.82v-.1l1.24.13q1.39.13 2.75.37a13.4 13.4 0 0 1 6.21 2.97c.16.12.19.2.02.37a13 13 0 0 1-4.16 2.82q-1.25.55-2.56.9-1.07.3-2.16.36-1.3.09-2.6.01a15 15 0 0 1-7.54-2.86q-.49-.37-.93-.78l-.53-.47c-.18-.16-.08-.25.03-.34l.04-.04q1.16-1.02 2.55-1.7c1.06-.52 2.17-.87 3.31-1.15q2.13-.52 4.33-.49\"/><path fill-rule=\"evenodd\" d=\"M5 0a5 5 0 0 0-5 5v30a5 5 0 0 0 5 5h30a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5zM3 20.01A17 17 0 0 0 20 37a17 17 0 0 0 17-17.02c0-4.75-1.76-8.86-5.2-12.2A16.4 16.4 0 0 0 20 3 16.5 16.5 0 0 0 7.5 8.51 16.4 16.4 0 0 0 3 20.01\" clip-rule=\"evenodd\"/></g></svg>", "vehicle-overview-categories": "<svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 40 40\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M0 5a5 5 0 0 1 5-5h30a5 5 0 0 1 5 5v30a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5zm11.11 13.22a7.1 7.1 0 1 0 0-14.21 7.1 7.1 0 0 0 0 14.21m7.11 10.67a7.1 7.1 0 1 1-14.22 0 7.1 7.1 0 0 1 14.22 0m10.67-10.67a7.1 7.1 0 1 0 0-14.21 7.1 7.1 0 0 0 0 14.21M36 28.9a7.1 7.1 0 1 1-14.22 0 7.1 7.1 0 0 1 14.22 0\" clip-rule=\"evenodd\"/></svg>", "workspace-tag": "<svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 40 40\"><g fill=\"currentColor\"><path d=\"M26.02 14.76a2.8 2.8 0 0 0 3.54-.35 2.8 2.8 0 1 0-3.97-3.97 2.8 2.8 0 0 0-.61 3.06q.34.78 1.04 1.26\"/><path fill-rule=\"evenodd\" d=\"M5 0a5 5 0 0 0-5 5v30a5 5 0 0 0 5 5h30a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5zm16.03 4h13.1A1.87 1.87 0 0 1 36 5.87v13.1c0 .5-.2.98-.55 1.33L21.49 34.26a5.97 5.97 0 0 1-8.41 0l-7.34-7.34a5.97 5.97 0 0 1 0-8.4L19.7 4.54c.35-.35.83-.55 1.33-.55\" clip-rule=\"evenodd\"/></g></svg>", "action-remove": "<svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 40 40\"><path fill=\"currentColor\" d=\"M34.14 0H5.86A5.87 5.87 0 0 0 0 5.86v28.28A5.86 5.86 0 0 0 5.86 40h28.28A5.86 5.86 0 0 0 40 34.14V5.86A5.87 5.87 0 0 0 34.14 0M32.5 21.18h-25a1.17 1.17 0 0 1 0-2.35h25a1.17 1.17 0 0 1 0 2.35\"/></svg>", "entity-location": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"40\" height=\"40\" fill=\"none\" viewBox=\"0 0 40 40\"><g fill=\"currentColor\" fill-rule=\"evenodd\" clip-rule=\"evenodd\"><path d=\"M20.5 9.24a4.73 4.73 0 0 1 4.63 5.6 4.7 4.7 0 0 1-6.43 3.43 4.7 4.7 0 0 1 1.8-9.03m0 7.12a2.44 2.44 0 0 0 2.4-2.9 2.43 2.43 0 0 0-3.32-1.78 2.44 2.44 0 0 0-.8 3.97c.46.45 1.07.71 1.72.71\"/><path d=\"M5 0a5 5 0 0 0-5 5v30a5 5 0 0 0 5 5h30a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5zm12 26.16.21.3q.75.98 1.45 1.98l.91 1.28a1.1 1.1 0 0 0 .93.48 1.1 1.1 0 0 0 .93-.48l1.32-1.86a43 43 0 0 1 1.28-1.7 89 89 0 0 1 4.48-5.29A10.72 10.72 0 0 0 12.66 6.44a10.6 10.6 0 0 0 .13 14.75A51 51 0 0 1 17 26.16m8.83 1.37q.77-.99 1.62-2c3.43 1.1 5.55 3 5.55 5.24C33 34.32 27.63 37 20.5 37S8 34.32 8 30.77c0-2.25 2.14-4.16 5.6-5.25a62 62 0 0 1 1.6 2.04 70 70 0 0 1 1.6 2.2l.92 1.27a3.4 3.4 0 0 0 5.56 0l1.32-1.86 1.01-1.35z\"/></g></svg>", "entity-asset": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"40\" height=\"40\" fill=\"none\" viewBox=\"0 0 40 40\"><path fill=\"currentColor\" d=\"M35 0a5 5 0 0 1 5 5v30a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5zM6.11 23.67c-1.15-.02-2.1.9-2.11 2.04v1.8A8.5 8.5 0 0 0 12.5 36h2.69a2.07 2.07 0 0 0 0-4.15h-2.7a4.34 4.34 0 0 1-4.34-4.34v-1.8a2.07 2.07 0 0 0-2.04-2.04m27.78-.13a2.1 2.1 0 0 0-2.04 2.12v1.85c0 2.4-1.94 4.34-4.34 4.34h-2.6a2.07 2.07 0 0 0 0 4.15h2.6A8.5 8.5 0 0 0 36 27.5v-1.92a2.1 2.1 0 0 0-2.11-2.04m-17.3-11.1a4.16 4.16 0 0 0-4.15 4.16v6.8c0 2.3 1.86 4.17 4.16 4.17h6.8c2.3 0 4.16-1.86 4.16-4.16v-6.8c0-2.3-1.86-4.17-4.16-4.17zM12.5 4A8.5 8.5 0 0 0 4 12.5v3.44a2.07 2.07 0 0 0 4.14-.01v-3.45c0-2.4 1.95-4.35 4.35-4.35h2.62A2.07 2.07 0 1 0 15.04 4zm12.42 0a2.07 2.07 0 0 0 0 4.15h2.6c2.4 0 4.34 1.94 4.34 4.34v3.35a2.08 2.08 0 0 0 4.14 0v-3.35A8.5 8.5 0 0 0 27.51 4z\"/></svg>", "entity-vehicle": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"40\" height=\"40\" fill=\"none\" viewBox=\"0 0 40 40\"><g fill=\"currentColor\"><path d=\"M16.33 10.74c-1.27 0-2.42.84-2.89 2.13l-1.3 3.52h16.6l-1.3-3.52a3.1 3.1 0 0 0-2.88-2.13zM8 22.03c0 1.35.83 2.25 2.07 2.25h.48c1.2.03 2.63.06 2.63-1.12 0-1.36-1.86-3.38-3.1-3.38-1.25 0-2.08.9-2.08 2.25m22.34 2.26h.48c1.24 0 2.07-.9 2.07-2.26s-.83-2.25-2.07-2.25c-1.25 0-3.12 2.02-3.12 3.38 0 1.18 1.44 1.15 2.64 1.13\"/><path fill-rule=\"evenodd\" d=\"M2.22 0C1 0 0 1 0 2.22v35.56C0 39 1 40 2.22 40h35.56C39 40 40 39 40 37.78V2.22C40 1 39 0 37.78 0zm31.1 16.7A4.5 4.5 0 0 1 36 20.9v3.4c0 1.13-.4 2.16-1.04 2.96v3.81c0 1.25-.93 2.26-2.07 2.26h-2.07c-1.15 0-2.08-1-2.08-2.26v-2.25h-16.6v2.25c0 1.25-.92 2.26-2.07 2.26H8c-1.14 0-2.07-1-2.07-2.26v-3.81a4.7 4.7 0 0 1-1.04-2.96v-3.4a4.5 4.5 0 0 1 2.68-4.2l2.02-5.5c1.1-3.03 3.75-4.98 6.74-4.98h8.23c2.99 0 5.63 1.95 6.74 4.97z\" clip-rule=\"evenodd\"/></g></svg>", "entity-devices": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"40\" height=\"40\" fill=\"none\" viewBox=\"0 0 40 40\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M5 0a5 5 0 0 0-5 5v30a5 5 0 0 0 5 5h30a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5zm1.81 4h13.13a2.8 2.8 0 0 1 2.81 2.81v.94H4v-.94A2.8 2.8 0 0 1 6.81 4M4 28.56V9.75h18.75v1.79l-.08.06q-.08.05-.13.11-.6.6-.83 1.39a3.26 3.26 0 0 0-4.77 2.96h-.04a3.3 3.3 0 0 0-3.09 2.18c-.92-.9-1.88-1.88-1.88-1.88a3.26 3.26 0 0 0-4.64 0 3.27 3.27 0 0 0 0 4.63l5.77 5.78a3.3 3.3 0 0 0-2.45 1.79zm18.35 4.76h-8.8a3.3 3.3 0 0 1-3.24-2.87H4v2.74A2.8 2.8 0 0 0 6.81 36h13.13c1.4 0 2.54-1 2.76-2.33zM34 23.52l1.18 1.18a2.8 2.8 0 0 1 0 3.97l-5.3 5.31a2.83 2.83 0 0 1-3.98 0l-2.78-2.55h-9.58c-.77 0-1.4-.64-1.4-1.42s.63-1.38 1.4-1.38h4.01l-4.47-4.49-4.46-4.47a1.4 1.4 0 1 1 1.98-1.99l6.3 6.3c.37.36.96.36 1.33 0a.94.94 0 0 0 0-1.33l-2.32-2.32a1.4 1.4 0 0 1 1.99-1.99l2.32 2.32c.36.37.96.37 1.32 0a.93.93 0 0 0 0-1.32l-2.32-2.32a1.4 1.4 0 0 1 2-1.99l2.31 2.32a.94.94 0 0 0 1.32-1.33l-.99-.99a1.4 1.4 0 0 1 2-1.99c-.32-.31 3.96 3.92 4.27 4.28a20 20 0 0 1 2.5 3.55c.53.87 1.07 1.75 1.37 2.65\" clip-rule=\"evenodd\"/></svg>", "entity-task": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"40\" height=\"40\" fill=\"none\" viewBox=\"0 0 40 40\"><g fill=\"currentColor\"><path d=\"M26.1 13.65a2.12 2.12 0 0 1 3.03 2.98c-8 8.11-9.51 9.7-9.51 9.7-.88.87-2.31.87-3.19 0l-5.55-5.56a2.13 2.13 0 0 1 3-3l3.36 3.35c.41.42 1.09.42 1.5 0z\"/><path fill-rule=\"evenodd\" d=\"M35 0a5 5 0 0 1 5 5v30a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5zM20 5a15 15 0 1 0-.02 29.98A15 15 0 0 0 20 5\" clip-rule=\"evenodd\"/></g></svg>", "entity-route": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"40\" height=\"40\" fill=\"none\" viewBox=\"0 0 40 40\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M5 0a5 5 0 0 0-5 5v30a5 5 0 0 0 5 5h30a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5zm11.76 4.44h12.72q.31 0 .52.22t.22.54v12.9a3 3 0 0 1-.85 1.99 2.8 2.8 0 0 1-3.97 0 3 3 0 0 1-.85-2v-3.82l-5.05 5.11a4 4 0 0 0-1.13 2.78V33c0 .8-.31 1.56-.87 2.12A2.95 2.95 0 0 1 12.44 33V20.66a5.5 5.5 0 0 1 1.57-3.84l6.53-6.62h-3.78a2.8 2.8 0 0 1-1.96-.87 2.9 2.9 0 0 1 1.96-4.89\" clip-rule=\"evenodd\"/></svg>", "accent-forward": "<svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 22 40\"><path fill=\"currentColor\" d=\"M14.4 20 .88 34.34a3.5 3.5 0 0 0 .04 4.68 3 3 0 0 0 2.2.98 3 3 0 0 0 2.22-.94l15.74-16.7c.59-.62.92-1.47.92-2.36s-.33-1.74-.92-2.36L5.34.94A3 3 0 0 0 3.12 0C2.3 0 1.51.36.92.98a3.5 3.5 0 0 0-.04 4.68z\"/></svg>", "controls-back": "<svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 21.82 40\"><path fill=\"currentColor\" d=\"m7.54 20 13.4-14.34a3.5 3.5 0 0 0-.03-4.68A3 3 0 0 0 18.72 0c-.81 0-1.6.33-2.19.94L.92 17.64A3.4 3.4 0 0 0 0 20c0 .89.33 1.74.92 2.36l15.61 16.7a3 3 0 0 0 2.19.94c.82 0 1.61-.36 2.19-.98a3.5 3.5 0 0 0 .03-4.68z\"/></svg>", "action-download": "<svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 40 40\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M5 0a5 5 0 0 0-5 5v30a5 5 0 0 0 5 5h30a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5zm12.29 19.37V6.75a2.75 2.75 0 0 1 5.51 0V19.3l1.86-1.84a2.75 2.75 0 0 1 3.91 3.87L22 27.93q-.39.4-.91.6a2.7 2.7 0 0 1-2.15-.01 3 3 0 0 1-.89-.63l-6.59-6.56a2.75 2.75 0 1 1 3.9-3.88zm13.75 10.31v-4.32q0-.49.19-.94a2.4 2.4 0 0 1 1.34-1.34A2.48 2.48 0 0 1 36 25.36v4.32A6.4 6.4 0 0 1 29.66 36h-19.3a6.4 6.4 0 0 1-5.87-3.9A6 6 0 0 1 4 29.68v-4.32a2.46 2.46 0 0 1 2.48-2.47 2.5 2.5 0 0 1 2.48 2.47v4.32q.01.57.41.97t.98.4h19.3a1.4 1.4 0 0 0 1.39-1.37\" clip-rule=\"evenodd\"/></svg>", "action-copy": "<svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 40 40\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M5 0a5 5 0 0 0-5 5v30a5 5 0 0 0 5 5h30a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5zM4 19.94C4 11.15 11.27 4 20.06 4S36 11.15 36 19.94 28.85 36 20.06 36A16.16 16.16 0 0 1 4 19.94m17.94 1.88h6.56c1.03 0 1.88-.84 1.88-1.88 0-1.03-.85-1.87-1.88-1.87h-6.56V11.5a1.88 1.88 0 0 0-3.75 0v6.57H11.5c-1.03 0-1.88.84-1.88 1.87s.85 1.88 1.88 1.88h6.69v6.68a1.88 1.88 0 1 0 3.75 0z\" clip-rule=\"evenodd\"/></svg>", "support-info": "<svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 40 40\"><g fill=\"currentColor\" fill-rule=\"evenodd\" clip-rule=\"evenodd\"><path d=\"M18.27 7.4q1.73-.22 3.46 0 1.66.24 3.21.87 1.52.66 2.84 1.66 1.28 1.02 2.3 2.3.98 1.33 1.65 2.83a15 15 0 0 1 .88 3.23q.1.86.1 1.7V20q0 .86-.1 1.73-.25 1.66-.88 3.21-.67 1.51-1.66 2.84-1.02 1.29-2.31 2.3-1.31.99-2.8 1.65-1.56.63-3.23.89-1.73.2-3.46 0-1.66-.25-3.22-.88-1.5-.67-2.82-1.65a15 15 0 0 1-2.31-2.32 14 14 0 0 1-1.65-2.83 14 14 0 0 1-.88-3.22q-.21-1.72 0-3.43.25-1.66.87-3.21.66-1.52 1.66-2.85 1.03-1.3 2.31-2.3 1.32-1 2.82-1.66 1.56-.62 3.22-.88M20 16.74c-.42.02-.86.16-1.16.48s-.48.72-.48 1.17v8.74A1.64 1.64 0 0 0 20 28.78a1.7 1.7 0 0 0 1.17-.48q.45-.49.47-1.16V18.4c0-.43-.18-.87-.47-1.17-.29-.28-.76-.5-1.17-.48m-.43-5.46q-.42.12-.73.43l-.26.33a2 2 0 0 0-.22.82v.27q-.01.33.14.63.1.3.34.53.22.24.53.34.3.15.63.14l.44-.06q.42-.12.73-.42l.25-.33q.22-.4.22-.83v-.27q.01-.33-.14-.63-.1-.3-.33-.53a1.3 1.3 0 0 0-.53-.34q-.3-.15-.64-.14z\"/><path d=\"M35 0a5 5 0 0 1 5 5v30a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5zM20.58 4.01a15.9 15.9 0 0 0-15.45 10.1A15.9 15.9 0 0 0 6.3 28.29a16.2 16.2 0 0 0 9.39 7.14 17 17 0 0 0 7.61.24 16 16 0 0 0 8.23-4.58 16 16 0 0 0 4.45-10.85L36 20a16 16 0 0 0-2.89-9.16q-.73-1.04-1.62-1.97a17 17 0 0 0-6.1-3.93A16 16 0 0 0 20.58 4\"/></g></svg>", "nav-search": "<svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 40 40\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M5 0a5 5 0 0 0-5 5v30a5 5 0 0 0 5 5h30a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5zm10.87 25.43v1.44L6.73 36 4 33.27l9.13-9.14h1.45l.51-.5a11.9 11.9 0 1 1 1.28 1.28zm8.24-17.77a8.23 8.23 0 1 0 0 16.47 8.22 8.22 0 1 0 0-16.47\" clip-rule=\"evenodd\"/></svg>", "action-translate": "<svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 40 40\"><g fill=\"currentColor\"><path d=\"M9.47 22.78h6.99l-3.47-10.74h-.12z\"/><path fill-rule=\"evenodd\" d=\"M0 5a5 5 0 0 1 5-5h30a5 5 0 0 1 5 5v30a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5zm4.11 28.58c-1.7 0-2.77-1-2.77-2.58 0-.45.12-1.07.36-1.74L8.85 9.78c.77-2.13 2.05-3.11 4.12-3.11 2.15 0 3.42.94 4.2 3.09l7.19 19.5c.25.71.34 1.2.34 1.74 0 1.51-1.14 2.58-2.74 2.58-1.54 0-2.36-.71-2.85-2.42l-1.38-4.14H8.27l-1.38 4.09c-.51 1.74-1.32 2.47-2.78 2.47M38.04 19.3l-6.36-6.37a1 1 0 0 0-1.41 0 1 1 0 0 0 0 1.42L34.92 19H24a1 1 0 0 0-1 1 1 1 0 0 0 1 1h10.92l-4.65 4.66a1 1 0 1 0 1.41 1.41l6.36-6.36a1 1 0 0 0 0-1.41\" clip-rule=\"evenodd\"/></g></svg>", "action-alert-circle": "<svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 40 40\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M5 0a5 5 0 0 0-5 5v30a5 5 0 0 0 5 5h30a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5zm17.56 28.35a2.56 2.56 0 1 0-5.13.01 2.56 2.56 0 0 0 5.13-.01M21.08 9.1h-2.16c-1.01 0-1.82.94-1.83 2.11l.65 10.36c0 1.16.81 2.1 2.26 2.1s2.27-.94 2.27-2.1l.64-10.36c0-1.17-.82-2.11-1.83-2.11M4 20.01a16.01 16.01 0 1 1 32.02 0 16.01 16.01 0 0 1-32.02 0\" clip-rule=\"evenodd\"/></svg>", "action-check-circle": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"40\" height=\"40\" fill=\"none\" viewBox=\"0 0 40 40\"><g fill=\"currentColor\"><path d=\"m10.27 20.83 5.92 5.92a2.4 2.4 0 0 0 3.4 0s1.62-1.69 10.15-10.34a2.27 2.27 0 0 0-3.22-3.18l-7.86 7.97c-.44.44-1.16.45-1.61 0l-3.58-3.58a2.27 2.27 0 0 0-3.2 3.21\"/><path fill-rule=\"evenodd\" d=\"M5 0a5 5 0 0 0-5 5v30a5 5 0 0 0 5 5h30a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5zM4 20a16 16 0 1 1 32 0 16 16 0 0 1-32 0\" clip-rule=\"evenodd\"/></g></svg>", "support-help": "<svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 40 40\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M5 0a5 5 0 0 0-5 5v30a5 5 0 0 0 5 5h30a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5zm10.85 23.57c0 1.88 1.17 3.21 3.15 3.21 1.65 0 2.56-.9 2.91-2.43.3-1.93 1-2.91 4.1-4.68C29.3 17.77 31 15.4 31 11.93 31 6.58 26.55 3 19.93 3 14.92 3 11.19 4.95 9.7 7.98c-.47.87-.7 1.75-.7 2.73 0 1.75 1.14 2.87 2.98 2.87 1.42 0 2.47-.64 3.06-2.1a4.5 4.5 0 0 1 4.56-3.15c2.57 0 4.34 1.56 4.34 3.8 0 2.12-.91 3.27-3.92 5.04-2.75 1.58-4.17 3.37-4.17 6.08zm-.6 9.83c0 2.02 1.7 3.6 3.79 3.6 2.13 0 3.83-1.58 3.83-3.6s-1.7-3.6-3.83-3.6a3.7 3.7 0 0 0-3.79 3.6\" clip-rule=\"evenodd\"/></svg>", "social-email": "<svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 40 39.98\"><path fill=\"currentColor\" d=\"M6.01 0A6 6 0 0 0 .49 3.65l16.93 16.92a3.6 3.6 0 0 0 5.16 0L39.51 3.65A6 6 0 0 0 33.99 0zM0 8.83v25.16a6.03 6.03 0 0 0 6.01 5.99h27.98c3.29 0 6.01-2.7 6.01-5.99V8.83L25.41 23.41a7.7 7.7 0 0 1-10.83 0z\"/></svg>", "mark": "<svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 37 40\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M2.3 31.64 29.51 5.5 20.72.6a4.6 4.6 0 0 0-4.52 0L2.14 8.43A4.2 4.2 0 0 0 0 12.16v15.76c0 1.66.82 2.85 2.14 3.72zq0 .12 0 0m32.56-23.2-.25-.16c-.08.08-.08.16-.17.23L7.48 34.57l8.8 4.84a4.6 4.6 0 0 0 4.52 0l14.06-7.77c1.48-.79 2.13-2.06 2.13-3.72V12.16c.09-1.59-.57-2.85-2.13-3.72\" clip-rule=\"evenodd\"/></svg>"};
+const IC=Object.assign(IC_,{'settings-api':"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"40\" height=\"40\" fill=\"none\" viewBox=\"0 0 40 40\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M5 0a5 5 0 0 0-5 5v30a5 5 0 0 0 5 5h30a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5zm12.01 32a1.6 1.6 0 0 1-1.55-2.01q.47-1.76.98-3.5l.41-1.43 2.45-8.58.5-1.74 1.57-5.46c.38-1.29 1.82-1.7 2.74-.79.48.47.58 1.06.4 1.7l-.99 3.42-.98 3.42-3.89 13.61c-.24.86-.85 1.37-1.64 1.36m-4.68-3.58q-.67-.01-1.15-.5l-4.25-4.28-2.14-2.16-.14-.14-.07-.06c-.77-.77-.77-1.77 0-2.54l2.05-2.07.77-.77.94-.95 2.84-2.85a1.7 1.7 0 0 1 1.92-.34c.63.32.97.97.87 1.69q-.06.53-.43.9L12.3 15.6l-4.13 4.16c-.2.2-.18.31.01.5l5.33 5.37q.7.73.39 1.69a1.6 1.6 0 0 1-1.57 1.1M28.8 12.08a1.6 1.6 0 0 0-1.14-.48 1.62 1.62 0 0 0-1.19 2.76q2.68 2.72 5.37 5.41c.18.19.18.29 0 .47l-5.33 5.37a1.63 1.63 0 1 0 2.33 2.29l.3-.31.23-.23 4.04-4.07 2.02-2.03c.74-.74.77-1.73.05-2.46l-5.16-5.2h-.01z\" clip-rule=\"evenodd\"/></svg>"});
+const I=(n,s)=>'<i class="bl-i" style="width:'+(s||18)+'px;height:'+(s||18)+'px" aria-hidden="true">'+(IC[n]||IC['support-documentation'])+'</i>';
+const NI={overview:'support-documentation',workspaces:'entity-workspace',invitations:'settings-add-user',colleagues:'entity-colleague',types:'vehicle-overview-categories',tags:'workspace-tag',refusal:'action-remove',locations:'entity-location',assets:'entity-asset',vehicles:'entity-vehicle',devices:'entity-devices',tasks:'entity-task',routes:'entity-route',api:'settings-api'};
+const chip=f=>f==='GeoJSON'?'<span class="bl-chip chip-green">GeoJSON</span>':f?'<span class="bl-chip chip-blue">CSV</span>':'';
+document.getElementById('brandMark').innerHTML=IC.mark;
+document.getElementById('srchIc').innerHTML=I('nav-search',16);
+document.getElementById('colIc').innerHTML=I('controls-back',14);
+
+const side=document.getElementById('nav'),panel=document.getElementById('panel'),shell=document.getElementById('shell'),q=document.getElementById('q');
+let closed={};try{closed=JSON.parse(localStorage.getItem('cc-imp-groups')||'{}')}catch(e){}
+let cur='overview',tab='import';
+function navHTML(){
+  const f=(q.value||'').trim().toLowerCase();
+  return GROUPS.map(g=>{
+    const ks=ORDER.filter(k=>E[k].g===g[0]&&(!f||(E[k].n[0]+' '+E[k].n[1]+' '+(E[k].f||'')).toLowerCase().includes(f)));
+    if(!ks.length)return '';
+    const shut=closed[g[0]]&&!f;
+    return '<div class="grp'+(shut?' shut':'')+'"><button class="gh" type="button" data-g="'+g[0]+'" aria-expanded="'+!shut+'"><span>'+L(g[1])+'</span><i class="chev" aria-hidden="true">'+IC['accent-forward']+'</i></button><div class="gi">'+
+     ks.map(k=>'<a href="'+(E[k].url||'#'+k)+'"'+(E[k].url?' target="_blank" rel="noopener" data-ext="1"':' data-k="'+k+'"')+' title="'+E[k].n[0]+'"'+(k===cur?' aria-current="page"':'')+'>'+I(NI[k],18)+'<span class="lb">'+L(E[k].n)+'</span>'+chip(E[k].f)+'</a>').join('')+'</div></div>';
+  }).join('')||'<p class="empty">'+L(['No match','Aucun résultat'])+'</p>';
+}
+function drawNav(){side.innerHTML=navHTML()}
+side.addEventListener('click',ev=>{
+  const gh=ev.target.closest('.gh');
+  if(gh){const g=gh.dataset.g;closed[g]=!closed[g];try{localStorage.setItem('cc-imp-groups',JSON.stringify(closed))}catch(e){}drawNav();return}
+  const a=ev.target.closest('a');if(a&&a.dataset.ext){shell.classList.remove('drawer');return}if(a){ev.preventDefault();go(a.dataset.k);shell.classList.remove('drawer');window.scrollTo({top:0})}
+});
+q.addEventListener('input',drawNav);
+const colBtn=document.getElementById('colBtn');
+colBtn.addEventListener('click',()=>{const c=shell.classList.toggle('rail');colBtn.setAttribute('aria-expanded',String(!c));try{localStorage.setItem('cc-imp-rail',c?'1':'')}catch(e){}});
+try{if(localStorage.getItem('cc-imp-rail'))shell.classList.add('rail')}catch(e){}
+document.getElementById('menuBtn').addEventListener('click',()=>shell.classList.toggle('drawer'));
+document.getElementById('scrim').addEventListener('click',()=>shell.classList.remove('drawer'));
+
+function render(){
+  const e=E[cur];
+  drawNav();
+  const crumb='<div class="crumb"><a href="#overview">'+L(['Import, export & API gateway','Importation, exportation et passerelle API'])+'</a><i aria-hidden="true">'+IC['accent-forward']+'</i><span>'+L(e.n)+'</span></div>';
+  if(cur==='overview'){
+    panel.innerHTML=crumb+'<div class="ph">'+I(NI.overview,26)+'<h1>'+L(['Import, export & API gateway','Importation, exportation et passerelle API'])+'</h1></div><p class="lead">'+L(['The reference for every object you can bring into Citycare or take out of it: the file format, the exact columns, the accepted values and the mistakes to avoid. Pick an object in the menu, then switch between Import and Export.','La référence pour chaque objet que vous pouvez importer dans Citycare ou en exporter: le format de fichier, les colonnes exactes, les valeurs acceptées et les erreurs à éviter. Choisissez un objet dans le menu, puis passez de Importer à Exporter.'])+'</p><div class="body">'+overview()+'</div>';
+  }else{
+    const body=cur==='routes'?(tab==='import'?routesImport():routesExport()):(tab==='import'?csvImport(cur,e):csvExport(cur,e));
+    panel.innerHTML=crumb+'<div class="ph">'+I(NI[cur],26)+'<h1>'+L(e.n)+'</h1>'+chip(e.f)+(e.u?'<span class="bl-chip chip-yellow">'+L(e.u)+'</span>':'')+'</div><p class="lead">'+L(e.s)+'</p>'+
+    '<div class="bl-tabs" role="tablist"><button class="bl-tab'+(tab==='import'?' on':'')+'" type="button" role="tab" data-tab="import" aria-selected="'+(tab==='import')+'">'+L(['Import','Importer'])+'</button><button class="bl-tab'+(tab==='export'?' on':'')+'" type="button" role="tab" data-tab="export" aria-selected="'+(tab==='export')+'">'+L(['Export','Exporter'])+'</button></div><div class="body" role="tabpanel">'+body+'</div>';
+  }
+}
+function parseHash(){let h=decodeURIComponent(location.hash.slice(1)),l=null;const m=h.match(/^(en|fr)(?:[\/&_-](.*))?$/);if(m){l=m[1];h=m[2]||''}return{l,h}}
+function fromHash(){let {l,h}=parseHash(),t='import';if(l&&typeof setLang==='function'&&root.dataset.l!==l)setLang(l);if(h.endsWith('-export')){h=h.slice(0,-7);t='export'}cur=E[h]&&!E[h].url?h:'overview';tab=t;render()}
+function go(k,t){const h='#'+(root.dataset.l||'en')+(k==='overview'&&t!=='export'?'':'/'+k+(t==='export'?'-export':''));try{history.replaceState(null,'',h)}catch(e){}cur=k;tab=t||'import';render()}
+panel.addEventListener('click',ev=>{
+  const tb=ev.target.closest('[data-tab]');if(tb){go(cur,tb.dataset.tab);return}
+  const cp=ev.target.closest('[data-copy]');if(cp){const txt=document.getElementById(cp.dataset.copy).textContent;try{navigator.clipboard.writeText(txt).then(()=>{const o=cp.innerHTML;cp.innerHTML=L(['Copied','Copié']);setTimeout(()=>cp.innerHTML=o,1400)}).catch(()=>{})}catch(e){}return}
+  const d=ev.target.closest('[data-dl]');if(d){const txt=document.getElementById(d.dataset.dl).textContent;dl(d.dataset.name,txt,d.dataset.name.endsWith('.geojson')?'application/geo+json':'text/csv;charset=utf-8');return}
+  const a=ev.target.closest('a[href^="#"]');if(a){ev.preventDefault();go(a.getAttribute('href').slice(1));window.scrollTo({top:0})}
+});
+panel.addEventListener('keydown',ev=>{const tb=ev.target.closest('[role=tab]');if(tb&&(ev.key==='ArrowRight'||ev.key==='ArrowLeft')){go(cur,tab==='import'?'export':'import');panel.querySelector('[aria-selected=true]').focus()}});
+document.querySelector('.bl-logo').addEventListener('click',ev=>{ev.preventDefault();go('overview')});
+
+const btns=document.querySelectorAll('.lang button');
+function syncHash(){const {h}=parseHash();const nh='#'+root.dataset.l+(h&&h!=='overview'?'/'+h:'');if(location.hash!==nh){try{history.replaceState(null,'',nh)}catch(e){}}tellParent()}
+function tellParent(){try{if(parent!==window)parent.postMessage({type:'bl-dev-hash',hash:location.hash},'*')}catch(e){}}
+function setLang(l,keep){root.dataset.l=l;root.lang=l;btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===l)));q.placeholder=l==='fr'?'Rechercher un objet':'Search objects';thBtns.forEach(b=>{b.title=b.getAttribute('data-t-'+l);b.setAttribute('aria-label',b.title)});if(!keep){try{localStorage.setItem('bl-dev-lang',l)}catch(e){}}}
+const thBtns=document.querySelectorAll('.thm button');
+function setTheme(t,save){if(t==='light'||t==='dark')root.dataset.theme=t;else{delete root.dataset.theme;t='auto'}thBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===t)));if(save){try{localStorage.setItem('bl-dev-theme',t)}catch(e){}}}
+thBtns.forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeSet,true)));
+document.addEventListener('click',ev=>{const a=ev.target.closest('a[data-file]');if(!a||ev.metaKey||ev.ctrlKey||ev.shiftKey)return;ev.preventDefault();const name=a.dataset.file,url=a.href;
+ fetch(url,{mode:'cors'}).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{const o=document.createElement('a');o.href=URL.createObjectURL(b);o.download=name;document.body.appendChild(o);o.click();setTimeout(()=>{URL.revokeObjectURL(o.href);o.remove()},800)}).catch(()=>{window.open(url,'_blank','noopener')})});
+window.addEventListener('message',ev=>{const d=ev.data;if(d&&d.type==='bl-dev-sethash'&&typeof d.hash==='string'&&d.hash!==location.hash){location.hash=d.hash}});
+btns.forEach(b=>b.addEventListener('click',()=>{setLang(b.dataset.set);syncHash()}));
+let init=null;try{init=localStorage.getItem('bl-dev-lang')}catch(e){}
+if(!init){const nl=(navigator.languages&&navigator.languages[0])||navigator.language||'';init=nl.toLowerCase().startsWith('fr')?'fr':'en'}
+const hl=parseHash().l;setLang(hl||init,!hl);
+let th='auto';try{th=localStorage.getItem('bl-dev-theme')||'auto'}catch(e){}setTheme(th);
+fromHash();syncHash();window.addEventListener('hashchange',()=>{fromHash();tellParent()});
+}
+</script>
+</body>
+</html>
