@@ -10,6 +10,7 @@ const P4C = {P2:'#1F2A9C', '2':'#1BA6F0'};
 const KEY = 'mhm-v2-settings';
 let SET = JSON.parse(JSON.stringify(V.settings));
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.work && s.drive) SET = s; } catch(e) {}
+const SA = !document.getElementById('nav');
 const ST = {step: 'chg', pb: 'A', sel: null, salter: true, drive: false, stage: -1, v1: true};
 try { const s = JSON.parse(localStorage.getItem('mhm-v2-ui') || 'null'); if (s) Object.assign(ST, s, {sel: null}); } catch(e) {}
 const saveUI = () => { try { localStorage.setItem('mhm-v2-ui', JSON.stringify({step: ST.step, pb: ST.pb, salter: ST.salter, drive: ST.drive, v1: ST.v1})); } catch(e) {} };
@@ -89,7 +90,7 @@ function renderSteps(){
   const box = $v('v2steps'); box.innerHTML = '';
   STEPS().forEach(([k, t, s], i) => { const b = document.createElement('button'); b.className = 'v2step' + (ST.step === k ? ' on' : '');
     b.innerHTML = `<span class="k">${i + 1}</span><span>${t}<small>${s}</small></span>`; b.onclick = () => { ST.step = k; if ('ABCD'.includes(k) && k.length === 1) { ST.pb = k; ST.sel = null; ST.stage = -1; } saveUI(); render(); }; box.appendChild(b); });
-  document.querySelectorAll('#pgV2 [data-v2t]').forEach(el => { el.textContent = {side_title: tr('V2 · routes de sel par priorité', 'V2 · salt routes by priority'), side_note: tr('Brouillon pour discussion avec Simon Carrière. Rien n’est changé dans Citycare. La V1 (3 déc.) reste dans les onglets à côté.', 'Draft for discussion with Simon Carrière. Nothing is changed in Citycare. V1 (3 Dec) stays in the tabs next to this one.')}[el.dataset.v2t]; });
+  document.querySelectorAll('#pgV2 [data-v2t]').forEach(el => { el.textContent = {side_title: tr('V2 · routes de sel par priorité', 'V2 · salt routes by priority'), side_note: (SA ? tr('Brouillon pour discussion avec l’arrondissement. Rien n’est encore changé dans Citycare : les routes V1 restent celles de l’application.', 'Draft for discussion with the borough. Nothing is changed in Citycare yet: the V1 routes stay the ones in the app.') : tr('Brouillon pour discussion avec Simon Carrière. Rien n’est changé dans Citycare. La V1 (3 déc.) reste dans les onglets à côté.', 'Draft for discussion with Simon Carrière. Nothing is changed in Citycare. V1 (3 Dec) stays in the tabs next to this one.'))}[el.dataset.v2t]; });
 }
 function kmBy(p, s){ return E.filter(e => e.p === p && (!s || e.s === s)).reduce((a, e) => a + e.m / 1000, 0); }
 function sideControls(){
@@ -122,7 +123,7 @@ function panelChg(){
   const p3 = kmBy('P3'), p4 = kmBy('P4'), p5 = kmBy('P5'), v1p1 = ['Orange', 'Mauve', 'Vert'].reduce((a, c) => a + v1Km('SelP1', c), 0);
   const A = pbStats('A'), D = pbStats('D');
   return `<h2>${tr('Ce qui change entre la V1 et la V2', 'What changes from V1 to V2')}</h2>
-  <p class="lead">${tr('La V1 (onglets à côté) suit les routes importées dans Citycare en novembre : P1, résidentiel en régie et résidentiel à contrat. La V2 repart de la carte des opérations hivernales que Simon a envoyée le 3 décembre et de ses nouvelles règles.', 'V1 (the tabs next to this one) follows the routes imported into Citycare in November: P1, in-house residential and contract residential. V2 starts again from the winter operations map Simon sent on 3 December and his new rules.')}</p>
+  <p class="lead">${tr((SA ? 'La V1 (celle de l’application Citycare aujourd’hui) suit' : 'La V1 (onglets à côté) suit')+' les routes importées dans Citycare en novembre : P1, résidentiel en régie et résidentiel à contrat. La V2 repart de la carte des opérations hivernales que Simon a envoyée le 3 décembre et de ses nouvelles règles.', (SA ? 'V1 (the one in the Citycare app today) follows' : 'V1 (the tabs next to this one) follows')+' the routes imported into Citycare in November: P1, in-house residential and contract residential. V2 starts again from the winter operations map Simon sent on 3 December and his new rules.')}</p>
   <div class="chg"><ol>
    <li>${tr('<b>Trois niveaux au lieu de deux.</b> P3 = les traits épais des secteurs (orange, mauve, vert). P4 = les deux bleus de la carte. P5 = toutes les autres rues.', '<b>Three levels instead of two.</b> P3 = the thick sector lines (orange, purple, green). P4 = both blues on the map. P5 = every other street.')}</li>
    <li>${tr('<b>Toujours dans cet ordre :</b> chaque camion finit ses P3, puis ses P4, puis ses P5.', '<b>Always in this order:</b> each truck finishes its P3, then its P4, then its P5.')}</li>
