@@ -97,7 +97,7 @@ button,select,input{font:inherit;color:inherit}
 .btn2:hover{border-color:var(--ic)}
 .btn2.xs{padding:3px 9px;font-size:12px;border-radius:7px}
 .sel{border:1px solid var(--ln);border-radius:8px;background:var(--cd);padding:5px 8px;font-size:13px;font-weight:600}
-.body{flex:1;min-height:0;display:grid;grid-template-rows:minmax(140px,1fr) 8px var(--gh,42%)}
+.body{flex:1;min-height:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(140px,1fr) 8px var(--gh,42%)}
 .body.nomap{grid-template-rows:0 0 1fr}.body.nogantt{grid-template-rows:1fr 0 0}
 .body.nomap #mapc,.body.nomap .hsplit,.body.nogantt .hsplit,.body.nogantt #ganttc{display:none}
 .hsplit{cursor:row-resize;display:flex;align-items:center;justify-content:center;background:var(--pg);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);touch-action:none}
@@ -140,7 +140,7 @@ svg#map.drag{cursor:grabbing}
 .mlbl{font-family:Nunito,sans-serif;font-weight:700;fill:var(--maplbl);paint-order:stroke;stroke:var(--halo);stroke-linejoin:round}
 
 /* gantt */
-#ganttc{display:flex;flex-direction:column;min-height:0;background:var(--pg)}
+#ganttc{display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--pg)}
 .vtool{display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap;flex:none}
 .sgc{display:inline-flex;border:1px solid var(--ln);border-radius:8px;overflow:hidden;flex:none}
 .sgc button{font-size:13px;font-weight:600;border:none;background:var(--cd);color:var(--s);padding:6px 11px;cursor:pointer;border-right:1px solid var(--ln)}
@@ -155,7 +155,8 @@ svg#map.drag{cursor:grabbing}
 .gaxis{position:sticky;top:0;z-index:6;height:32px;background:var(--pg);border-bottom:1px solid var(--ln);display:flex}
 .glab{width:190px;flex:none;position:sticky;left:0;z-index:5;background:var(--cd);border-right:1px solid var(--ln);padding:4px 10px;display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap;overflow:hidden;min-width:0}
 .gaxis .glab{background:var(--pg);font-size:12px;color:var(--s);font-weight:700}
-.gtrack{position:relative;flex:none}
+.gtrack{position:relative;flex:none;overflow:hidden}
+.gin{position:absolute;inset:0;transform:translateX(var(--gx,0px));will-change:transform}
 .tick{position:absolute;top:0;bottom:0;border-left:1px solid var(--ln);font-size:11px;color:var(--s);padding:8px 0 0 4px}
 .grow{display:flex;border-bottom:1px solid var(--ln);position:relative}
 .grow:last-child{border-bottom:0}
@@ -802,8 +803,11 @@ function tripSegs(x){ const raw=x.status==='done'?{go:x.act.go,arr:x.act.arr,loa
   const p=x.disp; for(let i=1;i<K.length;i++) if(p[K[i]]<p[K[i-1]]) p[K[i]]=p[K[i-1]];
   return [[p.go,p.arr,'r'],[p.arr,p.load0,'w'],[p.load0,p.load1,'d'],[p.load1,p.drop0,'p'],[p.drop0,p.end,'d']]; }
 const PH={r:'#F2A33A',w:'var(--ln)',d:'#DCC72E',p:'#2E9E4F'};
-function timeline(){ const back=Math.min(20*60,winH*3600*.15), span=winH*3600+back, t0=simT-back, W=Math.max(600,gt.clientWidth-192), pps=W/span, base=Math.round(t0*pps);
-  return {span,t0,t1:t0+span,W,pps,X:tt=>Math.round(tt*pps)-base}; }
+function timeline(){ const back=Math.min(20*60,winH*3600*.15), span=winH*3600+back, W=Math.max(600,gt.clientWidth-192), pps=W/span, Q=Math.max(60,Math.round(span/24/60)*60),
+    t0=Math.floor((simT-back)/Q)*Q, base=t0*pps;
+  return {span,back,Q,t0,t1:t0+span+Q,W,pps,nowX:Math.round(back*pps),X:tt=>Math.round(tt*pps-base)}; }
+/* slide every track smoothly between renders: content is drawn from TL.t0, the window starts at simT-back */
+function slideGantt(){ if(!TL||!views.gantt)return; gt.style.setProperty('--gx',(-(simT-TL.back-TL.t0)*TL.pps).toFixed(2)+'px'); }
 function barHTML(x,ghost,top=6){ const sg=tripSegs(x); if(!sg)return ''; const a=sg[0][0],z=sg[4][1]; if(z<TL.t0||a>TL.t1)return '';
   const Lp=TL.X(a), Wd=Math.max(8,TL.X(z)-Lp), stc=ST[x.status][0], fut=['scheduled','unassigned'].includes(x.status);
   const strip=sg.map(s=>`<i style="width:${Math.max(0,TL.X(s[1])-TL.X(s[0]))}px;background:${PH[s[2]]};opacity:${fut?.45:1}"></i>`).join('');
@@ -817,9 +821,9 @@ function barHTML(x,ghost,top=6){ const sg=tripSegs(x); if(!sg)return ''; const a
 function packRows(list){ const rows=[]; list.map(x=>({x,s:tripSegs(x)})).filter(o=>o.s).sort((a,b)=>a.s[0][0]-b.s[0][0]||a.x.id-b.x.id).forEach(({x,s})=>{ let r=rows.find(r=>r.end<=s[0][0]-30); if(!r){r={end:0,items:[]};rows.push(r);} r.items.push(x); r.end=s[4][1]; }); return rows; }
 function axisHTML(label){ const {t0,t1,span,X}=TL, step=span>14*3600?7200:span>7*3600?3600:span>3.5*3600?1800:span>1.6*3600?900:600; let ticks='',lines='';
   for(let tt=Math.ceil(t0/step)*step;tt<t1;tt+=step){ ticks+=`<div class="tick num" style="left:${X(tt)}px">${fmt(tt)}</div>`; lines+=`<div class="vline" style="left:${X(tt)}px"></div>`; }
-  TL.lines=lines; TL.now=`<div class="now" style="left:${X(simT)}px"></div>`;
-  return `<div class="gaxis"><div class="glab">${label}</div><div class="gtrack" style="width:${TL.W}px">${ticks}${TL.now}</div></div>`; }
-const rowHTML=(label,inner,attrs='',h=40,extra='')=>`<div class="grow" ${attrs} style="height:${h}px;${extra}"><div class="glab">${label}</div><div class="gtrack" style="width:${TL.W}px">${TL.lines}${inner}${TL.now}</div></div>`;
+  TL.lines=lines; TL.now=`<div class="now" style="left:${TL.nowX}px"></div>`;
+  return `<div class="gaxis"><div class="glab">${label}</div><div class="gtrack" style="width:${TL.W}px"><div class="gin">${ticks}</div>${TL.now}</div></div>`; }
+const rowHTML=(label,inner,attrs='',h=40,extra='')=>`<div class="grow" ${attrs} style="height:${h}px;${extra}"><div class="glab">${label}</div><div class="gtrack" style="width:${TL.W}px"><div class="gin">${TL.lines}${inner}</div>${TL.now}</div></div>`;
 function capacityHTML(){ const {t0,t1,X,W}=TL, B=900, b0=Math.floor(t0/B)*B, ivs=trips.map(tripSegs).filter(Boolean).map(s=>[s[0][0],s[4][1]]), rows=[];
   for(let b=b0;b<t1;b+=B){ let peak=0, duty=Infinity; for(let s=b;s<b+B;s+=60){ let c=0; for(const v of ivs) if(v[0]<=s&&v[1]>s)c++; if(c>peak)peak=c; duty=Math.min(duty,onDutyCount(s)); }
     const staffed=Math.min(S.fleet,duty); rows.push({b,need:peak,staffed,duty,fleet:S.fleet,short:Math.max(0,peak-staffed)}); }
@@ -833,9 +837,9 @@ function capacityHTML(){ const {t0,t1,X,W}=TL, B=900, b0=Math.floor(t0/B)*B, ivs
   const pk=rows.reduce((a,r)=>r.need>a.need?r:a,rows[0]), nShort=rows.filter(r=>r.short).length;
   return `<div class="grid" style="min-width:${W+190}px">${axisHTML(t('col_bus'))}
     <div style="display:flex;position:relative;height:${H+8}px"><div class="glab" style="position:sticky;display:block">${yl}</div>
-    <div class="gtrack" style="width:${W}px"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="position:absolute;left:0;top:0;overflow:visible">${gl}
+    <div class="gtrack" style="width:${W}px"><div class="gin"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="position:absolute;left:0;top:0;overflow:visible">${gl}
       <path d="${step('fleet')}" fill="var(--ab)" stroke="#0072E5" stroke-width="1.5"/><path d="${step('staffed')}" fill="var(--cB)" stroke="#2E9E4F" stroke-width="1.5"/>
-      ${short}<polyline points="${pts}" fill="none" stroke="#F2A33A" stroke-width="2.5"/>${dots}${hits}</svg>${TL.now}</div></div>
+      ${short}<polyline points="${pts}" fill="none" stroke="#F2A33A" stroke-width="2.5"/>${dots}${hits}</svg></div>${TL.now}</div></div>
     <div class="mut" style="padding:8px 12px 10px 202px">${t('cap_sum',pk.need,fmt(pk.b),S.fleet,drivers.filter(d=>d.works).length)} · ${nShort?`<b style="color:var(--rT)">${t('cap_short',nShort)}</b>`:t('cap_ok')}</div></div>`; }
 function driverStatus(d){ if(!d.works)return [t('d_off'),'var(--s)']; if(simT<d.start)return [t('d_starts',fmt(d.start)),'var(--s)']; if(simT>=d.end)return [t('d_ended'),'var(--s)'];
   if(simT>=d.lunch0&&simT<d.lunch1)return [t('d_lunch',fmt(d.lunch1)),'var(--orT)']; const s=d.segs.find(s=>s.t0<=simT&&simT<s.t1); return s&&s.what!=='standby'?[t('d_on',busLabel(s.what)),'var(--at)']:[t('k_standby'),'var(--s)']; }
@@ -870,7 +874,7 @@ function renderGantt(){ if(dragging||press||!views.gantt)return; TL=timeline();
         const c=crewAt(b.id,simT); const cover=(crew[b.id]||[]).filter(c=>c.t1>TL.t0&&c.t0<TL.t1).map(c=>`<div class="crewband" style="left:${TL.X(Math.max(c.t0,TL.t0-60))}px;width:${TL.X(Math.min(c.t1,TL.t1+60))-TL.X(Math.max(c.t0,TL.t0-60))}px" title="${esc(c.d.name)} ${fmt(c.t0)}–${fmt(c.t1)}"></div>`).join('');
         html+=rowHTML(`${busChip(b.id)}<span class="gsub"><small>${busState(b)}</small><small>${c?c.d.name:'—'}</small></span>`,cover+inner,`data-bus="${b.id}"`); }); }
     html+='</div>'; }
-  gt.innerHTML=html; gt.scrollTop=keep; gt.scrollLeft=keepL; }
+  gt.innerHTML=html; gt.scrollTop=keep; gt.scrollLeft=keepL; slideGantt(); }
 $('#vtool').addEventListener('click',e=>{ const v=e.target.closest('[data-gv]'); if(v){ gview=v.dataset.gv; store.set('gview',gview); renderShell(); renderGantt(); return; }
   const w=e.target.closest('[data-win]'); if(w){ winH=+w.dataset.win; store.set('winH',winH); renderShell(); renderGantt(); } });
 $('#vtool').addEventListener('change',e=>{ if(e.target.id==='hideidle'){ hideIdle=e.target.checked; store.set('hideIdle',hideIdle); renderGantt(); } });
@@ -974,7 +978,7 @@ function simHTML(){ return `<div class="sech">${t('sim_actions')}</div><div styl
 function bindSim(){ PARAMS.forEach(([k,,,,,u])=>{ const i=$('#p-'+k); if(!i)return; i.addEventListener('input',()=>{ S[k]=+i.value; $('#o-'+k).textContent=i.value+' '+unit(u);
   if(k==='rthr'&&S.rthr>=S.gthr){S.gthr=Math.min(95,S.rthr+5);$('#p-gthr').value=S.gthr;$('#o-gthr').textContent=S.gthr+' %';}
   if(k==='gthr'&&S.gthr<=S.rthr){S.rthr=Math.max(5,S.gthr-5);$('#p-rthr').value=S.rthr;$('#o-rthr').textContent=S.rthr+' %';}
-  if(k==='fleet')syncFleet(); if(k==='fleet'||k==='staff')buildDrivers(); if(k==='rwyint')rwy.next=simT+S.rwyint*60; if(k==='gthr'||k==='rthr')renderLegend(); recompute(); renderAll(true); }); }); }
+  if(k==='fleet')syncFleet(); if(k==='fleet'||k==='staff')buildDrivers(); if(k==='rwyint')rwy.next=simT+S.rwyint*60; if(k==='gthr'||k==='rthr')renderLegend(); recompute(); renderTop(); renderGantt(); }); }); }
 function paneAct(e){ const g=(s)=>e.target.closest(s);
   let el2;
   if((el2=g('[data-acc]'))){ e.preventDefault(); const x=trips.find(o=>o.id==el2.dataset.acc); if(x&&x.rec)assignTo(x,x.rec); return; }
@@ -1031,7 +1035,7 @@ drawBase(); recompute(); renderShell(); drawStatic(); renderAll(true);
 let last=performance.now(), ui=0;
 function frame(now){ const real=Math.min(.25,(now-last)/1000); last=now;
   if(playing){ let dt=real*S.speed; while(dt>0){ const h=Math.min(dt,2); simT+=h; memo=new Map(); stepTraffic(h); stepFlights(h); stepBuses(h); dt-=h; } }
-  drawDynamic(); ui+=real; if(ui>.5){ ui=0; recompute(); renderAll(); } requestAnimationFrame(frame); }
+  drawDynamic(); slideGantt(); ui+=real; if(ui>.5){ ui=0; recompute(); renderAll(); } requestAnimationFrame(frame); }
 requestAnimationFrame(frame);
 </script>
 </body>
