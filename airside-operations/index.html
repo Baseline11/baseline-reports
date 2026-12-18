@@ -33,6 +33,9 @@ button,select,input{font:inherit;color:inherit}
 
 /* top bar */
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 14px;height:58px;background:var(--cd);border-bottom:1px solid var(--ln);flex:none}
+.backprop{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px 0 12px;border-radius:999px;background:#0072E5;color:#fff;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.backprop:hover{background:#005BB8}.backprop:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+@media (max-width:1240px){.backprop span{display:none}.backprop{padding:0 10px}}
 .tbl,.tbr{display:flex;align-items:center;gap:12px;min-width:0}
 .logo{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;white-space:nowrap}
 .vs{display:flex;gap:2px}
@@ -303,7 +306,7 @@ const BASE={"fence":[[1295.6,246.9],[1204.3,346.1],[1204.4,354.9],[1293.9,437.9]
 const BASE_DATE="2026-12-17";</script>
 <script>/* Every label as [en, fr]. {0} {1} are filled in by t(). */
 const TX={
- product:['Airside','Airside'], title:['Bus ferry','Navette autobus'],
+ product:['Airside','Airside'], backprop:['Return to proposal','Retour à la proposition'], backprop_t:['Back to the GG0009 proposal','Retour à la proposition GG0009'], title:['Bus ferry','Navette autobus'],
  v_map:['Map','Carte'],v_gantt:['Gantt','Gantt'],v_calendar:['Calendar','Calendrier'],v_kanban:['Kanban','Kanban'],v_table:['Table','Tableau'],v_reports:['Reports','Rapports'],
  search:['Search Airside','Rechercher dans Airside'],ask:['Ask assistant',"Demander à l'assistant"],pause:['Pause the simulation','Mettre la simulation en pause'],resume:['Resume the simulation','Reprendre la simulation'],
  messages:['Messages','Messages'],notifications:['Notifications','Notifications'],create:['Create','Créer'],
@@ -420,6 +423,8 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const ic=(n,s=20,c='')=>`<span class="i ${c}" style="width:${s}px;height:${s}px">${ICONS[n]||''}</span>`;
 const store={get(k,d){try{const v=localStorage.getItem('airside-bf.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem('airside-bf.'+k,JSON.stringify(v));}catch(e){}}};
 let L=store.get('lang','en'), THEME=store.get('theme','auto');
+{ const q=new URLSearchParams(location.search).get('lang'); if(q==='en'||q==='fr'){ L=q; store.set('lang',L); } }
+const PROPOSAL_URL='https://baseline.io/airsideoperationsproposal';
 const t=(k,...a)=>{const v=TX[k]; const s=v?v[L==='fr'?1:0]:k; return a.length?s.replace(/\{(\d)\}/g,(m,i)=>a[i]):s;};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const appEl=$('#app'), mq=matchMedia('(prefers-color-scheme: dark)');
@@ -622,6 +627,7 @@ function renderShell(){
   document.documentElement.lang=L; document.title=`${t('title')} · ${t('product')}`;
   $('#top').innerHTML=`<div class="tbl"><span class="logo">${ic('logo-airside-mark',24)}<b>${t('product')}</b></span>
     <div class="vs" role="toolbar">${[['map','nav-map'],['gantt','nav-scheduler'],['calendar','nav-calendar'],['kanban','nav-kanban'],['table','nav-table'],['reports','nav-report']].map(([k,i])=>`<button class="vb ${views[k]?'on':''}" data-view="${k}" aria-pressed="${!!views[k]}" title="${t('v_'+k)}">${ic(i,22)}<em>${t('v_'+k)}</em></button>`).join('')}</div></div>
+    <a class="backprop" href="${PROPOSAL_URL}" target="_top" title="${t('backprop_t')}">${ic('controls-back',16,'w')}<span>${t('backprop')}</span></a>
     <div class="tbr"><label class="srch">${ic('nav-search',18)}<input placeholder="${t('search')}" aria-label="${t('search')}"><span class="ask">${ic('copilot',14)}${t('ask')}</span></label>
       <span class="clockp num"><span id="clock">${fmt(simT,true)}</span><button class="ib" id="play" aria-label="${playing?t('pause'):t('resume')}" title="${playing?t('pause'):t('resume')}">${ic(playing?'action-stop':'action-play',20,'on')}</button></span>
       <div class="seg" role="group" aria-label="${t('lang')}"><button data-lang="en" class="${L==='en'?'on':''}">EN</button><button data-lang="fr" class="${L==='fr'?'on':''}">FR</button></div>
