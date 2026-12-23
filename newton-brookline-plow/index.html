@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Newton and Brookline plow speeds</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--page:light-dark(#F5F5F7,#121214);--surface:light-dark(#fff,#1C1C1E);--sunken:light-dark(#EEEEF2,#2A2A2E);--line:light-dark(#E3E3E8,#333338);--ink:light-dark(#1C1C1E,#F2F2F7);--muted:light-dark(#5C5C61,#A1A1A8);--acc:#0072E5;--acct:light-dark(#005BB8,#4DA3FF);--tint:light-dark(#E6F0FF,#0E2A4A);--n:light-dark(#0072E5,#3987E5);--b:light-dark(#EB6834,#D95926);
+--s0:light-dark(#A32020,#FF6B5E);--s1:light-dark(#EB6834,#F08A4B);--s2:light-dark(#D9A300,#E8C04A);--s3:light-dark(#2A9D6B,#3CC48A);--s4:light-dark(#0064CA,#4DA3FF);--none:light-dark(#AEB5BF,#5A5F68);--ctx:light-dark(#DADCE2,#303238)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 Nunito,ui-rounded,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+.w{max-width:1240px;margin:auto;padding:0 16px}
+header .w{padding-block:22px 20px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.12;font-weight:800;margin:0 0 8px;max-width:26ch;text-wrap:balance}
+h2{font-size:20px;font-weight:800;margin:0 0 4px}h3{font-size:16px;font-weight:800;margin:18px 0 6px}
+p{margin:0 0 10px;max-width:72ch}.m{color:var(--muted);font-size:14px}
+main.w{display:grid;gap:16px;padding-block:16px 40px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.fr main{padding-bottom:96px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:700 14px Nunito,system-ui,sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:99px;min-height:40px;padding:0 15px;cursor:pointer}
+button[aria-pressed=true]{background:var(--tint);border-color:var(--acc);color:var(--acct)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sp{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.sp b{grid-row:span 2}.sp b span{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.hb{display:flex;align-items:center;gap:8px;font-size:14px}.hb i{height:20px;border-radius:0 5px 5px 0;flex:none}.hb strong{font-weight:800;white-space:nowrap}.hb span{color:var(--muted);white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:8px 0}.key i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:5px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-size:13px;color:var(--muted);text-align:left;font-weight:700;padding:8px;border-bottom:1px solid var(--line);vertical-align:bottom}
+td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}.r{text-align:right}
+#tb tr{cursor:pointer}#tb tr:hover td{background:var(--sunken)}#tb tr.on td{background:var(--tint)}
+#tb button{border:0;background:none;padding:0;min-height:0;text-align:left;color:var(--acct)}
+#tb small{color:var(--muted);font-size:13px}
+td .t{display:flex;align-items:center;gap:8px}.t i{height:12px;border-radius:0 4px 4px 0;background:var(--n);flex:none}.t.B i{background:var(--b)}
+.tag{font-size:13px;font-weight:700;border-radius:99px;padding:2px 9px;background:light-dark(#E6F4E8,#133A1B);color:light-dark(#1E5E22,#7FD98B)}
+.tag.repeat{background:light-dark(#FFE8D6,#4A2508);color:light-dark(#8A3B00,#FFB27A)}.tag.near{background:var(--sunken);color:var(--muted)}
+.d{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}
+#map{width:100%;height:480px;background:var(--page);border-radius:12px;display:block}
+.big{display:flex;flex-wrap:wrap;gap:8px 26px;margin:10px 0}.big div{font-size:13px;color:var(--muted)}.big b{display:block;font-size:26px;line-height:1.15;color:var(--ink)}
+li{margin:5px 0;max-width:80ch}ul{padding-left:20px;margin:6px 0}
+@media(max-width:860px){.d{grid-template-columns:minmax(0,1fr)}#map{height:340px}}
+@media(max-width:600px){.sp{grid-template-columns:minmax(0,1fr)}.sp b{grid-row:auto}section{padding:14px}}
+</style></head><body>
+<header><div class="w"><h1 id="h">Newton and Brookline plow speeds</h1><p id="lead" class="m">Loading routes…</p>
+<div class="bar" id="f" role="group" aria-label="Filter routes"></div></div></header>
+<main class="w">
+<section><h2>Average speed by road type</h2><p class="m">Miles driven on the route divided by time on the route. Lights, turns and stops under 5 minutes are included.</p><div class="key"><span><i style="background:var(--n)"></i>Newton</span><span><i style="background:var(--b)"></i>Brookline</span></div><div id="sp"></div></section>
+<section><div class="bar" style="justify-content:space-between"><h2>Time to do each route once</h2><button id="cp">Copy table</button></div>
+<p class="m">From the first route street to the last. The drive to and from, trips off the route and breaks of 5 minutes or more are left out. Where a route has several full rounds, the time is the median. Select a route to see it on the map.</p>
+<div class="scroll"><table><thead><tr><th>Route</th><th>Time on route</th><th class="r">Avg mph</th><th>Coverage</th><th>Range</th><th class="r">Lane miles</th><th>Storm</th><th class="r">Rounds used</th><th class="r">Left out: breaks / away</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="key"><span><span class="tag">Full</span> 92% or more of the route in one round</span><span><span class="tag repeat">Full, re-plowed</span> full, but over twice the route's lane miles were driven first, so the time runs long</span><span><span class="tag near">Near-full</span> 80–92%: best run available</span></div></section>
+<section id="det"><h2 id="dn"></h2><p class="m" id="ds"></p><div class="d"><div><svg id="map" role="img" aria-label="Route streets coloured by average plow speed"></svg><div class="key" id="mk"></div></div><div><div class="big" id="db"></div><h3>Speed by road type on this route</h3><div id="dr"></div><h3>Rounds used</h3><div class="scroll" style="max-height:300px;overflow-y:auto"><table><thead><tr><th>Started</th><th class="r">On route</th><th class="r">Breaks</th><th class="r">Away</th><th class="r">Coverage</th></tr></thead><tbody id="rd"></tbody></table></div></div></div></section>
+<section><h2>How to read these numbers</h2><ul>
+<li>Source: last winter's Citycare plow runs with GPS, December 2025 to April 2026. Only runs during snowfall events are used. Brookline's many "100% complete" runs of January 13–22 are left out: those days had 0.2 in of new snow or less at Boston Logan, and the runs look like practice drives.</li>
+<li>Completion is measured again from GPS, not taken from the app's percentage. A block counts once a truck drives at least half of it in the planned direction.</li>
+<li>One round means one pass per direction. On streets with two or more lanes each way, such as Beacon Street, clearing every lane takes more passes or more trucks than the time shown.</li>
+<li>Brookline has no residential route at 92% or more in a storm. Its residential figures come from near-full runs, so treat them as less certain. For near-full runs, the clock stops when 97% of what that run eventually covered was done.</li>
+<li>Storms differ. Newton is almost all February 23 (17.1 in at Boston Logan). Several Brookline mains are from February 7 (5.2 in), which helps explain their higher speeds.</li>
+<li>GPS points are about 14 seconds apart and cut corners, so distances run about 8% short of the phones' own trip distance. True speeds are likely slightly higher.</li>
+<li>GPS cannot show whether the blade was down.</li></ul></section>
+</main>
+<script>{if(self!==top)document.documentElement.classList.add('fr');
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),MPH=2.23694,MI=1609.34;
+const RT=[['pri','Primary','Beacon St, Washington St class'],['sec','Secondary','main cross-town streets'],['ter','Collector','tertiary streets'],['res','Residential','local streets']];
+const TG={full:'Full',repeat:'Full, re-plowed',near:'Near-full'};
+const hm=m=>m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0');
+let D=[],city='All',kind='All',sel;
+const sum=(L,k)=>L.reduce((a,d)=>{for(const[q,v]of Object.entries(d.spd))if(!k||q===k){a[0]+=v[0];a[1]+=v[1]}return a},[0,0]);
+const mph=a=>a[1]?a[0]/a[1]*MPH:0;
+const bins=[[6,'under 6','--s0'],[9,'6–9','--s1'],[12,'9–12','--s2'],[15,'12–15','--s3'],[99,'15 and over','--s4']];
+const col=v=>v==null?'var(--none)':`var(${bins.find(b=>v<b[0])[2]})`;
+const when=t=>new Date(t*1000).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const list=()=>D.filter(d=>(city==='All'||d.city===city)&&(kind==='All'||d.kind===kind));
+function speeds(){const L=list(),mx=20;$('sp').innerHTML=RT.map(([k,n,s])=>{const rows=['Newton','Brookline'].filter(c=>city==='All'||c===city).map(c=>{const a=sum(L.filter(d=>d.city===c),k);
+ return a[0]>1600?`<div class="hb"><i style="width:${mph(a)/mx*62}%;background:var(--${c==='Newton'?'n':'b'})"></i><strong>${mph(a).toFixed(1)} mph</strong><span>${Math.round(a[0]/MI)} mi</span></div>`:`<div class="hb"><span>${c}: not enough data</span></div>`}).join('');
+ return `<div class="sp"><b>${n}<span>${s}</span></b>${rows}</div>`}).join('')}
+function table(){const L=list();const mx=Math.max(...L.map(d=>d.t),1);$('tb').innerHTML=L.map(d=>`<tr data-i="${D.indexOf(d)}" class="${d===sel?'on':''}"><td><button>${E(d.city)} ${E(d.name)}</button><br><small>${E(d.kind)}${d.streets.length?' · '+E(d.streets.slice(0,2).join(', ')):''}</small></td><td><div class="t ${d.city[0]}"><i style="width:${Math.max(3,d.t/mx*70)}px"></i><b>${hm(d.t)}</b></div></td><td class="r">${mph(sum([d])).toFixed(1)}</td><td><span class="tag ${d.tier}">${TG[d.tier]}</span> ${d.cov}%</td><td>${d.n>1?hm(d.lo)+' – '+hm(d.hi):'–'}</td><td class="r">${d.lane.toFixed(1)}</td><td>${E(d.storm)}</td><td class="r">${d.n}</td><td class="r">${hm(d.brk)} / ${hm(d.away)}</td></tr>`).join('')}
+function detail(){const d=sel;if(!d)return;$('dn').textContent=d.city+' '+d.name+(d.area?' ('+d.area+')':'');$('ds').textContent=`${d.storm}, ${d.snow} in of snow at Boston Logan. ${d.lane} lane miles${d.streets.length?', mostly '+d.streets.join(', '):''}.`;
+ $('db').innerHTML=[[hm(d.t),d.n>1?'median time on route':'time on route'],[mph(sum([d])).toFixed(1)+' mph','average on route'],[d.cov+'%','covered per round'],[d.drv+' mi','driven on route per round']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
+ $('dr').innerHTML=RT.filter(r=>d.spd[r[0]]&&d.spd[r[0]][0]>300).map(r=>`<div class="hb" style="margin:5px 0"><span style="width:88px;flex:none">${r[1]}</span><i style="width:${mph(d.spd[r[0]])/24*50}%;background:var(--${d.city==='Newton'?'n':'b'})"></i><strong>${mph(d.spd[r[0]]).toFixed(1)} mph</strong></div>`).join('');
+ $('rd').innerHTML=d.rounds.map(r=>`<tr><td>${when(r[0])}</td><td class="r">${hm(r[2])}</td><td class="r">${hm(r[3])}</td><td class="r">${hm(r[4])}</td><td class="r">${r[5]}%</td></tr>`).join('');map()}
+function map(){const d=sel,s=$('map'),W=s.clientWidth,H=s.clientHeight;if(!d||!W)return;const P=d.blocks.flatMap(b=>b[0]),K=.7393;let a=1e9,b=-1e9,c=1e9,e=-1e9;for(const[y,x]of P){a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);e=Math.max(e,y)}
+ const k=Math.min((W-40)/((b-a)*K),(H-40)/(e-c)),X=x=>(W/2+(x-(a+b)/2)*K*k).toFixed(1),Y=y=>(H/2-(y-(c+e)/2)*k).toFixed(1),L=p=>p.map(q=>X(q[1])+','+Y(q[0])).join(' ');
+ const ctx=D.filter(o=>o.city===d.city&&o!==d).flatMap(o=>o.blocks).filter(z=>z[0].some(q=>q[1]>a-.01&&q[1]<b+.01&&q[0]>c-.01&&q[0]<e+.01));
+ const lb={};for(const z of d.blocks)if(z[2]){const q=z[0],l=Math.hypot(+X(q[0][1])-X(q.at(-1)[1]),+Y(q[0][0])-Y(q.at(-1)[0]));if(!lb[z[2]]||l>lb[z[2]][0])lb[z[2]]=[l,q[q.length>>1]]}
+ const put=[];const tx=Object.entries(lb).sort((x,y)=>y[1][0]-x[1][0]).map(([n,[,q]])=>{const x=+X(q[1]),y=+Y(q[0]),w=n.length*6.8;const tl=Math.min(Math.max(x+7,4),W-w-4);if(put.length>13||put.some(o=>Math.abs(o[1]-y)<17&&tl<o[0]+o[2]+6&&tl+w+6>o[0]))return'';put.push([tl,y,w]);return`<text x="${tl}" y="${y+4}">${E(n)}</text>`}).join('');
+ s.innerHTML=`<style>#map text{font:700 13px Nunito,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--page);stroke-width:4px}#map polyline{fill:none;stroke-linecap:round;stroke-linejoin:round}</style><g stroke="var(--ctx)" stroke-width="2.5">${ctx.map(z=>`<polyline points="${L(z[0])}"/>`).join('')}</g><g stroke-width="5">${d.blocks.map(z=>`<polyline stroke="${col(z[1])}" points="${L(z[0])}"><title>${E(z[2]||'Unnamed')}: ${z[1]==null?'not driven':z[1]+' mph'}</title></polyline>`).join('')}</g>${tx}`}
+function head(){const L=list(),r=mph(sum(L,'res')),N=L.filter(d=>d.kind==='Mains'),R=L.filter(d=>d.kind==='Residential'),med=a=>{a=a.map(d=>d.t).sort((x,y)=>x-y);const h=a.length>>1;return a.length?Math.round(a.length%2?a[h]:(a[h-1]+a[h])/2):0};
+ const ma=['pri','sec','ter'].reduce((a,k)=>{const q=sum(L,k);return[a[0]+q[0],a[1]+q[1]]},[0,0]);
+ $('h').textContent=`Plows averaged ${mph(ma).toFixed(0)} mph on main streets and ${r.toFixed(0)} mph on residential`;
+ const fu=a=>a.filter(d=>d.tier==='full'),n=fu(N),q=fu(R),rg=a=>{const t=a.map(d=>d.t);return a.length>1?`${hm(Math.min(...t))} to ${hm(Math.max(...t))}, median ${hm(med(a))}`:hm(t[0])};
+ $('lead').textContent=`${L.length} most complete plow routes from last winter's storms${city==='All'?' in Newton and Brookline':' in '+city}.`+(n.length?` Main routes with clean full rounds (${n.length}) took ${rg(n)}.`:'')+(q.length?` Residential routes with clean full rounds (${q.length}) took ${rg(q)}.`:R.length?' No residential route here has a clean full round.':'')}
+function filt(){$('f').innerHTML=[['c','All','Both cities'],['c','Newton','Newton'],['c','Brookline','Brookline'],['k','All','All routes'],['k','Mains','Mains'],['k','Residential','Residential']].map(b=>`<button data-g="${b[0]}" data-v="${b[1]}" aria-pressed="${(b[0]==='c'?city:kind)===b[1]}">${b[2]}</button>`).join('')}
+function all(){const L=list();if(!L.includes(sel))sel=L[0];filt();head();speeds();table();detail()}
+$('f').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.g==='c')city=b.dataset.v;else kind=b.dataset.v;all()});
+$('tb').addEventListener('click',e=>{const r=e.target.closest('tr');if(!r)return;sel=D[r.dataset.i];table();detail();$('det').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('cp').addEventListener('click',async()=>{const t=[['City','Route','Type','Storm','Status','Coverage %','Lane miles','Time on route (min)','Fastest','Slowest','Rounds','Avg mph',...RT.map(r=>r[1]+' mph'),'Breaks (min)','Away (min)'],...list().map(d=>[d.city,d.name,d.kind,d.storm,TG[d.tier],d.cov,d.lane,d.t,d.lo,d.hi,d.n,mph(sum([d])).toFixed(1),...RT.map(r=>d.spd[r[0]]?mph(d.spd[r[0]]).toFixed(1):''),d.brk,d.away])].map(r=>r.join('\t')).join('\n');try{await navigator.clipboard.writeText(t);$('cp').textContent='Copied'}catch{$('cp').textContent='Copy blocked'}setTimeout(()=>$('cp').textContent='Copy table',1800)});
+$('mk').innerHTML=bins.map(b=>`<span><i style="background:var(${b[2]})"></i>${b[1]} mph</span>`).join('')+'<span><i style="background:var(--none)"></i>not driven</span><span><i style="background:var(--ctx)"></i>other routes</span>';
+const ro=new ResizeObserver(map);ro.observe($('map'));
+const load=j=>{D=j.sort((a,b)=>(a.city<b.city?1:a.city>b.city?-1:0)||(a.kind<b.kind?-1:a.kind>b.kind?1:0)||(['full','repeat','near'].indexOf(a.tier)-['full','repeat','near'].indexOf(b.tier))||a.name.localeCompare(b.name,'en',{numeric:true}));sel=D.find(d=>d.city==='Newton'&&d.name==='Plow 14')||D[0];all()};
+/*LOAD*/fetch('data.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(load).catch(()=>{$('lead').textContent='The route data did not load. Reload the page to try again.'});
+}</script></body></html>
