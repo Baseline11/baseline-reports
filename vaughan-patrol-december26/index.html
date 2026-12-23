@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vaughan patrol route review</title>
+<meta name="claude:search" content="Review page comparing Vaughan's live road patrol routes with the full OpenStreetMap road network. Lists missing roads, roads to take off and the streets the customer marked, on a map, with an add or leave out choice per street to copy back. A replay screen runs every patrol since November 16, 2026 against the corrected routes, with a timeline and player. Citycare portal look with a left menu.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --pg:#F5F5F7; --cd:#FFFFFF; --ln:#E3E3E8; --t:#1C1C1E; --s:#5C5C61; --ic:#808080;
+  --ac:#0072E5; --at:#005BB8; --ab:#E6F0FF;
+  --cB:#E6F4E8; --cT:#1E5E22; --rB:#FDECEC; --rT:#A32020; --oB:#FFF1D6; --oT:#7A4A00; --aB:#EEEDFE; --aT:#3C3489; --gB:#EDEDF0; --gT:#4A4A50;
+  --c2:#5B4BC4; --c3:#0072E5; --c4:#0B8A78; --c5:#E09A12;
+  --todo:#E53935; --done:#2E9E4F; --trav:#A9AFB8; --travdone:#6B7480;
+  --new:#F59E0B; --mapbg:#EEF0EA; --ctx1:#D3D7DD; --ctx2:#AEB5BF; --ctx3:#8C949F; --bnd:#1C1C1E;
+  --free:#E3E3E8; --busy:#B8BEC7;
+  --font:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --pg:#121214; --cd:#1C1C1E; --ln:#333338; --t:#F2F2F7; --s:#A1A1A8; --ic:#8E8E93;
+  --ac:#0072E5; --at:#4DA3FF; --ab:#0E2A4A;
+  --cB:#133A1B; --cT:#7FD98B; --rB:#4A1616; --rT:#FF8A80; --oB:#3D2A06; --oT:#F5C26B; --aB:#2A2850; --aT:#C9C5FF; --gB:#2C2C30; --gT:#C4C4CA;
+  --c2:#A99DFF; --c3:#4DA3FF; --c4:#3FD0B8; --c5:#F5C26B;
+  --todo:#FF6B61; --done:#5BD47C; --trav:#5A5F68; --travdone:#9AA1AB;
+  --new:#FFC04D; --mapbg:#1A1B1E; --ctx1:#34373D; --ctx2:#4A4E56; --ctx3:#60656E; --bnd:#D9D9DE;
+  --free:#2C2C30; --busy:#4A4E56; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --pg:#121214; --cd:#1C1C1E; --ln:#333338; --t:#F2F2F7; --s:#A1A1A8; --ic:#8E8E93;
+  --ac:#0072E5; --at:#4DA3FF; --ab:#0E2A4A;
+  --cB:#133A1B; --cT:#7FD98B; --rB:#4A1616; --rT:#FF8A80; --oB:#3D2A06; --oT:#F5C26B; --aB:#2A2850; --aT:#C9C5FF; --gB:#2C2C30; --gT:#C4C4CA;
+  --c2:#A99DFF; --c3:#4DA3FF; --c4:#3FD0B8; --c5:#F5C26B;
+  --todo:#FF6B61; --done:#5BD47C; --trav:#5A5F68; --travdone:#9AA1AB;
+  --new:#FFC04D; --mapbg:#1A1B1E; --ctx1:#34373D; --ctx2:#4A4E56; --ctx3:#60656E; --bnd:#D9D9DE;
+  --free:#2C2C30; --busy:#4A4E56; color-scheme:dark}
+
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;background:var(--pg);color:var(--t);font:15px/1.5 var(--font);font-variant-numeric:tabular-nums;overflow:hidden}
+.app{height:100%;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--cd);border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800}.brand svg{width:26px;height:28px}
+.crumb{color:var(--s);font-size:13px;flex:1}.crumb b{color:var(--t)}
+.body{flex:1;min-height:0;display:grid;grid-template-columns:220px minmax(0,1fr)}
+nav{background:var(--cd);border-right:1px solid var(--ln);padding:8px 0;overflow:auto}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:10px 16px;color:var(--s);text-decoration:none;font-weight:600;border-left:3px solid transparent}
+nav a:hover{background:var(--ab)}nav a[aria-current]{color:var(--at);font-weight:800;background:var(--ab);border-left-color:var(--ac)}
+main{overflow:auto;position:relative}
+.page{padding:20px 24px 40px;display:grid;gap:16px;align-content:start;max-width:1240px}
+#map-page{padding:0;max-width:none;height:100%;position:relative;display:block}
+h1{font-size:26px;line-height:1.15;margin:0;font-weight:800;text-wrap:balance}h2{font-size:17px;margin:0;font-weight:800}p{margin:0;max-width:78ch}.s{color:var(--s);font-size:14px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start}
+.k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.k .card{gap:2px}.k b{font-size:26px;line-height:1.15;font-weight:800}.k span{color:var(--s);font-size:13.5px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:2px 10px;align-items:center;font-size:14px}.bar i{display:block;height:10px;border-radius:5px;background:var(--ac);grid-column:1}.bar b{text-align:right}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:12.5px;color:var(--s);padding:6px 8px;border-bottom:1px solid var(--ln)}td{padding:7px 8px;border-bottom:1px solid var(--ln);vertical-align:top}.n{text-align:right;white-space:nowrap}
+button{font:inherit;color:inherit}.lk{all:unset;cursor:pointer;color:var(--at);font-weight:700}.lk:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.sg{display:inline-flex;border:1px solid var(--ln);border-radius:8px;overflow:hidden}.sg button{border:0;background:var(--cd);color:var(--s);font-weight:700;font-size:13px;padding:6px 10px;cursor:pointer;min-height:34px;white-space:nowrap}.sg button[aria-pressed=true]{background:var(--ab);color:var(--at)}
+.sg .no[aria-pressed=true]{background:var(--gB);color:var(--t)}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;font-weight:700;padding:10px 16px;cursor:pointer;min-height:44px}
+.hd{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.chip{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:700;background:var(--gB);color:var(--gT);white-space:nowrap}.chip.r{background:var(--rB);color:var(--rT)}.chip.o{background:var(--oB);color:var(--oT)}.chip.g{background:var(--cB);color:var(--cT)}
+summary{cursor:pointer;font-weight:800;padding:4px 0}
+#map{position:absolute;inset:0;background:var(--mapbg)}
+.pan{position:absolute;left:12px;top:12px;width:290px;max-height:calc(100% - 24px);overflow:auto;z-index:500;background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;box-shadow:0 4px 16px rgba(0,0,0,.14);font-size:13.5px}
+.pan label{display:flex;gap:8px;align-items:center;padding:5px 0;cursor:pointer}.pan label b{margin-left:auto;white-space:nowrap;font-weight:700;color:var(--s)}.pan i{width:18px;height:5px;border-radius:3px;flex:none}
+.pan input[type=search]{width:100%;font:16px var(--font);padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--pg);color:var(--t);margin-bottom:6px}
+.leaflet-container{font:13px var(--font);background:var(--mapbg)}.leaflet-tooltip{background:var(--cd);color:var(--t);border:1px solid var(--ln);font-weight:700}.leaflet-bar a{background:var(--cd);color:var(--t);border-color:var(--ln)}.leaflet-control-attribution{background:var(--cd)!important;color:var(--s)!important}
+#replay{padding:0;max-width:none;height:100%;display:grid;grid-template:minmax(0,1fr) auto/330px minmax(0,1fr);gap:0}
+#rl{grid-row:1/3;background:var(--cd);border-right:1px solid var(--ln);overflow:auto}.rh{padding:14px 16px 10px;display:grid;gap:8px;border-bottom:1px solid var(--ln)}.rh h1{font-size:20px}.rh .s{font-size:13.5px}.rh summary{font-size:14px;color:var(--at)}.ex{display:grid;gap:8px;font-size:13.5px;padding-top:6px}
+.qs{display:flex;gap:6px;flex-wrap:wrap}.qs button{border:1px solid var(--ln);background:var(--cd);border-radius:8px;padding:6px 10px;min-height:34px;font-size:13px;font-weight:700;cursor:pointer}.qs button:hover{background:var(--ab)}
+#rr h2{font-size:13px;color:var(--s);padding:12px 16px 4px}.rw{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 10px;padding:7px 16px;align-items:center;border-bottom:1px solid var(--ln)}.rw input{width:18px;height:18px;accent-color:var(--ac);grid-row:1/3}.rw button{all:unset;cursor:pointer;font-weight:700;font-size:14.5px}.rw button:hover{color:var(--at)}.rw>b{font-weight:800;font-size:15px}.rw small{grid-column:2/4;font-size:12.5px;line-height:1.35;font-weight:400;color:var(--s)}.rw.x{opacity:.45}.rw.live>b{color:var(--at)}
+.rm{position:relative;min-height:0}#rmap{position:absolute;inset:0;background:var(--mapbg)}#rs{position:absolute;right:12px;top:12px;z-index:500;width:270px;padding:12px 14px;gap:8px;box-shadow:0 4px 16px rgba(0,0,0,.14)}.big{display:flex;align-items:baseline;gap:10px}.big b{font-size:34px;line-height:1;font-weight:800}.big span{color:var(--s);font-size:13px}.mb{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--todo)}.mb i{display:block}#b1{background:var(--done)}#b2{background:var(--new)}
+.lg{display:grid;gap:3px;font-size:13px}.lg span{display:flex;align-items:center;gap:8px}.lg i{width:18px;height:5px;border-radius:3px;flex:none}.lg b{margin-left:auto}
+.pl{display:flex;gap:16px;align-items:center;padding:10px 16px;background:var(--cd);border-top:1px solid var(--ln)}#pb{min-width:84px}.tl{flex:1}.tt{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.tl canvas{width:100%;height:18px;display:block}.tl input{width:100%;margin:0;accent-color:var(--ac);display:block;height:24px}.sp{display:grid;gap:4px}.sp label{display:flex;gap:6px;align-items:center;font-size:13px}
+@media(max-width:820px){#replay{display:block;height:auto}.rm{height:52vh}#rs{width:auto;left:12px;padding:8px 12px;gap:5px}.big b{font-size:24px}.lg{font-size:12px;gap:0}.pl{flex-wrap:wrap;position:sticky;bottom:0;z-index:600;gap:8px 12px;padding:8px 12px}.tl{order:-1;flex-basis:100%}#rl{border-right:0}#replay{display:flex;flex-direction:column}.rm{order:1;flex:none}.pl{order:2}#rl{order:3;overflow:visible}.body{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}nav{display:flex;overflow-x:auto;padding:0;border-right:0;border-bottom:1px solid var(--ln)}nav a{flex:none;white-space:nowrap;border-left:0;border-bottom:3px solid transparent;padding:10px 12px}nav a[aria-current]{border-bottom-color:var(--ac)}nav a b,.crumb{display:none}.top{justify-content:space-between}.k{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}.page{padding:16px 14px 32px}.pan{width:auto;right:12px;max-height:42%}.hide{display:none}td,th{padding:7px 5px}}
+</style></head><body>
+<div class="app"><header class="top"><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 37 40"><path fill="#0072E5" fill-rule="evenodd" d="M34.82 8.37 20.68.58a4.6 4.6 0 0 0-4.48 0L2.18 8.48C.8 9.26 0 10.48 0 12.16v15.68c0 1.56.92 2.9 2.18 3.68l14.02 7.9c1.5.77 3.22.77 4.48 0l14.14-8.02c1.49-.77 2.18-2 2.18-3.67V12.05c0-1.56-.69-2.9-2.18-3.68M16.73 32.62c1 .95 2.55.95 3.55.01l.13-.12.08-.08c6.89-6.44 11.4-10.66 11.22-15.92a7.5 7.5 0 0 0-3.09-5.83c-3.49-2.46-7.8-1.3-10.12 1.5-2.33-2.8-6.63-3.95-10.12-1.5a7.5 7.5 0 0 0-3.09 5.83c-.17 5.28 4.36 9.51 11.29 15.97z" clip-rule="evenodd"/></svg>Citycare</span><span class="crumb">City of Vaughan / <b>Patrol route review, December 23, 2026</b></span>
+<div class="sg" id="theme" role="group" aria-label="Theme"><button data-t="">Auto</button><button data-t="light">Light</button><button data-t="dark">Dark</button></div></header>
+<div class="body"><nav id="nav" aria-label="Pages"></nav><main id="main">
+<section class="page" id="summary">
+<h1>Most streets you marked are already on a live route. A short list is truly missing.</h1>
+<p>We compared the 38 live patrol routes with every road OpenStreetMap has inside Vaughan, and checked each gap against the City's own road file.</p>
+<div class="k" id="kpi"></div>
+<div class="g2"><div class="card"><h2>Why marked streets looked missing</h2><p class="s">Kilometres drawn in blue on the 11 screenshots Vaughan sent on December 18.</p><div id="why" style="display:grid;gap:10px"></div><p class="s">Three live routes were not drawn on those screenshots: E Class 3 Shift 01 AM, W Class 3 Shift 02 AM and W Class 5 Shift 06 PM. We are still looking into why the map left them out.</p></div>
+<div class="card"><h2>Why completion fell after December 15</h2><p>This was our error, not the crews'. Our upload of the new routes on December 15 skipped the step that adds a point every 10 m along the line. The phone credits a point when it passes within 10 m of it, so with fewer points a street can be driven and still stay red.</p>
+<table><thead><tr><th>Average distance between points</th><th class="n">Metres</th></tr></thead><tbody><tr><td>Routes before December 15</td><td class="n">about 10</td></tr><tr><td>The 35 routes uploaded December 15</td><td class="n">15 to 47</td></tr><tr><td>Longest gap found</td><td class="n">720</td></tr></tbody></table>
+<p class="s">The corrected routes will be created with the app's own rules, a point every 10 m. The routes in use today will be archived, not changed.</p></div></div>
+<div class="card"><h2>What to expect once the routes are corrected</h2><p>We took the GPS from every patrol since the plan started and ran it again on the corrected routes, with the same rules the phone uses.</p>
+<table><thead><tr><th>38 runs since December 15 that covered at least 80% of their route</th><th class="n">Recorded</th><th class="n">On corrected routes</th></tr></thead><tbody><tr><td>Average completion</td><td class="n">89.8%</td><td class="n"><b>97.3%</b></td></tr><tr><td>Runs under 90%</td><td class="n">15</td><td class="n"><b>2</b></td></tr></tbody></table>
+<p class="s">Same trucks and same GPS: only the routes changed. As a check, we also ran the GPS on the original routes. Half of the 213 runs came within 0.1 points of what Citycare recorded, and 205 came within 3.</p><div><a class="btn" href="#replay" style="display:inline-block;text-decoration:none">Open the patrol replay</a></div></div>
+<div class="card"><h2>What we need from you</h2><p>Go through <b>Missing roads</b> and <b>Take off routes</b>. Each street has a proposed choice you can change. Then press Copy my choices, and paste the result in your reply to our email.</p><p class="s">Nothing changes in Citycare until you reply. The replay uses our proposed choices, so it does not move when you change one.</p><div><button class="btn copy">Copy my choices</button></div></div>
+</section>
+<section class="page" id="replay" hidden>
+<aside id="rl"><div class="rh"><h1>Patrol replay</h1><p class="s">Every patrol since November 16, run again on the corrected routes.</p>
+<details><summary>How to read this</summary><div class="ex">
+<p><b>The 28-day cycle.</b> The plan started Monday, November 16. One cycle is 28 days: Class 5 routes come up once, Class 4 every 13 days, Class 3 every 6 days and Class 2 every 3 days. The first cycle ended December 13. The second runs to January 10. So this timeline covers one full cycle and the start of the second.</p>
+<p><b>What is included.</b> Only patrols on the 38 routes of the plan. Test routes, older routes, and runs that covered less than 5% are left out. When a crew finished a route in more than one outing, the outings count as one patrol.</p>
+<p><b>The rule.</b> A street is done when a GPS reading falls within 10 m of the route's points, now 10 m apart. The app's own code did the calculation.</p>
+<p><b>Orange streets</b> were not on the route when it was last driven. They moved from another route on December 15, or are streets we propose to add. They count as not done in the percentages.</p>
+<p><b>Red streets</b> had no GPS reading close enough. About 80% of the red kilometres today are on four patrols that covered only part of their route: W C3 Shift 02 AM, W C5 Shift 06 PM, W C4 Shift 03 AM and W C5 Shift 09 AM.</p>
+<p>A route goes back to 0% each time a new patrol starts.</p></div></details>
+<div class="qs"><button data-q="all">All</button><button data-q="none">None</button><button data-q="post">Driven since Dec 15</button></div></div><div id="rr"></div></aside>
+<div class="rm"><div id="rmap" role="region" aria-label="Map of the patrol replay"></div>
+<div id="rs" class="card"><div class="big"><b id="rp">0%</b><span id="rn"></span></div><div class="mb"><i id="b1"></i><i id="b2"></i></div><div class="lg"><span><i style="background:var(--done)"></i>Done <b id="k1"></b></span><span><i style="background:var(--todo)"></i>Not done <b id="k3"></b></span><span><i style="background:var(--new)"></i>Not on the route that day <b id="k2"></b></span></div></div></div>
+<div class="pl"><button id="pb" class="btn" aria-label="Play">Play</button><div class="tl"><div class="tt"><b id="tm"></b><span id="cy" class="s"></span></div><canvas id="tc" height="18" aria-hidden="true"></canvas><input type="range" id="ts" min="0" step="4" aria-label="Time"></div>
+<div class="sp"><div class="sg" id="sp" role="group" aria-label="Speed"><button data-s="60">60x</button><button data-s="100">100x</button><button data-s="300">300x</button><button data-s="5000">5,000x</button></div><label class="s"><input type="checkbox" id="sk" checked> Skip hours with no patrol</label></div></div>
+</section>
+<section class="page" id="map-page" hidden><div id="map" role="region" aria-label="Map of routes and missing roads"></div><div class="pan" id="pan"></div></section>
+<section class="page" id="missing" hidden><div class="hd"><h1>Missing roads</h1><button class="btn copy">Copy my choices</button></div><p>Roads in OpenStreetMap that no live patrol route covers. Click a street to see it on the map.</p><div id="mis" style="display:grid;gap:16px"></div></section>
+<section class="page" id="remove" hidden><div class="hd"><h1>Take off routes</h1><button class="btn copy">Copy my choices</button></div><p>Roads that are on a live route today and should probably not be. Please confirm this list before we change the routes.</p><div id="rem" style="display:grid;gap:16px"></div></section>
+<section class="page" id="marked" hidden><h1>What Vaughan marked in blue</h1><p>Every street matched from the December 18 screenshots, and the live route it is on. Matching a hand-drawn line to a street can be off at the ends.</p><div class="card" id="mk"></div></section>
+</main></div></div>
+<dialog id="cpd" style="border:1px solid var(--ln);border-radius:12px;background:var(--cd);color:var(--t);width:min(560px,92vw);padding:16px"><h2>Copy your choices</h2><p class="s" style="margin:6px 0 10px">Your browser blocked the automatic copy. Select all the text below, copy it, and paste it in your reply to our email.</p><textarea id="cpt" readonly aria-label="Your choices" style="width:100%;height:40vh;font:14px var(--font);padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--pg);color:var(--t)"></textarea><form method="dialog" style="margin-top:10px"><button class="btn" style="width:100%">Close</button></form></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>{
+const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),km=m=>(m/1000).toFixed(1)+' km',len=m=>m>=1000?(m/1000).toFixed(2)+' km':Math.round(m)+' m';
+const G={city:['City streets with no route','In the City road file as active City roads. Saint Padre Pio Gardens was on the old routes and was dropped on December 15.','#E53935','add'],
+marked:['Marked by Vaughan and not on a route','Vaughan drew these in blue. Kirby Road is the new link from Dufferin to Bathurst: it is in OpenStreetMap but not in the City file, so its class is assumed to be 3. Village Green Drive is Class 6.','#D81B60','add'],
+new:['New streets','Open streets in OpenStreetMap that the City file still lists as proposed or not yet assumed.','#F57C00','add'],
+site:['Under construction','Circled on the December 18 screenshots as under construction. Add it when it opens.','#8E6E00','no'],
+check:['Named, but not in the City file','Are these yours to patrol?','#8E24AA','no'],
+unnamed:['Unnamed new streets','Residential streets in OpenStreetMap with no name yet, mostly around Kleinburg. Are they open?','#AB47BC','no'],
+lane:['Lanes in new subdivisions','Listed as proposed by the City and drawn as service lanes in OpenStreetMap.','#A1887F','no'],
+class6:['Class 6 lanes and small courts','The regulation sets no patrol frequency for Class 6.','#6D7F8F','no']};
+const INFO={dual:['Second half of a divided road, or a short stub','The road is already patrolled. One pass covers both halves.'],ends:['Short ends under 60 m','Closed automatically when the new routes are snapped to the streets.'],region:['York Region roads, highways and ramps','Not maintained by the City.'],private:['Private roads and mall access','Not maintained by the City.'],unbuilt:['Proposed or under construction in OpenStreetMap','Not open to traffic.']};
+const X={black:['Crossed out by Vaughan in black','Mall and hospital loops, and streets past the city limit into Richmond Hill, Markham and Toronto.','#111','off'],outside:['Outside the city limit','Not marked by Vaughan, but the route runs past the limit.','#5D4037','off'],site:['Under construction or private driveway','Circled on the December 18 screenshots. The street names are our reading of those screenshots, so please confirm them.','#8E6E00','off'],askpriv:['Listed as private in the City file','Do you want them taken off?','#78909C','keep']};
+
+const RP=(()=>{let B,m,cv,T,on=new Set(),raf=0,last=0,speed=300,lt=0,want=0,ivs=[];const q=()=>B.q,NOW=()=>B.now,Q=s=>document.querySelector(s);
+const W=(a,b)=>{const s=Math.sin(a*Math.PI/180);return[(b+180)/360*256,(.5-Math.log((1+s)/(1-s))/(4*Math.PI))*256]};
+const tz=o=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',...o}),fD=tz({month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}),fL=tz({weekday:'short',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'});
+const ms=t=>B.t0+t*B.q,dur=x=>x<60?x+' min':Math.floor(x/60)+' h'+(x%60?' '+String(x%60).padStart(2,'0'):'');
+function cut(l,M,a,b){const P=l.p,C=l.c,k=C[C.length-1]/M||1;a*=k;b*=k;const o=[],at=d=>{let i=1;while(i<C.length-1&&C[i]<d)i++;const f=C[i]>C[i-1]?(d-C[i-1])/(C[i]-C[i-1]):0;return[P[i-1][0]+(P[i][0]-P[i-1][0])*f,P[i-1][1]+(P[i][1]-P[i-1][1])*f]};o.push(at(a));for(let i=0;i<C.length;i++)if(C[i]>a&&C[i]<b)o.push(P[i]);o.push(at(b));return o}
+function prep(d){B=d;B.R.forEach(r=>{r.P=[];r.tot=r.M.reduce((a,b)=>a+b,0);r.g=r.L.map(L=>{const p=L.map(x=>W(...x)),c=[0],kx=111320*Math.cos(L[0][0]*Math.PI/180);for(let i=1;i<L.length;i++)c.push(c[i-1]+Math.hypot((L[i][0]-L[i-1][0])*111195,(L[i][1]-L[i-1][1])*kx));return{p,c}})});
+B.P.forEach(p=>{const r=B.R[p.r];r.P.push(p);p.c=[];p.o=[];for(let i=0;i<p.C.length;i+=4)p.c.push([p.C[i+3],p.C[i+2]-p.C[i+1],p.C[i],p.C[i+1],p.C[i+2]]);p.c.sort((a,b)=>a[0]-b[0]);let s=0;p.c.forEach(c=>{s+=c[1];c.push(s)});for(let i=0;i<p.O.length;i+=3)p.o.push([p.O[i],p.O[i+1],p.O[i+2]])});
+B.R.forEach((r,i)=>{r.P.sort((a,b)=>a.a-b.a);if(r.P.length)on.add(i)});T=B.now}
+const geo=(r,p)=>{if(!p.G){p.G=p.c.map(c=>cut(r.g[c[2]],r.M[c[2]],c[3],c[4]));p.H=p.o.map(o=>cut(r.g[o[0]],r.M[o[0]],o[1],o[2]))}};
+const cur=r=>{let p=null;for(const x of r.P)if(x.a<=T)p=x;else break;return p};
+const cnt=p=>{let a=0,b=p.c.length;while(a<b){const k=a+b>>1;p.c[k][0]<=T?a=k+1:b=k}return a};
+const st=r=>{const p=cur(r);if(!p)return{p:null,n:0,m:0,off:0};const n=cnt(p);return{p,n,m:n?p.c[n-1][5]:0,off:Math.min(p.off,r.tot)}};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function draw(){want=0;if(!m||!B)return;const s=m.getSize(),dp=window.devicePixelRatio||1;if(cv.width!==s.x*dp||cv.height!==s.y*dp){cv.width=s.x*dp;cv.height=s.y*dp;cv.style.width=s.x+'px';cv.style.height=s.y+'px'}
+L.DomUtil.setPosition(cv,m.containerPointToLayerPoint([0,0]));const g=cv.getContext('2d'),z=Math.pow(2,m.getZoom()),o=m.getPixelBounds().min;g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,s.x,s.y);g.lineJoin=g.lineCap='round';
+const w=Math.max(2,Math.min(7,(m.getZoom()-9)*.9)),ln=a=>{let v=0;const n=a.length;for(let i=0;i<n;i++){const x=a[i][0]*z-o.x,y=a[i][1]*z-o.y;i?g.lineTo(x,y):g.moveTo(x,y)}},S=(c,k)=>{g.strokeStyle=c;g.lineWidth=k;g.stroke()};
+const A=[...on].map(i=>[B.R[i],st(B.R[i])]);A.forEach(([r,x])=>x.p&&geo(r,x.p));
+g.beginPath();A.forEach(([r])=>r.g.forEach(l=>ln(l.p)));S(css('--todo'),w);
+g.beginPath();A.forEach(([,x])=>x.p&&x.p.H.forEach(ln));S(css('--new'),w+.8);
+g.beginPath();A.forEach(([,x])=>{for(let i=0;i<x.n;i++)ln(x.p.G[i])});S(css('--done'),w+1);
+g.font='700 13px Nunito,system-ui,sans-serif';A.forEach(([r,x])=>{if(!x.p||T>x.p.b||!x.n||T>=B.now)return;const e=x.p.G[x.n-1],q=e[e.length-1],X=q[0]*z-o.x,Y=q[1]*z-o.y;g.beginPath();g.arc(X,Y,7,0,7);g.fillStyle=css('--ac');g.fill();g.strokeStyle='#fff';g.lineWidth=2.5;g.stroke();const t=r.n,k=g.measureText(t).width;g.fillStyle=css('--cd');g.beginPath();g.rect(X+11,Y-10,k+10,20);g.fill();g.fillStyle=css('--t');g.fillText(t,X+16,Y+5)})}
+const ask=()=>{if(!want)want=requestAnimationFrame(draw)};
+function nums(){let a=0,b=0,f=0;[...on].forEach(i=>{const r=B.R[i],x=st(r);a+=x.m;f+=x.off;b+=r.tot});const p=b?100*a/b:0,k=v=>(v/1000).toFixed(1)+' km';Q('#rp').textContent=b?p.toFixed(1)+'%':'No route';Q('#rn').textContent=on.size+(on.size===1?' route':' routes')+' selected';Q('#b1').style.width=p+'%';Q('#b2').style.width=(b?100*f/b:0)+'%';Q('.mb').style.visibility=b?'':'hidden';Q('#k1').textContent=k(a);Q('#k2').textContent=k(f);Q('#k3').textContent=k(Math.max(0,b-a-f));
+B.R.forEach((r,i)=>{const el=r.el;if(!el)return;const x=st(r),lv=x.p&&T<=x.p.b&&T<B.now;el.classList.toggle('x',!on.has(i));el.classList.toggle('live',!!lv);el.querySelector('input').checked=on.has(i);el.querySelector('b').textContent=x.p?(100*x.m/r.tot).toFixed(1)+'%':'';
+el.querySelector('small').textContent=x.p?(lv?'Patrol under way, started ':'')+fD.format(ms(x.p.a))+(lv?'':', '+dur(x.p.dur)+(x.p.n>1?' in '+x.p.n+' outings':'')+(x.p.n===1&&x.p.rec[0]!=null?'. Recorded '+x.p.rec[0].toFixed(1)+'%':'')+(T>=B.now&&!x.p.post?'. Not driven since the December 15 change':'')):r.due?'No patrol yet, first one planned '+r.due:'No patrol yet at this point'});
+Q('#tm').textContent=T>=B.now?'Today, latest patrol of each route':fL.format(ms(T));const d=Math.floor(T*B.q/864e5);Q('#cy').textContent='Day '+(d%28+1)+' of 28, '+(d<28?'first':'second')+' cycle';Q('#ts').value=T}
+function strip(){const c=Q('#tc'),w=c.clientWidth,dp=window.devicePixelRatio||1;if(!w)return;c.width=w*dp;c.height=18*dp;const g=c.getContext('2d');g.scale(dp,dp);const x=t=>8+(w-16)*t/B.now;g.fillStyle=css('--busy');ivs=[];[...on].forEach(i=>B.R[i].P.forEach(p=>{g.globalAlpha=.55;g.fillRect(x(p.a),9,Math.max(1.5,x(p.b)-x(p.a)),9);ivs.push([p.a,p.b])}));g.globalAlpha=1;ivs.sort((a,b)=>a[0]-b[0]);
+g.font='600 11px Nunito,system-ui,sans-serif';[[28,'Second cycle','right'],[29.5,'Dec 15 change','left']].forEach(([d,t,al])=>{const X=x(d*864e5/B.q);g.fillStyle=css('--at');g.fillRect(X,0,1.5,18);g.fillStyle=css('--s');g.textAlign=al;if(w>520)g.fillText(t,X+(al==='left'?5:-4),8)})}
+const all=()=>{strip();nums();ask()};
+const stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0}const b=Q('#pb');if(b){b.textContent='Play'}};
+function step(n){if(!raf)return;const dt=Math.min(200,n-last);last=n;T+=dt*speed/B.q;if(Q('#sk').checked&&!ivs.some(v=>v[0]<=T&&T<=v[1])){const v=ivs.find(v=>v[0]>T);T=v?v[0]:B.now}if(T>=B.now){T=B.now;stop();nums();draw();return}if(n-lt>200){lt=n;nums()}draw();raf=requestAnimationFrame(step)}
+function play(){if(raf){stop();nums();return}if(!on.size)return;if(T>=B.now)T=0;Q('#pb').textContent='Pause';last=performance.now();raf=requestAnimationFrame(step)}
+function fitTo(ids){const b=L.latLngBounds([]);ids.forEach(i=>B.R[i].L.forEach(l=>l.forEach(p=>b.extend(p))));if(b.isValid())m.fitBounds(b,{paddingTopLeft:[24,innerWidth>820?24:130],paddingBottomRight:[innerWidth>820?300:24,24],animate:false})}
+function ui(){const row=(r,i)=>`<div class="rw" data-i="${i}"><input type="checkbox" aria-label="Show ${E(r.n)}" ${r.P.length?'':'disabled'}><button title="Show only this route">${E(r.n)}</button><b></b><small></small></div>`;
+Q('#rr').innerHTML=['E','W'].map(k=>`<h2>${k==='E'?'East':'West'}</h2>`+B.R.map((r,i)=>r.n[0]===k?row(r,i):'').join('')).join('');document.querySelectorAll('#rr .rw').forEach(el=>{const i=+el.dataset.i,r=B.R[i];r.el=el;el.querySelector('input').onchange=e=>{e.target.checked?on.add(i):on.delete(i);all()};el.querySelector('button').onclick=()=>{if(!r.P.length)return;on=new Set([i]);all();fitTo([i])}});
+document.querySelectorAll('.qs button').forEach(b=>b.onclick=()=>{const k=b.dataset.q;on=new Set(k==='none'?[]:B.R.map((r,i)=>i).filter(i=>B.R[i].P.length&&(k==='all'||B.R[i].P[B.R[i].P.length-1].post)));all();if(on.size)fitTo([...on])});
+const s=Q('#ts');s.max=B.now;s.oninput=()=>{T=+s.value>=B.now-4?B.now:+s.value;nums();ask()};Q('#pb').onclick=play;document.querySelectorAll('#sp button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.s===speed);b.onclick=()=>{speed=+b.dataset.s;document.querySelectorAll('#sp button').forEach(x=>x.setAttribute('aria-pressed',x===b))}})}
+function start(){if(!m){m=L.map('rmap',{zoomSnap:.25,zoomControl:false,zoomAnimation:false,fadeAnimation:false,preferCanvas:true});L.control.zoom({position:'bottomright'}).addTo(m);m.attributionControl.setPrefix('').addAttribution('Roads &copy; OpenStreetMap contributors, City of Vaughan');fitTo(B.R.map((r,i)=>i));base();cv=L.DomUtil.create('canvas','',m.getPanes().overlayPane);cv.style.zIndex=450;cv.style.position='absolute';cv.style.pointerEvents='none';m.on('move zoom viewreset resize',ask);addEventListener('resize',()=>{m.invalidateSize();strip()});ui()}m.invalidateSize();all()}
+let bl=[];function base(){bl.forEach(x=>x.remove());bl=[L.polyline(D.X,{color:css('--ctx1'),weight:2,interactive:false}).addTo(m),L.polygon(D.B,{fill:false,color:css('--bnd'),weight:1.5,dashArray:'6 5',interactive:false}).addTo(m)]}
+let ld;return{open(){if(!D)return;if(B)return start();ld=ld||fetch('replay.json').then(r=>r.json()).then(d=>{prep(d);if(!Q('#replay').hidden)start()}).catch(e=>{console.error(e);Q('#rr').innerHTML='<p style="padding:16px">The replay data did not load. Reload the page.</p>'})},stop(){if(B)stop()},theme(){if(m){base();all()}},get s(){return{T,on,B}}}})();
+const PG=[['summary','Summary'],['replay','Patrol replay'],['map-page','Map of changes'],['missing','Missing roads'],['remove','Take off routes'],['marked','Marked by Vaughan']];
+let D,map,hl,lay={},ch={};try{ch=JSON.parse(localStorage.vmr1||'{}')}catch(e){}
+const save=()=>{try{localStorage.vmr1=JSON.stringify(ch)}catch(e){}};
+const th=t=>{t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme;document.querySelectorAll('#theme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));if(D&&map)build();RP.theme()};
+document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>th(b.dataset.t));th(document.documentElement.dataset.theme||'');
+const sum=a=>a.reduce((s,r)=>s+r.m,0),by=(a,g)=>a.filter(r=>r.g===g);
+const val=(t,r)=>ch[t+r.g+r.n]||(t==='R'?G:X)[r.g][3];
+function show(id){if(!PG.some(p=>p[0]===id))id='summary';PG.forEach(p=>$('#'+p[0]).hidden=p[0]!==id);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('#main').scrollTop=0;if(id==='replay')RP.open();else RP.stop();if(id==='map-page'&&D){if(!map)init();map.invalidateSize()}}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+function rows(t,rs,C,opts){return rs.map(r=>{const i=D[t].indexOf(r),v=val(t,r);return `<tr><td><button class="lk" data-z="${t}${i}">${E(r.n)}</button>${r.mk&&r.mk.length?' <span class="chip r">marked by Vaughan</span>':''}</td><td class="n">${len(r.m)}</td><td class="hide">${t==='R'?(r.c?'Class '+E(r.c):''):''}${E(t==='R'?(r.r?(r.c?', ':'')+'near '+r.r:''):r.rs.join(', '))}</td><td class="n"><span class="sg">${opts.map(o=>`<button data-c="${t}${i}" data-v="${o[0]}" class="${o[2]||''}" aria-pressed="${v===o[0]}">${o[1]}</button>`).join('')}</span></td></tr>`}).join('')}
+function lists(){
+$('#mis').innerHTML=Object.entries(G).map(([g,x])=>{const rs=by(D.R,g);return `<div class="card"><div class="hd"><h2>${x[0]}</h2><span class="chip">${rs.length} streets, ${km(sum(rs))}</span></div><p class="s">${x[1]}</p><table><thead><tr><th>Street</th><th class="n">Length</th><th class="hide">Class and nearest route</th><th class="n">Choice</th></tr></thead><tbody>${rows('R',rs,G,[['add','Add'],['no','Leave out','no']])}</tbody></table></div>`}).join('')+`<div class="card"><h2>Not proposed</h2><table><tbody>${Object.entries(INFO).map(([g,x])=>`<tr><td><b>${x[0]}</b><br><span class="s">${x[1]}</span></td><td class="n">${km(sum(by(D.R,g)))}</td></tr>`).join('')}</tbody></table></div>`;
+$('#rem').innerHTML=Object.entries(X).map(([g,x])=>{const rs=by(D.O,g);return `<div class="card"><div class="hd"><h2>${x[0]}</h2><span class="chip">${rs.length} streets, ${km(sum(rs))}</span></div><p class="s">${x[1]}</p><table><thead><tr><th>Street</th><th class="n">Length</th><th class="hide">On route</th><th class="n">Choice</th></tr></thead><tbody>${rows('O',rs,X,[['off','Take off'],['keep','Keep','no']])}</tbody></table></div>`}).join('');kpi()}
+function kpi(){const a=D.R.filter(r=>G[r.g]&&val('R',r)==='add'),o=D.O.filter(r=>val('O',r)==='off'),m=D.K,c=m.reduce((s,r)=>s+r.c,0);
+$('#kpi').innerHTML=[['99.5%','of City streets are on a live route (1,037 of 1,043 km)'],[(c/1000).toFixed(1)+' of '+km(sum(m)),'marked by Vaughan is already on a live route'],[km(sum(a)),a.length+' streets to add, as chosen now'],[km(sum(o)),o.length+' streets to take off, as chosen now']].map(k=>`<div class="card"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+$('#nav').innerHTML=PG.map(p=>`<a href="#${p[0]}">${p[1]}<b>${p[0]==='missing'?a.length:p[0]==='remove'?o.length:p[0]==='marked'?m.length:''}</b></a>`).join('');const h=PG.find(p=>!$('#'+p[0]).hidden)[0];document.querySelector(`nav a[href="#${h}"]`).setAttribute('aria-current','page')}
+const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function build(){Object.values(lay).forEach(l=>l.remove());const ln=(L,c,w,t)=>{const p=L_.polyline(L,{color:c,weight:w,opacity:.95});if(t)p.bindTooltip(t,{sticky:true});return p},on=k=>!$(`#pan input[data-l="${k}"]`)||$(`#pan input[data-l="${k}"]`).checked;
+lay={bound:L_.polygon(D.B,{fill:false,color:col('--bnd'),weight:1.5,dashArray:'6 5'}),ctx:L_.layerGroup([ln(D.X,col('--ctx2'),2)]),live:L_.layerGroup(D.names.map((n,i)=>ln(D.V.filter(v=>v[0]===i).map(v=>v[1]),'#2E9E4F',2.5,E(n)))),mk:L_.layerGroup(D.K.map(r=>ln(r.L,'#0072E5',5,E(r.n)+': '+E(r.why.toLowerCase()))))};
+for(const g in G)lay['R'+g]=L_.layerGroup(by(D.R,g).map(r=>ln(r.L,G[g][2],5,E(r.n)+', '+len(r.m)+': '+G[g][0].toLowerCase())));
+for(const g in X)lay['O'+g]=L_.layerGroup(by(D.O,g).map(r=>ln(r.L,g==='black'?col('--t'):X[g][2],5,E(r.n)+', '+len(r.m)+': take off?')));
+for(const k in lay)if(k==='bound'||k==='ctx'||on(k))lay[k].addTo(map)}
+const fit=(b,z)=>{const w=innerWidth>820;map.fitBounds(b,{paddingTopLeft:[w?310:20,w?20:innerHeight*.36],paddingBottomRight:[20,20],maxZoom:z||16,animate:false})};let L_;function init(){L_=window.L;map=L_.map('map',{preferCanvas:true,zoomSnap:.25,zoomControl:false});L_.control.zoom({position:'bottomright'}).addTo(map);fit(L_.polygon(D.B).getBounds());map.attributionControl.setPrefix('').addAttribution('Roads &copy; OpenStreetMap contributors, City of Vaughan');
+const it=(k,c,n,m,on)=>`<label><input type="checkbox" data-l="${k}" ${on?'checked':''}><i style="background:${c}"></i>${n}<b>${m}</b></label>`;
+$('#pan').innerHTML=`<input type="search" id="q" list="dl" placeholder="Find a street" aria-label="Find a street"><datalist id="dl">${[...new Set([...D.R,...D.O,...D.K].map(r=>r.n))].sort().map(n=>`<option value="${E(n)}">`).join('')}</datalist>`+it('live','#2E9E4F','Live patrol routes','38 routes',1)+it('mk','#0072E5','Marked by Vaughan',km(sum(D.K)),0)+'<h2 style="font-size:14px;margin-top:6px">Missing</h2>'+Object.entries(G).map(([g,x])=>it('R'+g,x[2],x[0],km(sum(by(D.R,g))),1)).join('')+'<h2 style="font-size:14px;margin-top:6px">Take off</h2>'+Object.entries(X).map(([g,x])=>it('O'+g,g==='black'?'var(--t)':x[2],x[0],km(sum(by(D.O,g))),1)).join('');
+$('#pan').onchange=e=>{const k=e.target.dataset.l;if(k)e.target.checked?lay[k].addTo(map):lay[k].remove();else if(e.target.id==='q')for(const t of['R','O','K']){const r=D[t].find(r=>r.n.toLowerCase()===e.target.value.toLowerCase());if(r){zoom(r);break}}};build()}
+function zoom(r){location.hash='map-page';show('map-page');if(hl)hl.remove();hl=L_.polyline(r.L,{color:'#FFC400',weight:13,opacity:.55}).addTo(map);fit(hl.getBounds().pad(.6));hl.bringToBack();hl.bindTooltip(E(r.n),{permanent:true,direction:'top'}).openTooltip(hl.getBounds().getCenter())}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const z=b.dataset.z,c=b.dataset.c;if(z)zoom(D[z[0]][+z.slice(1)]);
+if(c){const r=D[c[0]][+c.slice(1)];ch[c[0]+r.g+r.n]=b.dataset.v;save();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));kpi()}
+if(b.classList.contains('copy')){const f=(t,v)=>D[t].filter(r=>(t==='R'?G:X)[r.g]&&val(t,r)===v).map(r=>`${r.n} (${len(r.m)})`).join('\n'),t=`Vaughan patrol, our choices\n\nADD\n${f('R','add')}\n\nLEAVE OUT\n${f('R','no')}\n\nTAKE OFF\n${f('O','off')}\n\nKEEP\n${f('O','keep')}`;const ok=s=>{b.textContent=s;setTimeout(()=>b.textContent='Copy my choices',1800)};const fb=()=>{const d=$('#cpd'),x=$('#cpt');x.value=t;d.showModal();x.focus();x.select();let g=false;try{g=document.execCommand('copy')}catch(e){}if(g){d.close();ok('Copied')}};try{navigator.clipboard.writeText(t).then(()=>ok('Copied'),fb)}catch(x){fb()}}});
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;lists();
+const w={};D.K.forEach(r=>w[r.why]=(w[r.why]||0)+r.m);const mx=Math.max(...Object.values(w));$('#why').innerHTML=Object.entries(w).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar"><span style="grid-column:1/-1">${E(k==='On a live route'?'On a live route, reason not known':k)}</span><i style="width:${Math.max(1,v/mx*100)}%;${/^(Not|York)/.test(k)?'background:#E53935':''}"></i><b>${km(v)}</b></div>`).join('');
+$('#mk').innerHTML=`<table><thead><tr><th>Street</th><th class="n">Marked</th><th>Live route</th><th class="hide">What happened</th></tr></thead><tbody>${D.K.map((r,i)=>`<tr><td><button class="lk" data-z="K${i}">${E(r.n)}</button></td><td class="n">${len(r.m)}</td><td>${E(r.rs.join(', '))||'<span class="chip r">none</span>'}</td><td class="hide">${E(r.why)}</td></tr>`).join('')}</tbody></table>`;
+show(location.hash.slice(1))}).catch(e=>{$('#kpi').innerHTML='<div class="card">The map data did not load. Reload the page.</div>'});
+}</script></body></html>
